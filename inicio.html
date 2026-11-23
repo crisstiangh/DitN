@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Tiendas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body>
+  <main class="app app-top">
+
+    <h1 class="pregunta">¿En qué estás pensando?</h1>
+
+    <!-- TIENDAS FAV + PRENDAS GUARDADAS -->
+    <div class="top-fila" id="topFila">
+      <section class="favs">
+        <h3 class="sub">Tiendas fav</h3>
+        <div class="logos">
+          <div class="logo nike">NIKE</div>
+          <div class="logo chanel">CHANEL</div>
+          <div class="logo zara">ZARA</div>
+          <div class="logo lacoste">LACOSTE</div>
+          <div class="logo adidas">adidas</div>
+          <button class="mas" id="btnMas" aria-label="Más tiendas">
+            <svg class="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            <svg class="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="guardadas">
+        <h3 class="sub">Prendas guardadas</h3>
+        <div class="guardadas-caja glass">
+          <div class="prenda jersey"></div>
+          <div class="prenda pantalon"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- EN OFERTA -->
+    <section>
+      <h3 class="sub">En oferta</h3>
+      <div class="panel-prendas glass">
+        <div class="prenda bolso"></div>
+        <div class="prenda zapas"></div>
+        <div class="prenda negro"></div>
+        <span class="puntos">···</span>
+      </div>
+    </section>
+
+    <!-- EN TENDENCIA -->
+    <section>
+      <h3 class="sub">En tendencia
+        <svg class="rayo" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      </h3>
+      <div class="panel-prendas glass">
+        <div class="prenda gris"></div>
+        <div class="prenda verde"></div>
+        <div class="prenda negro"></div>
+        <button class="mas-flotante" aria-label="Ver más">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- COMBINA CON LO TUYO -->
+    <section style="margin-top:14px;">
+      <h3 class="sub" style="text-align:center;">Combina con lo tuyo</h3>
+      <div class="panel-prendas glass">
+        <div class="prenda cam-neg"></div>
+        <div class="prenda short"></div>
+        <div class="prenda vaquero"></div>
+        <div class="prenda cam-neg"></div>
+        <div class="prenda camiseta"></div>
+        <div class="prenda zapatillas"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA DE NAVEGACIÓN (la bolsa está activa) -->
+  <nav class="nav">
+    <a href="armario.html" aria-label="Armario">
+      <svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c-1 .4-2 1-2 2v1M12 11l9 6a1 1 0 0 1-.6 1.8H3.6A1 1 0 0 1 3 17l9-6z"/></svg>
+    </a>
+    <a href="inicio.html" class="activo" aria-label="Tiendas">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg>
+    </a>
+    <a href="#" aria-label="Marketplace">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M8 12l3 3 4-5"/></svg>
+    </a>
+    <a href="#" aria-label="Ideas IA">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+    </a>
+    <a href="#" aria-label="Perfil">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5"/></svg>
+    </a>
+  </nav>
+
+  <script>
+    // Flecha > de "Tiendas fav": expande y contrae la lista de tiendas
+    const fila = document.getElementById("topFila");
+    document.getElementById("btnMas").addEventListener("click", () => {
+      fila.classList.toggle("abierto");
+    });
+  </script>
+</body>
+</html>
