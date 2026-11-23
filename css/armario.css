@@ -124,3 +124,23 @@
   z-index: -1;
 }
 .conjuntos .prenda { aspect-ratio: 1 / 1.1; }
+
+/* ===== Armario desplegable ===== */
+.extra { display: none; }
+.expandido .extra { display: block; }
+.expandido .dos-col,
+.expandido .bloque-conjuntos { display: none; }
+
+.chevron svg { transition: transform .25s; }
+.expandido .chevron svg { transform: rotate(180deg); }
+.expandido .armario { padding-bottom: 28px; }
+
+/* Camiseta negra sobre fondo blanco (relleno de las filas extra) */
+.tee { background: #f4f4f6; position: relative; }
+.tee::after {
+  content: "";
+  position: absolute;
+  inset: 14% 12%;
+  background: #111;
+  clip-path: polygon(30% 0, 70% 0, 100% 22%, 85% 40%, 75% 32%, 75% 100%, 25% 100%, 25% 32%, 15% 40%, 0 22%);
+}

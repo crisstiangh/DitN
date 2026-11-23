@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/armario.css">
   <link rel="stylesheet" href="css/inicio.css">
 </head>
-<body>
+<body data-nav="tiendas">
   <main class="app app-top">
 
     <h1 class="pregunta">¿En qué estás pensando?</h1>
@@ -20,7 +20,7 @@
         <div class="logos">
           <div class="logo nike">NIKE</div>
           <div class="logo chanel">CHANEL</div>
-          <div class="logo zara">ZARA</div>
+          <a href="marca.html" class="logo zara" style="text-decoration:none;">ZARA</a>
           <div class="logo lacoste">LACOSTE</div>
           <div class="logo adidas">adidas</div>
           <button class="mas" id="btnMas" aria-label="Más tiendas">
@@ -59,9 +59,9 @@
         <div class="prenda gris"></div>
         <div class="prenda verde"></div>
         <div class="prenda negro"></div>
-        <button class="mas-flotante" aria-label="Ver más">
+        <a href="marketplace.html" class="mas-flotante" aria-label="Ver más">
           <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
+        </a>
       </div>
     </section>
 
@@ -80,7 +80,7 @@
 
   </main>
 
-    <!-- BUSCADOR DE TIENDAS -->
+  <!-- BUSCADOR DE TIENDAS -->
   <div class="fondo-busca" id="fondoBusca">
     <div class="hoja-busca">
       <h3>Buscar tiendas</h3>
@@ -89,26 +89,8 @@
     </div>
   </div>
 
-  <!-- BARRA DE NAVEGACIÓN (la bolsa está activa) -->
-  <nav class="nav">
-    <a href="armario.html" aria-label="Armario">
-      <svg viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c-1 .4-2 1-2 2v1M12 11l9 6a1 1 0 0 1-.6 1.8H3.6A1 1 0 0 1 3 17l9-6z"/></svg>
-    </a>
-    <a href="inicio.html" class="activo" aria-label="Tiendas">
-      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8zM9 8a3 3 0 0 1 6 0"/></svg>
-    </a>
-    <a href="#" aria-label="Marketplace">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M8 12l3 3 4-5"/></svg>
-    </a>
-    <a href="#" aria-label="Ideas IA">
-      <svg viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
-    </a>
-    <a href="#" aria-label="Perfil">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.5-2.5 3.2-3.5 5.5-3.5s4 1 5.5 3.5"/></svg>
-    </a>
-  </nav>
-
-    <script>
+  <script src="js/nav.js"></script>
+  <script>
     const fila = document.getElementById("topFila");
     const btnMas = document.getElementById("btnMas");
     const fondo = document.getElementById("fondoBusca");
@@ -125,11 +107,14 @@
       const f = filtro.trim().toLowerCase();
       const res = tiendas.filter(t => t.toLowerCase().includes(f));
       lista.innerHTML = res.length
-        ? res.map(t => `<div class="item-tienda"><span class="ini">${t[0]}</span>${t}</div>`).join("")
+        ? res.map(t => {
+            const href = t === "Zara" ? "marca.html" : "#";
+            return `<a class="item-tienda" href="${href}"><span class="ini">${t[0]}</span>${t}</a>`;
+          }).join("")
         : '<p class="sin-resultados">Sin resultados</p>';
     }
 
-    // Flecha > expande; cuando ya está expandido, el + abre el buscador
+    // Flecha > expande; ya expandido, el + abre el buscador
     btnMas.addEventListener("click", () => {
       if (!fila.classList.contains("abierto")) {
         fila.classList.add("abierto");
@@ -137,13 +122,13 @@
         pintar();
         input.value = "";
         fondo.classList.add("visible");
-        input.focus();   // en el móvil esto saca el teclado nativo
+        input.focus();
       }
     });
 
     input.addEventListener("input", () => pintar(input.value));
 
-    // Tocar fuera de la hoja cierra el buscador y deja la vista normal
+    // Tocar fuera de la hoja cierra el buscador
     fondo.addEventListener("click", (e) => {
       if (e.target === fondo) {
         fondo.classList.remove("visible");
