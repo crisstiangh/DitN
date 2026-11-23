@@ -80,6 +80,15 @@
 
   </main>
 
+    <!-- BUSCADOR DE TIENDAS -->
+  <div class="fondo-busca" id="fondoBusca">
+    <div class="hoja-busca">
+      <h3>Buscar tiendas</h3>
+      <input id="inputBusca" type="search" placeholder="Buscar tienda..." autocomplete="off">
+      <div class="lista-tiendas" id="listaTiendas"></div>
+    </div>
+  </div>
+
   <!-- BARRA DE NAVEGACIÓN (la bolsa está activa) -->
   <nav class="nav">
     <a href="armario.html" aria-label="Armario">
@@ -99,11 +108,47 @@
     </a>
   </nav>
 
-  <script>
-    // Flecha > de "Tiendas fav": expande y contrae la lista de tiendas
+    <script>
     const fila = document.getElementById("topFila");
-    document.getElementById("btnMas").addEventListener("click", () => {
-      fila.classList.toggle("abierto");
+    const btnMas = document.getElementById("btnMas");
+    const fondo = document.getElementById("fondoBusca");
+    const input = document.getElementById("inputBusca");
+    const lista = document.getElementById("listaTiendas");
+
+    const tiendas = [
+      "Zara", "Nike", "Chanel", "Lacoste", "Adidas", "Ralph Lauren",
+      "H&M", "Pull&Bear", "Bershka", "Mango", "Massimo Dutti",
+      "Stradivarius", "Levi's", "Tommy Hilfiger", "Puma", "Uniqlo"
+    ];
+
+    function pintar(filtro = "") {
+      const f = filtro.trim().toLowerCase();
+      const res = tiendas.filter(t => t.toLowerCase().includes(f));
+      lista.innerHTML = res.length
+        ? res.map(t => `<div class="item-tienda"><span class="ini">${t[0]}</span>${t}</div>`).join("")
+        : '<p class="sin-resultados">Sin resultados</p>';
+    }
+
+    // Flecha > expande; cuando ya está expandido, el + abre el buscador
+    btnMas.addEventListener("click", () => {
+      if (!fila.classList.contains("abierto")) {
+        fila.classList.add("abierto");
+      } else {
+        pintar();
+        input.value = "";
+        fondo.classList.add("visible");
+        input.focus();   // en el móvil esto saca el teclado nativo
+      }
+    });
+
+    input.addEventListener("input", () => pintar(input.value));
+
+    // Tocar fuera de la hoja cierra el buscador y deja la vista normal
+    fondo.addEventListener("click", (e) => {
+      if (e.target === fondo) {
+        fondo.classList.remove("visible");
+        fila.classList.remove("abierto");
+      }
     });
   </script>
 </body>

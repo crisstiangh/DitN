@@ -125,3 +125,52 @@
 .jersey   { background: repeating-linear-gradient(0deg, #2b3558 0 6px, #46537f 6px 9px); }
 .cam-neg  { background: linear-gradient(135deg, #222, #000); }
 .short    { background: linear-gradient(135deg, #e8dcc0, #cdbf9c); }
+
+/* ===== Buscador de tiendas (hoja inferior) ===== */
+.fondo-busca {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .55);
+  z-index: 20;
+  display: none;
+  justify-content: center;
+  align-items: flex-end;
+}
+.fondo-busca.visible { display: flex; }
+
+.hoja-busca {
+  width: 100%;
+  max-width: 430px;
+  background: var(--card);
+  border-radius: 22px 22px 0 0;
+  padding: 18px 16px 30px;
+  max-height: 80vh;
+  overflow-y: auto;
+  animation: sube .25s ease-out;
+}
+@keyframes sube {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+.hoja-busca h3 { font-size: .9rem; margin-bottom: 10px; text-align: center; }
+.hoja-busca input { background: #2c3a55; margin-bottom: 12px; }
+
+.lista-tiendas { display: flex; flex-direction: column; gap: 8px; }
+.item-tienda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.item-tienda .ini {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: #fff; color: #111;
+  display: grid; place-items: center;
+  font-size: .75rem; font-weight: 800;
+}
+.sin-resultados { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px; }
