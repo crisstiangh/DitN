@@ -73,3 +73,47 @@ input {
   font-size: 1rem;
 }
 .hint { text-align: right; font-size: .7rem; color: var(--muted); margin-top: 4px; }
+
+/* ===== Efecto cristal ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== Barra de navegación inferior ===== */
+.nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 390px;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 10;
+}
+.nav a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.nav a.activo { background: rgba(255, 255, 255, 0.35); }
+.nav svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #0b0b0b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
