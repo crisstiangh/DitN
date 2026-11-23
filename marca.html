@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Zara</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body data-nav="market">
+  <main class="app app-full">
+
+    <header class="cab-marca">
+      <a href="inicio.html" class="atras" aria-label="Volver">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="logo-grande">ZARA</div>
+      <button class="btn-seguir" id="btnSeguir">Seguir marca</button>
+    </header>
+
+    <div class="cuerpo-marca">
+      <p class="lema">Novedades y ofertas exclusivas para ti</p>
+
+      <div class="tabs" id="tabs">
+        <button class="tab activa">Newest</button>
+        <button class="tab">Newest</button>
+        <button class="tab">Hombre</button>
+        <button class="tab">Mujer</button>
+        <button class="tab">Estilos</button>
+      </div>
+
+      <section class="rejilla-2">
+        <article class="card-marca glass">
+          <div class="prenda c-gris"><span class="badge outfits">+2 outfits</span></div>
+          <h4>Pantalón gris chándal</h4>
+          <div class="pr">24,99€</div>
+        </article>
+
+        <article class="card-marca glass">
+          <div class="prenda c-abrigo"><span class="badge oferta">Oferta</span></div>
+          <h4>Sudadera negra</h4>
+          <div class="pr"><s>34,99€</s>24,99€</div>
+        </article>
+
+        <article class="card-marca glass">
+          <div class="prenda c-negro"><span class="badge outfits">+5 outfits</span></div>
+          <h4>Camiseta negra</h4>
+          <div class="pr">14,99€</div>
+        </article>
+
+        <article class="card-marca glass">
+          <div class="prenda c-turquesa"><span class="badge">Nuevo</span></div>
+          <h4>Sudadera turquesa</h4>
+          <div class="pr">34,99€</div>
+        </article>
+      </section>
+
+      <div class="paginas"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script>
+    // Seguir marca / Siguiendo
+    const btn = document.getElementById("btnSeguir");
+    btn.addEventListener("click", () => {
+      const sigue = btn.classList.toggle("siguiendo");
+      btn.textContent = sigue ? "Siguiendo ✓" : "Seguir marca";
+    });
+
+    // Pestañas (solo cambia la seleccionada)
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("activa"));
+      b.classList.add("activa");
+    });
+  </script>
+</body>
+</html>

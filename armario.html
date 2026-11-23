@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Mi armario</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+</head>
+<body data-nav="armario">
+  <main class="app app-top" id="app">
+
+    <h1 class="saludo">Hola de nuevo <span id="nombre">Pedro</span></h1>
+
+    <!-- MI ARMARIO -->
+    <section class="glass armario">
+      <h2>Mi armario</h2>
+      <div class="fila-prendas">
+        <div class="prenda zapatillas"></div>
+        <div class="prenda pantalon"></div>
+        <div class="prenda camiseta"></div>
+
+        <!-- Filas extra: solo se ven al desplegar -->
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+        <div class="prenda tee extra"></div>
+      </div>
+      <button class="chevron" id="btnChevron" aria-label="Ver más">
+        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+      </button>
+    </section>
+
+    <!-- BUSCA PRENDA + IDEAS -->
+    <div class="dos-col">
+      <section>
+        <h3 class="sub">Busca prenda</h3>
+        <a href="analisis.html" class="buscar glass" aria-label="Buscar prenda">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <circle cx="11" cy="11" r="3.5"/><path d="M14 14l3 3"/>
+          </svg>
+        </a>
+      </section>
+
+      <section>
+        <h3 class="sub">Ideas para hoy</h3>
+        <div class="ideas glass">
+          <div class="prenda gorra"></div>
+          <div class="prenda sudadera"></div>
+          <div class="prenda vaquero"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONJUNTOS GUARDADOS -->
+    <section class="bloque-conjuntos">
+      <h3 class="sub">Conjuntos guardados</h3>
+      <div class="conjuntos glass">
+        <div class="prenda gris"></div>
+        <div class="prenda verde"></div>
+        <div class="prenda negro"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script>
+    // Nombre guardado en el registro
+    const guardado = localStorage.getItem("usuario");
+    if (guardado) document.getElementById("nombre").textContent = guardado;
+
+    // Flechita: despliega / pliega el armario completo
+    const app = document.getElementById("app");
+    document.getElementById("btnChevron").addEventListener("click", () => {
+      app.classList.toggle("expandido");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

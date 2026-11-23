@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Tiendas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+  <link rel="stylesheet" href="css/inicio.css">
+</head>
+<body data-nav="tiendas">
+  <main class="app app-top">
+
+    <h1 class="pregunta">¿En qué estás pensando?</h1>
+
+    <!-- TIENDAS FAV + PRENDAS GUARDADAS -->
+    <div class="top-fila" id="topFila">
+      <section class="favs">
+        <h3 class="sub">Tiendas fav</h3>
+        <div class="logos">
+          <div class="logo nike">NIKE</div>
+          <div class="logo chanel">CHANEL</div>
+          <a href="marca.html" class="logo zara" style="text-decoration:none;">ZARA</a>
+          <div class="logo lacoste">LACOSTE</div>
+          <div class="logo adidas">adidas</div>
+          <button class="mas" id="btnMas" aria-label="Más tiendas">
+            <svg class="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+            <svg class="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="guardadas">
+        <h3 class="sub">Prendas guardadas</h3>
+        <div class="guardadas-caja glass">
+          <div class="prenda jersey"></div>
+          <div class="prenda pantalon"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- EN OFERTA -->
+    <section>
+      <h3 class="sub">En oferta</h3>
+      <div class="panel-prendas glass">
+        <div class="prenda bolso"></div>
+        <div class="prenda zapas"></div>
+        <div class="prenda negro"></div>
+        <span class="puntos">···</span>
+      </div>
+    </section>
+
+    <!-- EN TENDENCIA -->
+    <section>
+      <h3 class="sub">En tendencia
+        <svg class="rayo" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      </h3>
+      <div class="panel-prendas glass">
+        <div class="prenda gris"></div>
+        <div class="prenda verde"></div>
+        <div class="prenda negro"></div>
+        <a href="marketplace.html" class="mas-flotante" aria-label="Ver más">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- COMBINA CON LO TUYO -->
+    <section style="margin-top:14px;">
+      <h3 class="sub" style="text-align:center;">Combina con lo tuyo</h3>
+      <div class="panel-prendas glass">
+        <div class="prenda cam-neg"></div>
+        <div class="prenda short"></div>
+        <div class="prenda vaquero"></div>
+        <div class="prenda cam-neg"></div>
+        <div class="prenda camiseta"></div>
+        <div class="prenda zapatillas"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BUSCADOR DE TIENDAS -->
+  <div class="fondo-busca" id="fondoBusca">
+    <div class="hoja-busca">
+      <h3>Buscar tiendas</h3>
+      <input id="inputBusca" type="search" placeholder="Buscar tienda..." autocomplete="off">
+      <div class="lista-tiendas" id="listaTiendas"></div>
+    </div>
+  </div>
+
+  <script src="js/nav.js"></script>
+  <script>
+    const fila = document.getElementById("topFila");
+    const btnMas = document.getElementById("btnMas");
+    const fondo = document.getElementById("fondoBusca");
+    const input = document.getElementById("inputBusca");
+    const lista = document.getElementById("listaTiendas");
+
+    const tiendas = [
+      "Zara", "Nike", "Chanel", "Lacoste", "Adidas", "Ralph Lauren",
+      "H&M", "Pull&Bear", "Bershka", "Mango", "Massimo Dutti",
+      "Stradivarius", "Levi's", "Tommy Hilfiger", "Puma", "Uniqlo"
+    ];
+
+    function pintar(filtro = "") {
+      const f = filtro.trim().toLowerCase();
+      const res = tiendas.filter(t => t.toLowerCase().includes(f));
+      lista.innerHTML = res.length
+        ? res.map(t => {
+            const href = t === "Zara" ? "marca.html" : "#";
+            return `<a class="item-tienda" href="${href}"><span class="ini">${t[0]}</span>${t}</a>`;
+          }).join("")
+        : '<p class="sin-resultados">Sin resultados</p>';
+    }
+
+    // Flecha > expande; ya expandido, el + abre el buscador
+    btnMas.addEventListener("click", () => {
+      if (!fila.classList.contains("abierto")) {
+        fila.classList.add("abierto");
+      } else {
+        pintar();
+        input.value = "";
+        fondo.classList.add("visible");
+        input.focus();
+      }
+    });
+
+    input.addEventListener("input", () => pintar(input.value));
+
+    // Tocar fuera de la hoja cierra el buscador
+    fondo.addEventListener("click", (e) => {
+      if (e.target === fondo) {
+        fondo.classList.remove("visible");
+        fila.classList.remove("abierto");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Crear cuenta</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app" style="justify-content:center;">
+
+    <section class="panel">
+      <h1 class="title">¡Encantado de conocerte!</h1>
+
+      <form id="registro">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" required>
+
+        <label for="usuario">Nombre de usuario</label>
+        <input id="usuario" type="text" required>
+
+        <label for="pass">Contraseña</label>
+        <input id="pass" type="password" minlength="8" required>
+        <p class="hint">Mínimo 8 caracteres</p>
+
+        <button class="btn btn-blue" type="submit">Empecemos</button>
+      </form>
+    </section>
+
+    <p style="margin:18px 0 6px; font-size:.8rem; color:var(--muted);">o también</p>
+    <a href="armario.html" class="btn btn-white" style="max-width:260px;">Log in with Google</a>
+    <a href="armario.html" class="btn btn-black" style="max-width:260px;">Log in with Apple</a>
+
+  </main>
+
+  <script>
+    // Autenticación de pega: guardamos el nombre y pasamos a la app
+    document.getElementById("registro").addEventListener("submit", (e) => {
+      e.preventDefault();
+      localStorage.setItem("usuario", document.getElementById("usuario").value);
+      window.location.href = "armario.html";
+    });
+  </script>
+</body>
+</html>

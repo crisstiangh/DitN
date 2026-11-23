@@ -1,0 +1,146 @@
+/* Esta pantalla empieza arriba, no centrada */
+.app-top {
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 56px 16px 110px;
+  gap: 16px;
+}
+
+.saludo {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.sub {
+  font-size: .72rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* ===== Mi armario ===== */
+.armario {
+  position: relative;
+  border-radius: 20px;
+  padding: 10px 10px 22px;
+}
+.armario h2 {
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.fila-prendas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+/* Cada prenda es un recuadro; si metes una <img> dentro, la cubre */
+.prenda {
+  aspect-ratio: 1 / 1.05;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.prenda img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.zapatillas { background: linear-gradient(135deg, #f4f4f6, #d9d9de); }
+.pantalon   { background: linear-gradient(180deg, #2a2a2e, #0e0e10); }
+.camiseta   { background: linear-gradient(135deg, #3b5a9a, #1d2b4d 60%, #7a7f8c); }
+.gris       { background: linear-gradient(135deg, #e6e6e8, #bdbec3); }
+.verde      { background: linear-gradient(135deg, #2c6b78, #1a4550); }
+.negro      { background: linear-gradient(135deg, #2b2b2e, #111113); }
+.gorra      { background: linear-gradient(135deg, #f1f1f1, #cfcfd4); }
+.vaquero    { background: linear-gradient(135deg, #8fb0d6, #5f86b5); }
+.sudadera   { background: linear-gradient(135deg, #46507a, #262c4a); }
+
+.chevron {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.chevron svg {
+  width: 22px; height: 22px; fill: none;
+  stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ===== Busca prenda + Ideas para hoy ===== */
+.dos-col {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 14px;
+  margin-top: 8px;
+}
+.buscar {
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+}
+.buscar svg {
+  width: 42px; height: 42px; fill: none;
+  stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.ideas {
+  border-radius: 14px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  height: 108px;
+}
+.ideas .prenda { aspect-ratio: auto; height: 100%; }
+.ideas .prenda:first-child { grid-row: span 2; }
+
+/* ===== Conjuntos guardados ===== */
+.conjuntos {
+  position: relative;
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.conjuntos::before {
+  /* tarjeta "apilada" de detrás */
+  content: "";
+  position: absolute;
+  inset: 6px -6px -6px 6px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  z-index: -1;
+}
+.conjuntos .prenda { aspect-ratio: 1 / 1.1; }
+
+/* ===== Armario desplegable ===== */
+.extra { display: none; }
+.expandido .extra { display: block; }
+.expandido .dos-col,
+.expandido .bloque-conjuntos { display: none; }
+
+.chevron svg { transition: transform .25s; }
+.expandido .chevron svg { transform: rotate(180deg); }
+.expandido .armario { padding-bottom: 28px; }
+
+/* Camiseta negra sobre fondo blanco (relleno de las filas extra) */
+.tee { background: #f4f4f6; position: relative; }
+.tee::after {
+  content: "";
+  position: absolute;
+  inset: 14% 12%;
+  background: #111;
+  clip-path: polygon(30% 0, 70% 0, 100% 22%, 85% 40%, 75% 32%, 75% 100%, 25% 100%, 25% 32%, 15% 40%, 0 22%);
+}

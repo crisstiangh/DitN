@@ -1,0 +1,119 @@
+:root {
+  --bg: #07142b;
+  --card: #101f38;
+  --card-2: #16284a;
+  --blue: #0b57b8;
+  --grey: #8c8f95;
+  --text: #ffffff;
+  --muted: #9fb0c8;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Barlow", system-ui, -apple-system, sans-serif;
+  background: #1b1b1b;
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
+/* "Pantalla" del móvil: en ordenador se ve centrada como un teléfono */
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: var(--bg);
+  padding: 24px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 22px;
+  width: 100%;
+  text-align: center;
+}
+
+.title { font-size: 1.35rem; font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  margin-top: 12px;
+}
+.btn-blue { background: var(--blue); }
+.btn-grey { background: var(--grey); }
+.btn-white { background: #fff; color: #111; font-size: .85rem; padding: 10px; }
+.btn-black { background: #000; color: #fff; font-size: .85rem; padding: 10px; border: 1px solid #333; }
+
+label { display: block; text-align: left; font-size: .85rem; font-weight: 600; margin: 14px 0 6px; }
+input {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #4a5568;
+  color: #fff;
+  font-size: 1rem;
+}
+.hint { text-align: right; font-size: .7rem; color: var(--muted); margin-top: 4px; }
+
+/* ===== Efecto cristal ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ===== Barra de navegación inferior ===== */
+.nav {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 390px;
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 10;
+}
+.nav a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.nav a.activo { background: rgba(255, 255, 255, 0.35); }
+.nav svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #0b0b0b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
