@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Marketplace</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body data-nav="market">
+  <main class="app app-top">
+
+    <label class="buscador glass">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search" autocomplete="off">
+    </label>
+
+    <div class="tabs" id="tabs">
+      <button class="tab activa" data-cat="todo">Newest</button>
+      <button class="tab" data-cat="todo">Marcas</button>
+      <button class="tab" data-cat="h">Hombre</button>
+      <button class="tab" data-cat="m">Mujer</button>
+      <button class="tab" data-cat="todo">Estilos</button>
+    </div>
+
+    <section class="rejilla" id="rejilla"></section>
+
+    <div class="paginas"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script>
+    // Productos de pega: c = color, cat = h (hombre) / m (mujer) / u (unisex)
+    const productos = [
+      { n: "Abrigo negro",      p: "40,00€", c: "c-abrigo",   cat: "h" },
+      { n: "Pantalón azul",     p: "24,99€", c: "c-azul",     cat: "u" },
+      { n: "Sudadera negra",    p: "29,99€", c: "c-negro",    cat: "u" },
+      { n: "Americana azul",    p: "69,99€", c: "c-marino",   cat: "h" },
+      { n: "Vaquero azul",      p: "34,99€", c: "c-azul",     cat: "u" },
+      { n: "Sudadera beige",    p: "24,99€", c: "c-beige",    cat: "m" },
+      { n: "Pantalón gris chándal", p: "24,99€", c: "c-gris", cat: "u" },
+      { n: "Jersey rayas",      p: "29,99€", c: "c-jersey",   cat: "h" },
+      { n: "Bolso beige",       p: "34,99€", c: "c-bolso",    cat: "m" }
+    ];
+
+    const rejilla = document.getElementById("rejilla");
+    const q = document.getElementById("q");
+    let cat = "todo";
+
+    function pintar() {
+      const texto = q.value.trim().toLowerCase();
+      const res = productos.filter(x =>
+        x.n.toLowerCase().includes(texto) &&
+        (cat === "todo" || x.cat === cat || x.cat === "u")
+      );
+      rejilla.innerHTML = res.length
+        ? res.map(x => `
+            <div class="prod">
+              <div class="prenda ${x.c}"><span class="precio">${x.p}</span></div>
+              <p>${x.n}</p>
+            </div>`).join("")
+        : '<p class="vacio">Sin resultados</p>';
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("activa"));
+      b.classList.add("activa");
+      cat = b.dataset.cat;
+      pintar();
+    });
+    q.addEventListener("input", pintar);
+    pintar();
+  </script>
+</body>
+</html>

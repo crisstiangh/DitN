@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Análisis de prenda</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/armario.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body data-nav="market">
+  <main class="app app-full">
+
+    <!-- FOTO DE LA PRENDA (de pega) -->
+    <div class="foto-analisis">
+      <div class="camisa-foto"></div>
+      <div class="marco"></div>
+      <span class="chip" style="top:46px; left:16px;">Borg Blue</span>
+      <span class="chip" style="top:46px; right:16px;">Tejido algodón Pima</span>
+      <span class="chip" style="top:84px; left:16px;">Camiseta</span>
+      <span class="chip" style="top:84px; left:90px;">Navy Blue</span>
+      <span class="chip" style="top:84px; right:16px;">Marca Patagonia</span>
+    </div>
+
+    <!-- PANEL DE ANÁLISIS -->
+    <section class="panel-an">
+      <h2>Análisis técnico de prenda</h2>
+
+      <div class="fila-an"><span>Tipo de prenda:</span><b id="a-tipo"></b></div>
+      <div class="fila-an"><span>Marca:</span><b id="a-marca"></b></div>
+      <div class="fila-an"><span>Color primario</span><b id="a-c1"></b></div>
+      <div class="fila-an"><span>Color primario</span><b id="a-c2"></b></div>
+
+      <button class="btn-verde" id="btnGuardar" disabled>Analizando...</button>
+    </section>
+
+  </main>
+
+  <script src="js/nav.js"></script>
+  <script>
+    // Resultado de pega: se "rellena" poco a poco
+    const datos = [
+      ["a-tipo",  "Camiseta"],
+      ["a-marca", "Patagonia"],
+      ["a-c1",    '<i class="pastilla" style="background:#1d2b4d"></i>Navy Blue'],
+      ["a-c2",    '<i class="pastilla" style="background:#3b5a9a"></i>Azul medio']
+    ];
+    const btn = document.getElementById("btnGuardar");
+
+    datos.forEach(([id, valor], i) => {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        el.innerHTML = valor;
+        el.classList.add("ok");
+        if (i === datos.length - 1) {
+          btn.disabled = false;
+          btn.textContent = "Guardar el outfit";
+        }
+      }, 700 + i * 500);
+    });
+
+    btn.addEventListener("click", () => {
+      btn.textContent = "¡Guardado!";
+      btn.disabled = true;
+      setTimeout(() => (window.location.href = "armario.html"), 800);
+    });
+  </script>
+</body>
+</html>
