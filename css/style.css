@@ -5,8 +5,8 @@
   --bg: #0b1729;
   --txt: #ffffff;
   --muted: #9fb0c8;
-  --panel: rgba(255, 255, 255, 0.09);
-  --panel-borde: rgba(255, 255, 255, 0.16);
+  --panel: rgba(120, 140, 175, 0.15);
+  --panel-borde: rgba(255, 255, 255, 0.12);
   --panel-txt: #ffffff;
   --azul: #0088ff;
   --verde: #00ac14;
@@ -231,28 +231,27 @@ html[data-tema="contraste"] .nav a.activo img { filter: invert(1); }
    - La refracción SVG (#lg-refrac) solo la dibuja Chrome; en Safari se ignora
    ===================================================================== */
 :root {
-  --vidrio-brillo: linear-gradient(135deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 36%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.16) 100%);
+  --vidrio-brillo: linear-gradient(135deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.03) 38%, rgba(255,255,255,.01) 62%, rgba(255,255,255,.08) 100%);
   --vidrio-sombra:
-    inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.65),
-    inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.28),
-    inset 0 0 22px rgba(255,255,255,.06),
-    inset 0 -14px 22px -16px rgba(255,255,255,.4),
-    0 12px 28px rgba(0,0,0,.28);
+    inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.4),
+    inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.14),
+    inset 0 0 18px rgba(255,255,255,.03),
+    0 10px 24px rgba(0,0,0,.25);
 }
 html .glass, html .btn-glass, html .volver-glass, html .circulo {
   background: var(--vidrio-brillo), var(--panel);
   border-color: rgba(255,255,255,.1);
   box-shadow: var(--vidrio-sombra);
-  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
-  backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
 }
 html .circulo { background: var(--vidrio-brillo), rgba(255,255,255,.16); }
 html .circulo, html .nav {
-  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.08);
-  backdrop-filter: url(#lg-refrac) blur(16px) saturate(190%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: url(#lg-refrac) blur(16px) saturate(140%);
 }
 html .nav {
-  background: var(--vidrio-brillo), rgba(255,255,255,.34);
+  background: var(--vidrio-brillo), rgba(255,255,255,.30);
   border-color: rgba(255,255,255,.35);
   box-shadow: var(--vidrio-sombra);
 }
@@ -275,22 +274,14 @@ html[data-tema="contraste"] .volver-glass, html[data-tema="contraste"] .circulo 
 html[data-tema="contraste"] .nav { background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* Luz ambiente detrás del cristal (para que se note el desenfoque) */
-.app > * { position: relative; z-index: 1; }
+.app > *:not(.patron):not(.volver) { position: relative; z-index: 1; }
 .app::before {
   content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: min(100%, 430px);
   translate: -50% 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(60% 38% at 12% 10%, rgba(40,110,255,.38), transparent 70%),
-    radial-gradient(52% 36% at 95% 42%, rgba(0,200,180,.22), transparent 70%),
-    radial-gradient(60% 40% at 20% 92%, rgba(150,70,255,.24), transparent 70%);
+  background: radial-gradient(70% 30% at 20% 4%, rgba(40,100,190,.16), transparent 70%);
   animation: deriva 16s ease-in-out infinite alternate;
 }
-html[data-tema="claro"] .app::before {
-  background:
-    radial-gradient(60% 38% at 12% 10%, rgba(255,255,255,.6), transparent 70%),
-    radial-gradient(55% 38% at 95% 50%, rgba(90,140,255,.28), transparent 70%),
-    radial-gradient(60% 40% at 20% 92%, rgba(255,255,255,.45), transparent 70%);
-}
+html[data-tema="claro"] .app::before { background: radial-gradient(70% 30% at 20% 4%, rgba(255,255,255,.35), transparent 70%); }
 html[data-tema="contraste"] .app::before { display: none; }
 @keyframes deriva { to { transform: translate3d(0, -3%, 0) scale(1.12); } }
 
