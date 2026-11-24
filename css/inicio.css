@@ -1,176 +1,49 @@
-.pregunta {
-  text-align: center;
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-/* ===== Tiendas fav + Prendas guardadas ===== */
-.top-fila {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  align-items: start;
-}
-.logos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-}
-.logo {
-  height: 42px;
-  border-radius: 10px;
-  background: #fff;
-  color: #111;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: .8rem;
-  letter-spacing: .5px;
-}
-.logo.nike    { background: #e32119; color: #fff; font-style: italic; }
-.logo.chanel  { font-family: Georgia, serif; font-size: .62rem; }
-.logo.zara    { font-family: Georgia, serif; font-size: 1.1rem; }
-.logo.lacoste { color: #00794a; font-size: .66rem; }
-.logo.adidas  { text-transform: lowercase; }
-
-/* Lacoste y adidas solo se ven al expandir */
+/* Tiendas / ¿En qué estás pensando? */
+.top-fila { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: start; }
+.logos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.logo { height: 56px; border-radius: 12px; overflow: hidden; background: #fff; display: block; }
+.logo img { width: 100%; height: 100%; object-fit: cover; }
+.logo.zara img, .logo.nike img { object-fit: cover; }
 .logo.lacoste, .logo.adidas { display: none; }
-
-.mas {
-  height: 42px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(255,255,255,.18);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.mas svg {
-  width: 22px; height: 22px; fill: none;
-  stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
-}
+.mas { width: 50px; height: 50px; justify-self: center; align-self: center; }
 .mas .i-mas { display: none; }
+.mas img { filter: none; }
+.mas .i-der { transform: rotate(-90deg); }
 
-/* Estado expandido */
+/* Estado expandido: 3 columnas y aparece el + */
 .top-fila.abierto { grid-template-columns: 1fr; }
 .top-fila.abierto .logos { grid-template-columns: repeat(3, 1fr); }
 .top-fila.abierto .guardadas { display: none; }
-.top-fila.abierto .logo.lacoste,
-.top-fila.abierto .logo.adidas { display: grid; }
+.top-fila.abierto .lacoste, .top-fila.abierto .adidas { display: block; }
 .top-fila.abierto .mas .i-der { display: none; }
 .top-fila.abierto .mas .i-mas { display: block; }
-.top-fila.abierto .zara    { order: 1; }
-.top-fila.abierto .chanel  { order: 2; }
-.top-fila.abierto .lacoste { order: 3; }
-.top-fila.abierto .nike    { order: 4; }
-.top-fila.abierto .adidas  { order: 5; }
-.top-fila.abierto .mas     { order: 6; }
+.top-fila.abierto .zara   { order: 1; } .top-fila.abierto .chanel { order: 2; } .top-fila.abierto .lacoste { order: 3; }
+.top-fila.abierto .nike   { order: 4; } .top-fila.abierto .adidas { order: 5; } .top-fila.abierto .mas { order: 6; }
 
-.guardadas-caja {
-  border-radius: 12px;
-  padding: 6px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  height: 90px;
-}
-.guardadas-caja .prenda { aspect-ratio: auto; height: 100%; }
+/* Prendas guardadas: fotos apiladas */
+.pila { position: relative; height: 128px; margin-top: 2px; }
+.pila .pr { position: absolute; width: 92px; height: 112px; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+.pila .a { left: 0;    top: 8px;  transform: rotate(-4deg); }
+.pila .b { left: 34px; top: 2px;  z-index: 2; }
+.pila .c { right: 0;   top: 12px; transform: rotate(5deg); z-index: 3; }
+.pila .pr img { object-fit: cover; }
 
-/* ===== Paneles de prendas (oferta, tendencia, combina) ===== */
-.panel-prendas {
-  position: relative;
-  border-radius: 14px;
-  padding: 8px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.panel-prendas .prenda { aspect-ratio: 1 / 1.05; }
+/* Paneles de prendas */
+.panel-prendas { position: relative; padding: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.panel-prendas .pr { aspect-ratio: 108 / 129; }
+.panel-prendas .pr img { object-fit: contain; }
+.panel-prendas .horizontal img { object-fit: cover; }
+.puntos { position: absolute; right: 10px; bottom: 6px; width: 20px; filter: none; }
+.mas-flotante { position: absolute; right: -6px; bottom: -18px; width: 48px; height: 48px; z-index: 2; }
+.rayo { width: 22px; height: 22px; display: inline-block; vertical-align: -5px; margin-left: 4px; }
+.pregunta { font-size: 1.5625rem; font-weight: 600; text-align: center; margin-bottom: 6px; }
+.bloque { margin-top: 4px; }
+.bloque.combina .sub { text-align: center; }
 
-.puntos {
-  position: absolute;
-  right: 8px;
-  bottom: 1px;
-  font-size: .7rem;
-  letter-spacing: 1px;
-  line-height: 1;
-}
-.mas-flotante {
-  position: absolute;
-  right: -4px;
-  bottom: -14px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.25);
-  background: rgba(255,255,255,.2);
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.mas-flotante svg {
-  width: 20px; height: 20px; fill: none;
-  stroke: #fff; stroke-width: 2.4; stroke-linecap: round;
-}
-.rayo {
-  width: 13px; height: 13px; vertical-align: -2px; margin-left: 4px;
-  fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round;
-}
-
-/* Colores nuevos de prendas (los demás están en armario.css) */
-.bolso    { background: linear-gradient(135deg, #9a8a55, #4a4328); }
-.zapas    { background: linear-gradient(135deg, #3d3d33, #1a1a16); }
-.jersey   { background: repeating-linear-gradient(0deg, #2b3558 0 6px, #46537f 6px 9px); }
-.cam-neg  { background: linear-gradient(135deg, #222, #000); }
-.short    { background: linear-gradient(135deg, #e8dcc0, #cdbf9c); }
-
-/* ===== Buscador de tiendas (hoja inferior) ===== */
-.fondo-busca {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, .55);
-  z-index: 20;
-  display: none;
-  justify-content: center;
-  align-items: flex-end;
-}
-.fondo-busca.visible { display: flex; }
-
-.hoja-busca {
-  width: 100%;
-  max-width: 430px;
-  background: var(--card);
-  border-radius: 22px 22px 0 0;
-  padding: 18px 16px 30px;
-  max-height: 80vh;
-  overflow-y: auto;
-  animation: sube .25s ease-out;
-}
-@keyframes sube {
-  from { transform: translateY(100%); }
-  to   { transform: translateY(0); }
-}
-.hoja-busca h3 { font-size: .9rem; margin-bottom: 10px; text-align: center; }
-.hoja-busca input { background: #2c3a55; margin-bottom: 12px; }
-
+/* Buscador de tiendas (hoja inferior) */
+.hoja .campo { background: #2c3a55; margin-bottom: 12px; }
 .lista-tiendas { display: flex; flex-direction: column; gap: 8px; }
-.item-tienda {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(255,255,255,.08);
-  font-weight: 600;
-  font-size: .9rem;
-  cursor: pointer;
-}
-.item-tienda .ini {
-  width: 34px; height: 34px; border-radius: 8px;
-  background: #fff; color: #111;
-  display: grid; place-items: center;
-  font-size: .75rem; font-weight: 800;
-}
-.sin-resultados { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px; }
+.item-tienda { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 14px; background: rgba(255,255,255,.08); font-weight: 600; }
+.item-tienda .ini { width: 44px; height: 34px; border-radius: 8px; background: #fff; color: #111; display: grid; place-items: center; font-weight: 800; overflow: hidden; }
+.item-tienda .ini img { width: 100%; height: 100%; object-fit: cover; }
+.sin-resultados { text-align: center; color: var(--muted); padding: 10px; }

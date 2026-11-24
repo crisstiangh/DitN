@@ -1,0 +1,28 @@
+/* Login y Crear cuenta */
+.acceso { gap: 0; }
+.face-id {
+  width: 96px; height: 96px; border-radius: 26px; background: #000;
+  display: grid; place-items: center; margin-bottom: 70px;
+}
+.face-id svg { width: 64px; height: 64px; }
+
+.tarjeta {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 304px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 47px;
+  padding: 26px 41px 32px;
+  text-align: center;
+}
+.tarjeta h1 { font-size: 1.75rem; font-weight: 700; line-height: 1.12; margin-bottom: 28px; }
+.tarjeta .btn { margin-top: 20px; }
+.tarjeta .btn:first-of-type { margin-top: 0; }
+
+.formulario label { display: block; text-align: left; font-size: 1.125rem; font-weight: 700; margin: 0 0 6px 4px; }
+.formulario .campo { margin-bottom: 18px; }
+.formulario .pista { text-align: right; font-size: .75rem; opacity: .7; margin: -12px 4px 14px; }
+
+.o-tambien { position: relative; z-index: 1; font-size: .75rem; opacity: .7; margin: 18px 0 12px; }
+.social { white-space: nowrap; font-size: 1rem; padding: 14px 10px; position: relative; z-index: 1; width: 222px; display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px; }
+.social img { width: 28px; height: 28px; object-fit: contain; }
+.social.apple img { filter: invert(1); }

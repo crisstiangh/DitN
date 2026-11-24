@@ -1,146 +1,87 @@
-/* Esta pantalla empieza arriba, no centrada */
-.app-top {
-  justify-content: flex-start;
-  align-items: stretch;
-  padding: 56px 16px 110px;
-  gap: 16px;
-}
+/* Mi armario (con modo edición) */
+.saludo { font-size: 1.5625rem; font-weight: 600; text-align: center; margin-bottom: 4px; }
+.app { -webkit-touch-callout: none; }
+.editando { user-select: none; -webkit-user-select: none; }
+#app img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 
-.saludo {
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
+/* Los bloques se colocan en filas; Escanear + Ideas van lado a lado si están juntos */
+#bloques { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 12px; }
+.bloque { position: relative; }
+.b-armario, .b-outfits { flex: 0 0 100%; }
+.b-escanear { flex: 0 0 calc(46% - 6px); }
+.b-ideas { flex: 0 0 calc(54% - 6px); }
 
-.sub {
-  font-size: .72rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
+.bloque .sub { margin-bottom: 8px; }
+.b-escanear .sub, .b-ideas .sub { text-align: center; }
+.b-outfits .sub { margin-left: 8px; }
 
-/* ===== Mi armario ===== */
-.armario {
-  position: relative;
-  border-radius: 20px;
-  padding: 10px 10px 22px;
-}
-.armario h2 {
-  text-align: center;
-  font-size: .72rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.fila-prendas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
+/* Mi armario */
+.armario { position: relative; padding: 14px 18px 40px; margin: 0 -2px; }
+.armario h2 { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 10px; }
+.fila-prendas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fila-prendas .pr { aspect-ratio: 1 / 1; }
+.fila-prendas .pr:nth-child(n+4) { display: none; }            /* solo la primera fila */
+.expandido .fila-prendas .pr:nth-child(n+4) { display: block; }  /* desplegado: todas */
+.expandido .bloque:not(.b-armario) { display: none; }
 
-/* Cada prenda es un recuadro; si metes una <img> dentro, la cubre */
-.prenda {
-  aspect-ratio: 1 / 1.05;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.prenda img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chevron { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); width: 56px; height: 56px; z-index: 3; }
+.chevron img { transition: transform .25s; }
+.expandido .chevron img { transform: rotate(180deg); }
+.puntos-mas { display: none; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 26px; }
+.expandido .puntos-mas { display: block; }
+.expandido .armario { padding-bottom: 56px; }
 
-.zapatillas { background: linear-gradient(135deg, #f4f4f6, #d9d9de); }
-.pantalon   { background: linear-gradient(180deg, #2a2a2e, #0e0e10); }
-.camiseta   { background: linear-gradient(135deg, #3b5a9a, #1d2b4d 60%, #7a7f8c); }
-.gris       { background: linear-gradient(135deg, #e6e6e8, #bdbec3); }
-.verde      { background: linear-gradient(135deg, #2c6b78, #1a4550); }
-.negro      { background: linear-gradient(135deg, #2b2b2e, #111113); }
-.gorra      { background: linear-gradient(135deg, #f1f1f1, #cfcfd4); }
-.vaquero    { background: linear-gradient(135deg, #8fb0d6, #5f86b5); }
-.sudadera   { background: linear-gradient(135deg, #46507a, #262c4a); }
+/* Escanear + Ideas */
+.escanear { width: 112px; height: 112px; margin: 6px auto 0; border-radius: 34px; display: grid; place-items: center; }
+.escanear img { width: 78px; height: 78px; }
+.ideas { position: relative; height: 150px; border-radius: 28px; }
+.ideas .pr { position: absolute; }
+.ideas .pr:nth-child(1) { width: 66px; height: 66px; left: 16px;  top: 12px; transform: rotate(-6deg); }
+.ideas .pr:nth-child(2) { width: 74px; height: 94px; left: 50%;   top: 46px; transform: translateX(-30%) rotate(4deg); z-index: 2; }
+.ideas .pr:nth-child(3) { width: 62px; height: 62px; right: 14px; top: 10px; transform: rotate(8deg); }
 
-.chevron {
-  position: absolute;
-  left: 50%;
-  bottom: -18px;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(255,255,255,.18);
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.chevron svg {
-  width: 22px; height: 22px; fill: none;
-  stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-}
+/* Outfits */
+.outfits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px 18px; }
+.outfits .pr { aspect-ratio: 108 / 129; }
 
-/* ===== Busca prenda + Ideas para hoy ===== */
-.dos-col {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 14px;
-  margin-top: 8px;
-}
-.buscar {
-  width: 78px;
-  height: 78px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-}
-.buscar svg {
-  width: 42px; height: 42px; fill: none;
-  stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-}
-.ideas {
-  border-radius: 14px;
-  padding: 8px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  height: 108px;
-}
-.ideas .prenda { aspect-ratio: auto; height: 100%; }
-.ideas .prenda:first-child { grid-row: span 2; }
+/* ===== MODO EDICIÓN ===== */
+.barra-edicion { display: none; align-items: center; justify-content: space-between; gap: 8px; font-size: .875rem; font-weight: 600; }
+.barra-edicion .btn { width: auto; padding: 7px 18px; font-size: .9375rem; }
+.editando .barra-edicion { display: flex; }
 
-/* ===== Conjuntos guardados ===== */
-.conjuntos {
-  position: relative;
-  border-radius: 14px;
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.conjuntos::before {
-  /* tarjeta "apilada" de detrás */
-  content: "";
-  position: absolute;
-  inset: 6px -6px -6px 6px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1);
-  z-index: -1;
-}
-.conjuntos .prenda { aspect-ratio: 1 / 1.1; }
+.eb-grupo { display: none; position: absolute; top: -14px; right: -4px; gap: 6px; z-index: 8; }
+.editando .eb-grupo { display: flex; }
+.eb { width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); display: grid; place-items: center; cursor: pointer; }
+.eb svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.eb.on { background: var(--azul); }
+.eb.on svg { stroke: #fff; }
 
-/* ===== Armario desplegable ===== */
-.extra { display: none; }
-.expandido .extra { display: block; }
-.expandido .dos-col,
-.expandido .bloque-conjuntos { display: none; }
+.editando .bloque { touch-action: none; cursor: grab; animation: tiembla .35s ease-in-out infinite alternate; }
+.editando .bloque.arrastrando, .editando .bloque.arrastrando * { animation: none; }
+@keyframes tiembla { from { rotate: -.35deg; } to { rotate: .35deg; } }
+.arrastrando { opacity: .9; box-shadow: 0 14px 30px rgba(0,0,0,.45); border-radius: 26px; z-index: 20; position: relative; transition: none; }
+.editando .escanear { pointer-events: none; }   /* en edición no abre el escáner */
 
-.chevron svg { transition: transform .25s; }
-.expandido .chevron svg { transform: rotate(180deg); }
-.expandido .armario { padding-bottom: 28px; }
+.x-item { display: none; position: absolute; top: 3px; right: 3px; z-index: 5; width: 24px; height: 24px; border-radius: 50%; border: 0; background: #ff3b30; color: #fff; font: 700 .9375rem/1 "Sofia Sans", sans-serif; cursor: pointer; }
+.items-edit .x-item { display: block; }
+.items-edit .pr { touch-action: none; }
+.items-edit .pr.arrastrando { z-index: 20; box-shadow: 0 8px 18px rgba(0,0,0,.5); }
 
-/* Camiseta negra sobre fondo blanco (relleno de las filas extra) */
-.tee { background: #f4f4f6; position: relative; }
-.tee::after {
-  content: "";
-  position: absolute;
-  inset: 14% 12%;
-  background: #111;
-  clip-path: polygon(30% 0, 70% 0, 100% 22%, 85% 40%, 75% 32%, 75% 100%, 25% 100%, 25% 32%, 15% 40%, 0 22%);
-}
+/* Bloques quitados: círculos + para volver a ponerlos */
+.ocultos { display: none; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 4px; }
+.editando .ocultos.hay { display: flex; }
+.oculto-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; color: var(--txt); font-size: .8125rem; font-weight: 600; cursor: pointer; }
+.oculto-btn i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.3); border: 1px solid rgba(255,255,255,.4); }
+.oculto-btn i img { width: 22px; height: 22px; }
+.vacio-arm { text-align: center; color: var(--muted); padding: 20px; }
+
+/* Animaciones del armario */
+@keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+#bloques.anim > .bloque { animation: aparece .55s cubic-bezier(.2,.8,.2,1) backwards; }
+#bloques.anim > .bloque:nth-child(2) { animation-delay: .08s; }
+#bloques.anim > .bloque:nth-child(3) { animation-delay: .16s; }
+#bloques.anim > .bloque:nth-child(4) { animation-delay: .24s; }
+.expandido .fila-prendas .pr:nth-child(n+4) { animation: aparece .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.expandido .fila-prendas .pr:nth-child(n+7) { animation-delay: .06s; }
+.expandido .fila-prendas .pr:nth-child(n+10) { animation-delay: .12s; }
+.bloque.arrastrando { transition: none; }

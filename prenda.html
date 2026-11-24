@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Prenda</title>
+  <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body data-nav="market">
+  <main class="app">
+    <a href="marketplace.html" class="volver" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
+
+    <section class="glass prenda-foto">
+      <div class="pr" id="foto"></div>
+    </section>
+
+    <div class="fila-sb">
+      <h1 class="prenda-nombre" id="nombre"></h1>
+      <span class="prenda-precio" id="precio"></span>
+    </div>
+
+    <div class="vendedor glass" style="padding:10px 14px;">
+      <div class="avatar" id="avatar"></div>
+      <div><b id="vendedor"></b> (vendedor)<small>★ 4,8 · Usuario confirmado</small></div>
+    </div>
+
+    <div>
+      <h3 class="sub">Talla</h3>
+      <div class="tallas" id="tallas">
+        <button class="talla">XS</button><button class="talla">S</button><button class="talla activa">M</button>
+        <button class="talla">L</button><button class="talla">XL</button>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <a href="#" id="negociar" class="btn btn-glass">Negociar precio</a>
+      <button class="btn btn-azul-s" id="comprar">Comprar ahora</button>
+    </div>
+  </main>
+
+  <script>
+    const id = new URLSearchParams(location.search).get("id") || "abrigo-negro";
+    const p = buscarProducto(id) || PRODUCTOS[0];
+    document.title = "Dress it Now - " + p.nombre;
+    document.getElementById("foto").dataset.color = p.color;
+    document.getElementById("foto").innerHTML = `<img src="img/${p.img}" alt="${p.nombre}">`;
+    document.getElementById("nombre").textContent = p.nombre;
+    document.getElementById("precio").textContent = precioTxt(p.precio);
+    document.getElementById("vendedor").textContent = p.vendedor;
+    document.getElementById("avatar").textContent = p.vendedor.split(" ").map(x => x[0]).join("").slice(0, 2);
+    document.getElementById("negociar").href = "chat.html?id=" + p.id;
+
+    document.getElementById("tallas").addEventListener("click", (e) => {
+      const b = e.target.closest(".talla"); if (!b) return;
+      document.querySelectorAll(".talla").forEach(t => t.classList.remove("activa"));
+      b.classList.add("activa");
+    });
+    const comprar = document.getElementById("comprar");
+    comprar.addEventListener("click", () => { comprar.textContent = "¡Pedido realizado!"; comprar.disabled = true; });
+  </script>
+</body>
+</html>
