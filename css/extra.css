@@ -118,3 +118,78 @@ html:not([data-tema="claro"]):not([data-tema="contraste"]) .menu .btn-rojo { col
 .pedido small { display: block; font-size: .8125rem; font-weight: 400; opacity: .8; margin-top: 3px; }
 .pedido > img { width: 26px; height: 26px; }
 .error { color: #ff6961; font-size: .875rem; min-height: 1.2em; text-align: center; margin: 6px 0; }
+
+/* =====================================================================
+   VERSIÓN AJUSTADA A LAS CAPTURAS DEL PROTOTIPO (sustituye a lo anterior)
+   ===================================================================== */
+
+/* ----- Ajustes ----- */
+.perfil-card { position: relative; margin-top: 40px; padding: 50px 16px 16px; text-align: center; border-radius: 26px; }
+.perfil-card .foto { position: absolute; top: -38px; left: 50%; transform: translateX(-50%); width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 0; background: #fff; }
+.perfil-card .qr { position: absolute; top: -12px; right: -8px; width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; }
+.perfil-card .qr svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.perfil-card h2 { font-size: 1.125rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 14px; }
+.perfil-card h2 img { width: 14px; height: 14px; }
+.perfil-card .linea { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.perfil-card .linea img { width: 20px; height: 20px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; text-align: center; }
+.tile { height: 98px; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.tile img { width: 44px; height: 44px; }
+.tile b { font-size: 1rem; font-weight: 700; line-height: 1; }
+.tiles span { display: block; margin-top: 6px; font-size: 1rem; font-weight: 600; }
+.menu { align-items: center; gap: 12px; margin-top: 6px; }
+.menu .btn { width: 56%; min-width: 190px; font-size: 1.0625rem; font-weight: 700; padding: 14px; }
+.menu .btn-blanco { color: #000; }
+.menu .btn-rojo { color: #fff !important; background: #ff5959; box-shadow: 0 0 16px rgba(255,89,89,.7), inset 0 0 8px rgba(255,255,255,.35); }
+.menu .acc { width: 100%; }
+
+/* ----- Cartera ----- */
+.cartera-tit { text-align: center; font-size: 1.5625rem; font-weight: 500; }
+.saldo-card { padding: 14px 18px 16px; text-align: center; }
+.saldo-card small { display: block; font-size: 1.125rem; font-weight: 600; }
+.saldo-card .cifra { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 2.25rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+.saldo-card .cifra img { width: 28px; height: 28px; }
+.saldo-card .btn { width: 56%; margin: 0 auto; padding: 8px; font-size: 1.125rem; font-weight: 600; border-radius: 999px; }
+.divisor { height: 1px; background: rgba(255,255,255,.7); margin: 0 -16px; }
+html[data-tema="claro"] .divisor, html[data-tema="contraste"] .divisor { background: rgba(0,0,0,.6); }
+.hist { padding: 0 14px; border-radius: 22px; }
+.hist .t { min-height: 38px; border-bottom: 1px solid rgba(255,255,255,.65); font-size: 1.0625rem; font-weight: 600; }
+.hist .t:last-child { border-bottom: 0; }
+.hist .t img { width: 24px; height: 24px; }
+.hist .t b { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
+.hist .t b img { width: 20px; height: 20px; }
+.mas-pos { color: #1fae2e; } .menos-neg { color: #ff4d4d; }
+.pedido { padding: 10px 12px; border-radius: 22px; gap: 12px; }
+.pedido .pr { width: 62px; height: 76px; border-radius: 14px; }
+.pedido .info { flex: 1; font-size: .9375rem; font-weight: 700; }
+.pedido .barra { height: 5px; border-radius: 3px; background: rgba(255,255,255,.25); margin: 8px 0 5px; overflow: hidden; }
+.pedido .barra i { display: block; height: 100%; background: #0a84ff; border-radius: 3px; }
+.pedido .info small { font-size: 1rem; font-weight: 500; opacity: .55; margin: 0; }
+.pedido .ir { width: 30px; height: 30px; flex: none; }
+
+/* ----- Asistente ----- */
+.asist-cab { margin: 0 -16px; padding: 0 0 12px; }
+.tiempo { padding: 12px 10px; border-radius: 22px; gap: 2px; font-size: 1.125rem; font-weight: 600; }
+.tiempo .grados { font-size: 1.75rem; }
+.tiempo .grados img { width: 24px; height: 24px; order: 2; }
+.panel-outfit { padding: 12px 16px 18px; border-radius: 26px; }
+.panel-outfit .recom { border: 0; padding: 0 0 12px; font-size: .75rem; }
+.outfit-grid { display: grid; grid-template-columns: 96px 1fr 96px; grid-template-rows: auto 52px auto; padding: 0 6px; align-items: center; justify-items: center; }
+.outfit-grid .pr { width: 96px; aspect-ratio: 1 / 1.08; border-radius: 16px; }
+.ln-h { width: 100%; height: 1px; background: rgba(255,255,255,.5); }
+.ln-v { width: 1px; height: 100%; background: rgba(255,255,255,.5); }
+.outfit-grid .brillo { position: static; transform: none; width: 34px; height: 34px; }
+.btn-generar { background: #0a84ff; border: 0; color: #fff; font-size: 1.125rem; padding: 14px; }
+.btn-generar img { width: 28px; height: 28px; }
+.asistente .btn-verde { background: #34c759; font-size: 1.125rem; padding: 14px; }
+
+/* ----- Chat ----- */
+.chat-cab-fila { display: flex; align-items: center; gap: 12px; }
+.volver-glass { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; flex: none; background: var(--panel); border: 1px solid var(--panel-borde); }
+.volver-glass img { width: 28px; height: 28px; transform: rotate(90deg); }
+.chat-cab { flex: 1; text-align: center; font-size: 1.0625rem; font-weight: 600; padding-right: 58px; }
+.chat-prod { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+html[data-tema="claro"] .chat-prod { background: #292f3e; }
+.avatar-s { background: #a55d4a !important; }
+.chat-input input { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); font-size: 1rem; font-weight: 600; }
+.chat-input button { display: none; }

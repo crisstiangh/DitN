@@ -10,33 +10,37 @@
 </head>
 <body data-nav="perfil">
   <main class="app">
-    <a href="ajustes.html" class="volver" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
-    <h1 class="titulo">Cartera &amp; Pagos</h1>
+    <h1 class="cartera-tit">Cartera &amp; Pagos</h1>
 
-    <section class="saldo">
+    <section class="saldo-card glass">
       <small>Saldo disponible:</small>
-      <b id="saldo">149,99</b> <b>€</b>
+      <div class="cifra"><span id="saldo">149,99</span> <img src="img/ico-dolar.png" alt="$"></div>
+      <button class="btn btn-glass" id="retirar">Retirar fondos</button>
     </section>
 
-    <button class="btn btn-azul-s" id="retirar" style="max-width:260px;margin:0 auto;">Retirar fondos</button>
+    <div class="divisor"></div>
 
     <section>
-      <h3 class="sub">Historial de Transacciones</h3>
+      <h3 class="sub" style="font-size:1.0625rem;">Historial de Transacciones</h3>
       <div class="glass hist" id="hist"></div>
     </section>
 
     <section>
-      <h3 class="sub">Pedidos Activos</h3>
-      <div style="display:flex;flex-direction:column;gap:10px;">
+      <h3 class="sub" style="font-size:1.0625rem;">Pedidos Activos</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;">
         <article class="glass pedido">
           <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
-          <div class="info">Abrigo negro acolchado<small>En preparación…</small><small>Color: Negro</small></div>
-          <img src="img/ico-flecha-der.png" alt="">
+          <div class="info">Abrigo negro acolchado
+            <div class="barra"><i style="width:60%"></i></div>
+            <small>Negro: 3443/333/800</small></div>
+          <button class="circulo ir" aria-label="Ver pedido"><img src="img/ico-flecha-der.png" alt=""></button>
         </article>
         <article class="glass pedido">
           <div class="pr" data-color="Azul"><img src="img/vaquero.png" alt=""></div>
-          <div class="info">Pantalón azul vaquero<small>En preparación…</small><small>Color: Azul</small></div>
-          <img src="img/ico-flecha-der.png" alt="">
+          <div class="info">Pantalon azul vaquero
+            <div class="barra"><i style="width:25%"></i></div>
+            <small>Azul: 4253/213/090</small></div>
+          <button class="circulo ir" aria-label="Ver pedido"><img src="img/ico-flecha-der.png" alt=""></button>
         </article>
       </div>
     </section>
@@ -66,7 +70,7 @@
       document.getElementById("saldo").textContent = fmt(saldo);
       document.getElementById("hist").innerHTML = movs.map(([ic, t, n]) =>
         `<div class="t"><img src="img/${ic}.png" alt=""><span>${t}</span>
-         <b class="${n >= 0 ? "mas-pos" : "menos-neg"}">${n >= 0 ? "+" : "-"}${fmt(n)}</b></div>`).join("");
+         <b class="${n >= 0 ? "mas-pos" : "menos-neg"}">${n >= 0 ? "+" : "-"}${fmt(n)} <img src="img/ico-dolar.png" alt="$"></b></div>`).join("");
     }
     pintar();
 

@@ -14,6 +14,8 @@
     raiz.dataset.tema = p.tema;
     if (p.dalt) raiz.dataset.dalt = p.dalt; else delete raiz.dataset.dalt;
     raiz.style.setProperty("--escala", p.escala);
+    // Tamaño de interfaz -> cuántas columnas se ven en las cuadrículas: 1 = normal (3 col), 2 = grande (2 col), 3 = muy grande (lista)
+    raiz.dataset.tam = p.escala < 1.1 ? "1" : (p.escala < 1.25 ? "2" : "3");
   }
   aplicar();
 

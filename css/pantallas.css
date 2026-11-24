@@ -63,3 +63,28 @@ html[data-tema="claro"] .fila-an { background: rgba(16,16,16,.6); }
 .fila-an select option { color: #000; }
 .panel-an .btn { margin: 24px auto 0; max-width: 300px; font-size: 1.5625rem; font-weight: 600; padding: 12px; }
 .cargando { opacity: .5; }
+
+/* ===== Marketplace: la cuadrícula depende de "Tamaño de interfaz" =====
+   A  -> 3 columnas  (Marketplace)
+   A+ -> 2 columnas  (Marketplace simplificado)
+   A++ -> lista      (Marketplace ultra simplificado) */
+html[data-tam="2"] .rejilla { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+html[data-tam="2"] .prod .pr { aspect-ratio: 1 / 1.1; }
+html[data-tam="2"] .prod p { font-size: 1rem; color: var(--panel-txt); }
+
+html[data-tam="3"] .rejilla { grid-template-columns: 1fr; gap: 0; }
+html[data-tam="3"] .prod {
+  display: grid; grid-template-columns: 100px 1fr; grid-template-areas: "img precio" "img nombre";
+  column-gap: 16px; align-content: center; text-align: left;
+  background: none; border: 0; border-bottom: 1px solid rgba(128,128,128,.55); border-radius: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none; padding: 14px 6px; color: var(--txt);
+}
+html[data-tam="3"] .prod .pr { grid-area: img; aspect-ratio: 1 / 1.05; }
+html[data-tam="3"] .prod .precio { grid-area: precio; position: static; justify-self: start; align-self: end; background: rgba(255,255,255,.25); color: inherit; font-size: 1rem; padding: 4px 10px; border-radius: 999px; }
+html[data-tam="3"] .prod p { grid-area: nombre; align-self: start; font-size: 1.25rem; font-weight: 600; color: var(--txt); margin-top: 6px; min-height: 0; }
+
+/* Marketplace: buscador con micro y avisos */
+.buscador .mic { margin-left: auto; }
+.tab { position: relative; }
+.tab .aviso { position: absolute; top: -4px; left: -2px; min-width: 16px; height: 16px; border-radius: 50%; background: #ff3b30; color: #fff; font-size: .6875rem; font-weight: 700; display: grid; place-items: center; }
+.linea-sep { height: 1px; background: rgba(128,128,128,.55); margin: 0 -16px; }

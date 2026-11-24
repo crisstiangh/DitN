@@ -12,23 +12,31 @@
   <main class="app asistente">
 
     <h1 class="asist-cab">¿Qué nos ponemos hoy?</h1>
+    <div class="divisor" style="margin-top:-8px;"></div>
 
-    <div class="tiempo">
+    <section class="tiempo glass">
       <span>Hace fresco hoy en tu ciudad</span>
-      <div class="grados"><img src="img/ico-lluvia.png" alt=""> 13º C</div>
-    </div>
-
-    <h3 class="recom">Tu outfit recomendado hoy</h3>
-
-    <section class="outfit-grid" id="grid">
-      <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
-      <div class="pr" data-color="Azul y marrón"><img src="img/jersey-rayas.png" alt=""></div>
-      <div class="pr" data-color="Azul claro"><img src="img/pantalon-azul.png" alt=""></div>
-      <div class="pr" data-color="Blanco"><img src="img/zapatillas.png" alt=""></div>
-      <img class="brillo" src="img/ico-brillo.png" alt="">
+      <div class="grados">13º C <img src="img/ico-lluvia.png" alt=""></div>
     </section>
 
-    <button class="btn btn-glass btn-generar" id="generar">Generar otra opción <img src="img/ico-lapiz-ia.png" alt=""></button>
+    <section class="panel-outfit glass">
+      <h3 class="recom">Tu outfit recomendado hoy</h3>
+      <div class="outfit-grid" id="grid">
+        <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
+        <div class="ln-h"></div>
+        <div class="pr" data-color="Azul y marrón"><img src="img/jersey-rayas.png" alt=""></div>
+
+        <div class="ln-v"></div>
+        <img class="brillo" src="img/ico-brillo.png" alt="">
+        <div class="ln-v"></div>
+
+        <div class="pr" data-color="Azul claro"><img src="img/pantalon-azul.png" alt=""></div>
+        <div class="ln-h"></div>
+        <div class="pr" data-color="Blanco"><img src="img/zapatillas.png" alt=""></div>
+      </div>
+    </section>
+
+    <button class="btn btn-generar" id="generar">Generar otra opción <img src="img/ico-lapiz-ia.png" alt=""></button>
     <button class="btn btn-verde" id="guardar">Guardar el outfit</button>
   </main>
 
