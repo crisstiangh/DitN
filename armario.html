@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Mi armario</title>
+  <script src="js/app.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/armario.css">
 </head>
 <body data-nav="armario">
-  <main class="app app-top" id="app">
+  <main class="app" id="app">
 
     <h1 class="saludo">Hola de nuevo <span id="nombre">Pedro</span></h1>
 
@@ -16,64 +17,62 @@
     <section class="glass armario">
       <h2>Mi armario</h2>
       <div class="fila-prendas">
-        <div class="prenda zapatillas"></div>
-        <div class="prenda pantalon"></div>
-        <div class="prenda camiseta"></div>
+        <div class="pr" data-color="Blanco"><img src="img/zapatillas.png" alt="Zapatillas"></div>
+        <div class="pr" data-color="Negro"><img src="img/pantalon-negro.png" alt="Pantalón negro"></div>
+        <div class="pr" data-color="Gris y azul"><img src="img/camiseta-estampada.jpg" alt="Camiseta"></div>
 
         <!-- Filas extra: solo se ven al desplegar -->
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
-        <div class="prenda tee extra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
+        <div class="pr extra" data-color="Negro"><img src="img/camiseta-negra.png" alt="Camiseta negra"></div>
       </div>
-      <button class="chevron" id="btnChevron" aria-label="Ver más">
-        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+      <img class="puntos-mas" src="img/ico-puntos.png" alt="">
+      <button class="chevron circulo" id="btnChevron" aria-label="Ver más / ver menos">
+        <img src="img/ico-chevron.png" alt="">
       </button>
     </section>
 
-    <!-- BUSCA PRENDA + IDEAS -->
+    <!-- ESCANEAR PRENDA + IDEAS PARA HOY -->
     <div class="dos-col">
       <section>
-        <h3 class="sub">Busca prenda</h3>
-        <a href="analisis.html" class="buscar glass" aria-label="Buscar prenda">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
-            <circle cx="11" cy="11" r="3.5"/><path d="M14 14l3 3"/>
-          </svg>
+        <h3 class="sub">Escanear prenda</h3>
+        <a href="escaner.html" class="escanear glass" aria-label="Escanear prenda">
+          <img src="img/ico-escanear.png" alt="">
         </a>
       </section>
 
       <section>
         <h3 class="sub">Ideas para hoy</h3>
         <div class="ideas glass">
-          <div class="prenda gorra"></div>
-          <div class="prenda sudadera"></div>
-          <div class="prenda vaquero"></div>
+          <div class="pr i1" data-color="Blanco"><img src="img/camiseta-blanca.png" alt=""></div>
+          <div class="pr i2" data-color="Azul"><img src="img/vaquero.png" alt=""></div>
+          <div class="pr i3" data-color="Azul y marrón"><img src="img/jersey-rayas.png" alt=""></div>
         </div>
       </section>
     </div>
 
-    <!-- CONJUNTOS GUARDADOS -->
-    <section class="bloque-conjuntos">
-      <h3 class="sub">Conjuntos guardados</h3>
-      <div class="conjuntos glass">
-        <div class="prenda gris"></div>
-        <div class="prenda verde"></div>
-        <div class="prenda negro"></div>
+    <!-- OUTFITS GUARDADOS -->
+    <section class="bloque-outfits">
+      <h3 class="sub">Outfits guardados</h3>
+      <div class="outfits glass">
+        <div class="pr" data-color="Gris"><img src="img/pantalon-gris.png" alt=""></div>
+        <div class="pr" data-color="Turquesa"><img src="img/sudadera-turquesa.png" alt=""></div>
+        <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
       </div>
     </section>
 
   </main>
 
-  <script src="js/nav.js"></script>
   <script>
     // Nombre guardado en el registro
-    const guardado = localStorage.getItem("usuario");
+    let guardado = null;
+    try { guardado = localStorage.getItem("usuario"); } catch (e) {}
     if (guardado) document.getElementById("nombre").textContent = guardado;
 
     // Flechita: despliega / pliega el armario completo

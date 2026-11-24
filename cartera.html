@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Cartera &amp; Pagos</title>
+  <script src="js/app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body data-nav="perfil">
+  <main class="app">
+    <a href="ajustes.html" class="volver" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
+    <h1 class="titulo">Cartera &amp; Pagos</h1>
+
+    <section class="saldo">
+      <small>Saldo disponible:</small>
+      <b id="saldo">149,99</b> <b>€</b>
+    </section>
+
+    <button class="btn btn-azul-s" id="retirar" style="max-width:260px;margin:0 auto;">Retirar fondos</button>
+
+    <section>
+      <h3 class="sub">Historial de Transacciones</h3>
+      <div class="glass hist" id="hist"></div>
+    </section>
+
+    <section>
+      <h3 class="sub">Pedidos Activos</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <article class="glass pedido">
+          <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
+          <div class="info">Abrigo negro acolchado<small>En preparación…</small><small>Color: Negro</small></div>
+          <img src="img/ico-flecha-der.png" alt="">
+        </article>
+        <article class="glass pedido">
+          <div class="pr" data-color="Azul"><img src="img/vaquero.png" alt=""></div>
+          <div class="info">Pantalón azul vaquero<small>En preparación…</small><small>Color: Azul</small></div>
+          <img src="img/ico-flecha-der.png" alt="">
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOJA: RETIRAR FONDOS -->
+  <div class="fondo" id="fondo">
+    <div class="hoja">
+      <h3>Retirar fondos</h3>
+      <input class="campo" id="importe" type="number" inputmode="decimal" min="1" step="0.01" placeholder="Importe en €" style="background:#2c3a55">
+      <p class="error" id="error"></p>
+      <button class="btn btn-verde" id="confirmar">Confirmar retirada</button>
+    </div>
+  </div>
+
+  <script>
+    let saldo = 149.99;
+    // [icono, texto, importe]
+    const movs = [
+      ["ico-camiseta", "Venta Camiseta", 19.99],
+      ["ico-ingreso",  "Depositado",     20.00],
+      ["ico-chaleco",  "Venta Chaleco",  24.99],
+      ["ico-retirada", "Retirado",      -50.00]
+    ];
+    const fmt = (n) => Math.abs(n).toFixed(2).replace(".", ",");
+    function pintar() {
+      document.getElementById("saldo").textContent = fmt(saldo);
+      document.getElementById("hist").innerHTML = movs.map(([ic, t, n]) =>
+        `<div class="t"><img src="img/${ic}.png" alt=""><span>${t}</span>
+         <b class="${n >= 0 ? "mas-pos" : "menos-neg"}">${n >= 0 ? "+" : "-"}${fmt(n)}</b></div>`).join("");
+    }
+    pintar();
+
+    const fondo = document.getElementById("fondo");
+    document.getElementById("retirar").addEventListener("click", () => {
+      document.getElementById("importe").value = ""; document.getElementById("error").textContent = "";
+      fondo.classList.add("visible");
+    });
+    fondo.addEventListener("click", (e) => { if (e.target === fondo) fondo.classList.remove("visible"); });
+    document.getElementById("confirmar").addEventListener("click", () => {
+      const v = parseFloat(document.getElementById("importe").value);
+      const err = document.getElementById("error");
+      if (!(v > 0)) { err.textContent = "Introduce un importe válido"; return; }
+      if (v > saldo) { err.textContent = "No tienes saldo suficiente"; return; }
+      saldo = Math.round((saldo - v) * 100) / 100;
+      movs.push(["ico-retirada", "Retirado", -v]);
+      pintar(); fondo.classList.remove("visible");
+    });
+  </script>
+</body>
+</html>

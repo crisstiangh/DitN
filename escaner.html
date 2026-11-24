@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Escáner</title>
+  <script src="js/app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body data-nav="armario">
+  <main class="app sin-padding" style="padding-top:0; gap:0;">
+
+    <!-- Foto de la prenda ya escaneada (con las etiquetas de la IA) -->
+    <img class="foto-escaner" src="img/foto-escaner.jpg" alt="Prenda escaneada">
+
+    <section class="panel-an">
+      <h2>Análisis técnico de prenda</h2>
+
+      <label class="fila-an"><span>Tipo de prenda:</span>
+        <select id="a-tipo"><option>Analizando…</option><option>Camiseta</option><option>Sudadera</option><option>Pantalón</option><option>Chaqueta</option></select></label>
+      <label class="fila-an"><span>Marca</span>
+        <select id="a-marca"><option>Analizando…</option><option>Patagonia</option><option>Zara</option><option>Nike</option><option>Otra</option></select></label>
+      <label class="fila-an"><span>Color primario</span>
+        <select id="a-c1"><option>Analizando…</option><option>Navy Blue</option><option>Negro</option><option>Blanco</option><option>Gris</option></select></label>
+      <label class="fila-an"><span>Color secundario</span>
+        <select id="a-c2"><option>Analizando…</option><option>Borg Blue</option><option>Azul medio</option><option>Beige</option><option>Ninguno</option></select></label>
+
+      <button class="btn btn-verde" id="btnGuardar" disabled>Guardar el outfit</button>
+    </section>
+
+  </main>
+
+  <script>
+    // Resultado de pega: la IA "rellena" los campos poco a poco
+    const campos = [["a-tipo", 1], ["a-marca", 1], ["a-c1", 1], ["a-c2", 1]];
+    const btn = document.getElementById("btnGuardar");
+    document.querySelectorAll(".fila-an select").forEach(s => s.classList.add("cargando"));
+    campos.forEach(([id, i], n) => {
+      setTimeout(() => {
+        const s = document.getElementById(id);
+        s.selectedIndex = i; s.classList.remove("cargando");
+        if (n === campos.length - 1) btn.disabled = false;
+      }, 600 + n * 450);
+    });
+    btn.addEventListener("click", () => {
+      btn.textContent = "¡Guardado!"; btn.disabled = true;
+      setTimeout(() => (window.location.href = "armario.html"), 800);
+    });
+  </script>
+</body>
+</html>

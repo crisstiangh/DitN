@@ -1,146 +1,43 @@
-/* Esta pantalla empieza arriba, no centrada */
-.app-top {
-  justify-content: flex-start;
-  align-items: stretch;
-  padding: 56px 16px 110px;
-  gap: 16px;
-}
+/* Mi armario */
+.saludo { font-size: 1.5625rem; font-weight: 600; text-align: center; margin-bottom: 8px; }
 
-.saludo {
-  text-align: center;
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
+.armario { position: relative; padding: 14px 18px 40px; margin: 0 -2px; }
+.armario h2 { font-size: 1.25rem; font-weight: 700; text-align: center; margin-bottom: 10px; }
+.fila-prendas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fila-prendas .pr { aspect-ratio: 1 / 1; }
+.fila-prendas .pr img { object-fit: contain; }
 
-.sub {
-  font-size: .72rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-/* ===== Mi armario ===== */
-.armario {
-  position: relative;
-  border-radius: 20px;
-  padding: 10px 10px 22px;
-}
-.armario h2 {
-  text-align: center;
-  font-size: .72rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.fila-prendas {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-/* Cada prenda es un recuadro; si metes una <img> dentro, la cubre */
-.prenda {
-  aspect-ratio: 1 / 1.05;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.prenda img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.zapatillas { background: linear-gradient(135deg, #f4f4f6, #d9d9de); }
-.pantalon   { background: linear-gradient(180deg, #2a2a2e, #0e0e10); }
-.camiseta   { background: linear-gradient(135deg, #3b5a9a, #1d2b4d 60%, #7a7f8c); }
-.gris       { background: linear-gradient(135deg, #e6e6e8, #bdbec3); }
-.verde      { background: linear-gradient(135deg, #2c6b78, #1a4550); }
-.negro      { background: linear-gradient(135deg, #2b2b2e, #111113); }
-.gorra      { background: linear-gradient(135deg, #f1f1f1, #cfcfd4); }
-.vaquero    { background: linear-gradient(135deg, #8fb0d6, #5f86b5); }
-.sudadera   { background: linear-gradient(135deg, #46507a, #262c4a); }
-
-.chevron {
-  position: absolute;
-  left: 50%;
-  bottom: -18px;
-  transform: translateX(-50%);
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,.2);
-  background: rgba(255,255,255,.18);
-  backdrop-filter: blur(10px);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.chevron svg {
-  width: 22px; height: 22px; fill: none;
-  stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
-}
-
-/* ===== Busca prenda + Ideas para hoy ===== */
-.dos-col {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 14px;
-  margin-top: 8px;
-}
-.buscar {
-  width: 78px;
-  height: 78px;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-}
-.buscar svg {
-  width: 42px; height: 42px; fill: none;
-  stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-}
-.ideas {
-  border-radius: 14px;
-  padding: 8px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  height: 108px;
-}
-.ideas .prenda { aspect-ratio: auto; height: 100%; }
-.ideas .prenda:first-child { grid-row: span 2; }
-
-/* ===== Conjuntos guardados ===== */
-.conjuntos {
-  position: relative;
-  border-radius: 14px;
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.conjuntos::before {
-  /* tarjeta "apilada" de detrás */
-  content: "";
-  position: absolute;
-  inset: 6px -6px -6px 6px;
-  border-radius: 14px;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.1);
-  z-index: -1;
-}
-.conjuntos .prenda { aspect-ratio: 1 / 1.1; }
-
-/* ===== Armario desplegable ===== */
+/* Filas extra: solo al desplegar */
 .extra { display: none; }
 .expandido .extra { display: block; }
-.expandido .dos-col,
-.expandido .bloque-conjuntos { display: none; }
+.expandido .dos-col, .expandido .bloque-outfits { display: none; }
 
-.chevron svg { transition: transform .25s; }
-.expandido .chevron svg { transform: rotate(180deg); }
-.expandido .armario { padding-bottom: 28px; }
-
-/* Camiseta negra sobre fondo blanco (relleno de las filas extra) */
-.tee { background: #f4f4f6; position: relative; }
-.tee::after {
-  content: "";
-  position: absolute;
-  inset: 14% 12%;
-  background: #111;
-  clip-path: polygon(30% 0, 70% 0, 100% 22%, 85% 40%, 75% 32%, 75% 100%, 25% 100%, 25% 32%, 15% 40%, 0 22%);
+.chevron {
+  position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%);
+  width: 56px; height: 56px; z-index: 3;
 }
+.chevron img { transition: transform .25s; }
+.expandido .chevron img { transform: rotate(180deg); }
+.puntos-mas { display: none; position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 26px; }
+.expandido .puntos-mas { display: block; }
+.expandido .armario { padding-bottom: 56px; }
+
+/* Escanear prenda + Ideas para hoy */
+.dos-col { display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px; margin-top: 18px; }
+.dos-col .sub { text-align: center; }
+.escanear {
+  width: 112px; height: 112px; margin: 6px auto 0;
+  border-radius: 34px; display: grid; place-items: center;
+}
+.escanear img { width: 78px; height: 78px; }
+
+.ideas { position: relative; height: 150px; border-radius: 28px; }
+.ideas .pr { position: absolute; }
+.ideas .i1 { width: 66px; height: 66px; left: 16px;  top: 12px; transform: rotate(-6deg); }
+.ideas .i2 { width: 74px; height: 94px; left: 50%;   top: 46px; transform: translateX(-30%) rotate(4deg); z-index: 2; }
+.ideas .i3 { width: 62px; height: 62px; right: 14px; top: 10px; transform: rotate(8deg); }
+
+/* Outfits guardados */
+.bloque-outfits .sub { margin-left: 8px; }
+.outfits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px 18px; }
+.outfits .pr { aspect-ratio: 108 / 129; }

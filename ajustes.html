@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Ajustes</title>
+  <script src="js/app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body data-nav="perfil">
+  <main class="app">
+
+    <h1 class="titulo">¿Algún cambio por aquí?</h1>
+
+    <section class="perfil">
+      <img class="foto" src="img/perfil-pedro.jpg" alt="Foto de perfil">
+      <h2>Pedro Gallego Pirlea</h2>
+      <div class="linea"><img src="img/ico-verificado.png" alt=""> Usuario confirmado</div>
+      <div class="linea"><img src="img/ico-estrella.png" alt=""> 4.8 (120 Reseñas)</div>
+    </section>
+
+    <section class="contadores">
+      <div><img src="img/ico-bolsa-blanca.png" alt=""><b>15</b><span>Mis prendas</span></div>
+      <div><img src="img/ico-lista.png" alt=""><b>18</b><span>Mis ventas</span></div>
+      <div><img src="img/ico-corazon.png" alt=""><b>7</b><span>Guardados</span></div>
+    </section>
+
+    <section class="menu">
+      <button class="btn btn-glass" id="btnAcc">Accesibilidad</button>
+
+      <div class="glass acc" id="acc">
+        <div class="fila"><span>Tema Claro</span><button class="interruptor" id="swClaro" aria-label="Tema claro"></button></div>
+        <div class="fila"><span>Alto Contraste</span><button class="interruptor" id="swCont" aria-label="Alto contraste"></button></div>
+        <div class="fila clic" id="filaDalt"><span>Daltonismo</span><span class="valor" id="valorDalt">Desactivado ›</span></div>
+        <div class="fila"><span>Tamaño de interfaz:</span>
+          <div class="tam" id="tam"><button data-e="0.9">A-</button><button data-e="1">A</button><button data-e="1.15">A+</button></div></div>
+      </div>
+
+      <button class="btn btn-glass">Editar perfil</button>
+      <a href="cartera.html" class="btn btn-glass">Cartera &amp; Pagos</a>
+      <a href="index.html" class="btn btn-rojo">Cerrar sesión</a>
+    </section>
+  </main>
+
+  <!-- HOJA DALTONISMO + TEST RÁPIDO -->
+  <div class="fondo" id="fondo">
+    <div class="hoja" id="hoja"></div>
+  </div>
+
+  <script>
+    const NOMBRES = { protanopia: "Protanopía", deuteranopia: "Deuteranopía", tritanopia: "Tritanopía" };
+    const sw = (id) => document.getElementById(id);
+
+    // ---- Panel de accesibilidad ----
+    sw("btnAcc").addEventListener("click", () => sw("acc").classList.toggle("abierto"));
+
+    function pintarAjustes() {
+      const p = DN.prefs();
+      sw("swClaro").classList.toggle("on", p.tema === "claro");
+      sw("swCont").classList.toggle("on", p.tema === "contraste");
+      sw("valorDalt").textContent = (p.dalt ? NOMBRES[p.dalt] : "Desactivado") + " ›";
+      document.querySelectorAll("#tam button").forEach(b => b.classList.toggle("on", Number(b.dataset.e) === Number(p.escala)));
+    }
+    sw("swClaro").addEventListener("click", () => { DN.set("tema", DN.prefs().tema === "claro" ? "oscuro" : "claro"); pintarAjustes(); });
+    sw("swCont").addEventListener("click",  () => { DN.set("tema", DN.prefs().tema === "contraste" ? "oscuro" : "contraste"); pintarAjustes(); });
+    sw("tam").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { DN.set("escala", Number(b.dataset.e)); pintarAjustes(); } });
+
+    // ---- Daltonismo ----
+    const fondo = sw("fondo"), hoja = sw("hoja");
+    const cerrar = () => { fondo.classList.remove("visible"); pintarAjustes(); };
+    fondo.addEventListener("click", (e) => { if (e.target === fondo) cerrar(); });
+    sw("filaDalt").addEventListener("click", () => { vistaOpciones(); fondo.classList.add("visible"); });
+
+    function vistaOpciones() {
+      const act = DN.prefs().dalt;
+      hoja.innerHTML = `
+        <h3>Daltonismo</h3>
+        <button class="opcion-dalt ${act === "protanopia" ? "on" : ""}" data-d="protanopia">Protanopía<small>Dificultad con el rojo</small></button>
+        <button class="opcion-dalt ${act === "deuteranopia" ? "on" : ""}" data-d="deuteranopia">Deuteranopía<small>Dificultad con el verde</small></button>
+        <button class="opcion-dalt ${act === "tritanopia" ? "on" : ""}" data-d="tritanopia">Tritanopía<small>Dificultad con el azul-amarillo</small></button>
+        <p class="test-ayuda">¿No sabes cuál elegir?</p>
+        <button class="btn btn-azul-s" id="hacerTest">Hacer test rápido (30s)</button>`;
+      hoja.querySelectorAll(".opcion-dalt").forEach(b => b.addEventListener("click", () => {
+        DN.set("dalt", DN.prefs().dalt === b.dataset.d ? "" : b.dataset.d);   // tocar otra vez lo desactiva
+        vistaOpciones();
+      }));
+      sw("hacerTest").addEventListener("click", () => test(0, 0));
+    }
+
+    // Test de placas (Ishihara) de 3 preguntas
+    const placas = [
+      { img: "test-29.jpg", ok: "29", opc: ["70", "29", "No veo número"] },
+      { img: "test-74.jpg", ok: "74", opc: ["74", "21", "No veo número"] },
+      { img: "test-12.jpg", ok: "12", opc: ["17", "No veo número", "12"] }
+    ];
+    function test(i, aciertos) {
+      if (i >= placas.length) return resultado(aciertos);
+      const pl = placas[i];
+      hoja.innerHTML = `
+        <h3>Test rápido · ${i + 1}/3</h3>
+        <p class="test-ayuda">¿Qué número ves?</p>
+        <img class="test-plano" src="img/${pl.img}" alt="Placa de color">
+        <div class="test-resp">${pl.opc.map(o => `<button data-o="${o}">${o}</button>`).join("")}</div>`;
+      hoja.querySelectorAll(".test-resp button").forEach(b => b.addEventListener("click", () =>
+        test(i + 1, aciertos + (b.dataset.o === pl.ok ? 1 : 0))));
+    }
+    function resultado(aciertos) {
+      const normal = aciertos === placas.length;
+      hoja.innerHTML = `
+        <div class="test-res">
+          <h3>${normal ? "Sin daltonismo detectado" : "Perfil recomendado:"}</h3>
+          ${normal ? "" : `<p style="font-size:1.5rem;font-weight:700;margin:6px 0 10px;">Deuteranopía</p>
+            <p class="test-ayuda" style="margin-bottom:16px;">Se activarán etiquetas de color y patrones visuales para ayudarte a combinar prendas sin confusiones.</p>`}
+          ${normal ? "" : `<button class="btn btn-verde" id="aplicar">Aplicar ajuste ahora</button>`}
+          <button class="btn btn-glass" id="repetir" style="border-color:rgba(255,255,255,.3)">Repetir test</button>
+        </div>`;
+      if (!normal) sw("aplicar").addEventListener("click", () => { DN.set("dalt", "deuteranopia"); cerrar(); });
+      sw("repetir").addEventListener("click", () => test(0, 0));
+    }
+
+    pintarAjustes();
+  </script>
+</body>
+</html>

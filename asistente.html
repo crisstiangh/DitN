@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Asistente</title>
+  <script src="js/app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+</head>
+<body data-nav="ia">
+  <main class="app asistente">
+
+    <h1 class="asist-cab">¿Qué nos ponemos hoy?</h1>
+
+    <div class="tiempo">
+      <span>Hace fresco hoy en tu ciudad</span>
+      <div class="grados"><img src="img/ico-lluvia.png" alt=""> 13º C</div>
+    </div>
+
+    <h3 class="recom">Tu outfit recomendado hoy</h3>
+
+    <section class="outfit-grid" id="grid">
+      <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
+      <div class="pr" data-color="Azul y marrón"><img src="img/jersey-rayas.png" alt=""></div>
+      <div class="pr" data-color="Azul claro"><img src="img/pantalon-azul.png" alt=""></div>
+      <div class="pr" data-color="Blanco"><img src="img/zapatillas.png" alt=""></div>
+      <img class="brillo" src="img/ico-brillo.png" alt="">
+    </section>
+
+    <button class="btn btn-glass btn-generar" id="generar">Generar otra opción <img src="img/ico-lapiz-ia.png" alt=""></button>
+    <button class="btn btn-verde" id="guardar">Guardar el outfit</button>
+  </main>
+
+  <script>
+    // Combinaciones de pega: [imagen, color]
+    const outfits = [
+      [["abrigo-negro.png","Negro"], ["jersey-rayas.png","Azul y marrón"], ["pantalon-azul.png","Azul claro"], ["zapatillas.png","Blanco"]],
+      [["americana-azul.png","Azul marino"], ["camiseta-negra.png","Negro"], ["vaquero.png","Azul"], ["zapatillas.png","Blanco"]],
+      [["sudadera-turquesa.png","Turquesa"], ["camiseta-blanca.png","Blanco"], ["pantalon-gris.png","Gris"], ["zapas-oferta.png","Negro"]]
+    ];
+    let n = 0;
+    const grid = document.getElementById("grid");
+    document.getElementById("generar").addEventListener("click", () => {
+      n = (n + 1) % outfits.length;
+      grid.style.opacity = 0;
+      setTimeout(() => {
+        grid.querySelectorAll(".pr").forEach((el, i) => {
+          el.dataset.color = outfits[n][i][1];
+          el.querySelector("img").src = "img/" + outfits[n][i][0];
+        });
+        grid.style.opacity = 1;
+      }, 200);
+    });
+    const guardar = document.getElementById("guardar");
+    guardar.addEventListener("click", () => {
+      guardar.textContent = "¡Guardado!"; guardar.disabled = true;
+      setTimeout(() => (window.location.href = "armario.html"), 800);
+    });
+  </script>
+</body>
+</html>

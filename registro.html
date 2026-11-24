@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Crear cuenta</title>
+  <script src="js/app.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/acceso.css">
+</head>
+<body data-nav="ninguno">
+  <main class="app centro acceso">
+    <div class="patron izq" id="p1"></div>
+    <div class="patron der" id="p2"></div>
+
+    <section class="tarjeta">
+      <h1>¡Encantado de<br>conocerte!</h1>
+      <form id="registro" class="formulario">
+        <label for="email">Correo electrónico</label>
+        <input class="campo" id="email" type="email" required>
+
+        <label for="usuario">Nombre de usuario</label>
+        <input class="campo" id="usuario" type="text" required>
+
+        <label for="pass">Contraseña</label>
+        <input class="campo" id="pass" type="password" minlength="8" required>
+        <p class="pista">Mínimo 8 carácteres</p>
+
+        <button class="btn btn-azul" type="submit">Empecemos</button>
+      </form>
+    </section>
+
+    <p class="o-tambien">o también</p>
+    <a href="armario.html" class="btn btn-blanco social"><img src="img/ico-google.png" alt="">Log in with Google</a>
+    <a href="armario.html" class="btn btn-negro social apple"><img src="img/ico-apple.png" alt="">Log in with Apple</a>
+  </main>
+
+  <script>
+    const txt = "DitN ".repeat(40);
+    document.getElementById("p1").textContent = txt;
+    document.getElementById("p2").textContent = txt;
+    // Autenticación de pega: guardamos el nombre y pasamos a la app
+    document.getElementById("registro").addEventListener("submit", (e) => {
+      e.preventDefault();
+      try { localStorage.setItem("usuario", document.getElementById("usuario").value); } catch (err) {}
+      window.location.href = "armario.html";
+    });
+  </script>
+</body>
+</html>

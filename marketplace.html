@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dress it Now - Marketplace</title>
+  <title>Dress it Now - Re-venta</title>
+  <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/armario.css">
   <link rel="stylesheet" href="css/pantallas.css">
 </head>
 <body data-nav="market">
-  <main class="app app-top">
+  <main class="app">
 
     <label class="buscador glass">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -25,42 +26,29 @@
     </div>
 
     <section class="rejilla" id="rejilla"></section>
-
     <div class="paginas"><i></i><i></i><i class="on"></i><i></i><i></i></div>
 
   </main>
 
-  <script src="js/nav.js"></script>
   <script>
-    // Productos de pega: c = color, cat = h (hombre) / m (mujer) / u (unisex)
-    const productos = [
-      { n: "Abrigo negro",      p: "40,00€", c: "c-abrigo",   cat: "h" },
-      { n: "Pantalón azul",     p: "24,99€", c: "c-azul",     cat: "u" },
-      { n: "Sudadera negra",    p: "29,99€", c: "c-negro",    cat: "u" },
-      { n: "Americana azul",    p: "69,99€", c: "c-marino",   cat: "h" },
-      { n: "Vaquero azul",      p: "34,99€", c: "c-azul",     cat: "u" },
-      { n: "Sudadera beige",    p: "24,99€", c: "c-beige",    cat: "m" },
-      { n: "Pantalón gris chándal", p: "24,99€", c: "c-gris", cat: "u" },
-      { n: "Jersey rayas",      p: "29,99€", c: "c-jersey",   cat: "h" },
-      { n: "Bolso beige",       p: "34,99€", c: "c-bolso",    cat: "m" }
-    ];
-
+    // Los 9 primeros productos son los del marketplace (el resto salen en otras pantallas)
+    const lista = PRODUCTOS.slice(0, 9);
     const rejilla = document.getElementById("rejilla");
     const q = document.getElementById("q");
     let cat = "todo";
 
     function pintar() {
       const texto = q.value.trim().toLowerCase();
-      const res = productos.filter(x =>
-        x.n.toLowerCase().includes(texto) &&
-        (cat === "todo" || x.cat === cat || x.cat === "u")
-      );
+      const res = lista.filter(x =>
+        x.nombre.toLowerCase().includes(texto) &&
+        (cat === "todo" || x.cat === cat || x.cat === "u"));
       rejilla.innerHTML = res.length
         ? res.map(x => `
-            <div class="prod">
-              <div class="prenda ${x.c}"><span class="precio">${x.p}</span></div>
-              <p>${x.n}</p>
-            </div>`).join("")
+            <article class="prod glass" data-prenda="${x.id}">
+              <span class="precio">${precioTxt(x.precio)}</span>
+              <div class="pr" data-color="${x.color}"><img src="img/${x.img}" alt="${x.nombre}"></div>
+              <p>${x.nombre}</p>
+            </article>`).join("")
         : '<p class="vacio">Sin resultados</p>';
     }
 
