@@ -203,7 +203,6 @@ html[data-tema="claro"] .volver img, html[data-tema="contraste"] .volver img { f
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   color: #000;
 }
-.nav a.activo { background: rgba(255, 255, 255, 0.6); }
 .nav img { width: 30px; height: 30px; }
 .nav span { display: none; font-size: .6875rem; font-weight: 700; line-height: 1; }
 
@@ -211,7 +210,7 @@ html[data-tema="claro"] .volver img, html[data-tema="contraste"] .volver img { f
 html[data-tema="contraste"] .nav { background: #fff; border: 2px solid #000; border-radius: 26px; }
 html[data-tema="contraste"] .nav a { height: 62px; border-radius: 20px; }
 html[data-tema="contraste"] .nav span { display: block; }
-html[data-tema="contraste"] .nav a.activo { background: #000; color: #fff; }
+html[data-tema="contraste"] .nav a.activo { color: #fff; }
 html[data-tema="contraste"] .nav a.activo img { filter: invert(1); }
 
 /* ===== Patrón "DitN" del fondo de login y registro ===== */
@@ -223,3 +222,110 @@ html[data-tema="contraste"] .nav a.activo img { filter: invert(1); }
 }
 .patron.izq { left: 4px; }
 .patron.der { right: 4px; transform: rotate(180deg); }
+
+
+/* =====================================================================
+   LIQUID GLASS  (imitación del material de Apple)
+   - Reflejo en las esquinas (gradiente) + borde brillante arriba-izquierda
+   - Desenfoque con saturación, y sombra suave para dar profundidad
+   - La refracción SVG (#lg-refrac) solo la dibuja Chrome; en Safari se ignora
+   ===================================================================== */
+:root {
+  --vidrio-brillo: linear-gradient(135deg, rgba(255,255,255,.24) 0%, rgba(255,255,255,.07) 36%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.16) 100%);
+  --vidrio-sombra:
+    inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.65),
+    inset -1.5px -1.5px 1px -.5px rgba(255,255,255,.28),
+    inset 0 0 22px rgba(255,255,255,.06),
+    inset 0 -14px 22px -16px rgba(255,255,255,.4),
+    0 12px 28px rgba(0,0,0,.28);
+}
+html .glass, html .btn-glass, html .volver-glass, html .circulo {
+  background: var(--vidrio-brillo), var(--panel);
+  border-color: rgba(255,255,255,.1);
+  box-shadow: var(--vidrio-sombra);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+}
+html .circulo { background: var(--vidrio-brillo), rgba(255,255,255,.16); }
+html .circulo, html .nav {
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.08);
+  backdrop-filter: url(#lg-refrac) blur(16px) saturate(190%) brightness(1.08);
+}
+html .nav {
+  background: var(--vidrio-brillo), rgba(255,255,255,.34);
+  border-color: rgba(255,255,255,.35);
+  box-shadow: var(--vidrio-sombra);
+}
+.nav a { position: relative; z-index: 1; }
+.nav .burbuja {
+  position: absolute; top: 5px; bottom: 5px; left: 6px; width: calc((100% - 12px) / 5);
+  border-radius: 999px;
+  background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.4));
+  box-shadow: inset 1px 1px 1px rgba(255,255,255,.95), inset 0 0 12px rgba(255,255,255,.45), 0 3px 10px rgba(0,0,0,.2);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform .55s cubic-bezier(.3, 1.45, .5, 1);
+}
+html[data-tema="contraste"] .nav .burbuja { background: #000; border-radius: 20px; box-shadow: none; }
+
+/* Alto contraste: sin efectos, bordes claros y nítidos */
+html[data-tema="contraste"] .glass, html[data-tema="contraste"] .btn-glass,
+html[data-tema="contraste"] .volver-glass, html[data-tema="contraste"] .circulo {
+  background: #101010; box-shadow: none; border: 2px solid #000; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+html[data-tema="contraste"] .nav { background: #fff; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Luz ambiente detrás del cristal (para que se note el desenfoque) */
+.app > * { position: relative; z-index: 1; }
+.app::before {
+  content: ""; position: fixed; top: 0; bottom: 0; left: 50%; width: min(100%, 430px);
+  translate: -50% 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 38% at 12% 10%, rgba(40,110,255,.38), transparent 70%),
+    radial-gradient(52% 36% at 95% 42%, rgba(0,200,180,.22), transparent 70%),
+    radial-gradient(60% 40% at 20% 92%, rgba(150,70,255,.24), transparent 70%);
+  animation: deriva 16s ease-in-out infinite alternate;
+}
+html[data-tema="claro"] .app::before {
+  background:
+    radial-gradient(60% 38% at 12% 10%, rgba(255,255,255,.6), transparent 70%),
+    radial-gradient(55% 38% at 95% 50%, rgba(90,140,255,.28), transparent 70%),
+    radial-gradient(60% 40% at 20% 92%, rgba(255,255,255,.45), transparent 70%);
+}
+html[data-tema="contraste"] .app::before { display: none; }
+@keyframes deriva { to { transform: translate3d(0, -3%, 0) scale(1.12); } }
+
+/* =====================================================================
+   ANIMACIONES
+   ===================================================================== */
+@keyframes entra  { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+@keyframes fundido { from { opacity: 0; } }
+@keyframes pop    { from { opacity: 0; transform: translateY(8px) scale(.85); } }
+
+/* Entrada de cada pantalla: los elementos aparecen escalonados */
+.app > *:not(.patron):not(.volver) { animation: entra .55s cubic-bezier(.2,.8,.2,1) backwards; }
+.app > *:nth-child(2) { animation-delay: .05s; } .app > *:nth-child(3) { animation-delay: .10s; }
+.app > *:nth-child(4) { animation-delay: .15s; } .app > *:nth-child(5) { animation-delay: .20s; }
+.app > *:nth-child(6) { animation-delay: .25s; } .app > *:nth-child(7) { animation-delay: .30s; }
+.app > *:nth-child(n+8) { animation-delay: .35s; }
+
+/* Salida al cambiar de pantalla */
+.app { transition: opacity .17s ease, transform .17s ease; }
+html.saliendo .app { opacity: 0; transform: translateY(-8px); }
+
+/* Pulsaciones: rebote al tocar */
+.btn, .circulo, .tab, .talla, .eb, .nav a, .opcion-dalt, .test-resp button, .volver, .volver-glass, a.glass, .oculto-btn, .prod, .pr[data-prenda] {
+  transition: scale .18s cubic-bezier(.3,1.6,.5,1), background-color .25s, opacity .2s;
+}
+.btn:active, .circulo:active, .tab:active, .talla:active, .eb:active, .nav a:active, .opcion-dalt:active,
+.test-resp button:active, .volver:active, .volver-glass:active, a.glass:active, .oculto-btn:active, .prod:active, .pr[data-prenda]:active { scale: .94; }
+
+/* Hojas inferiores */
+.fondo.visible { animation: fundido .22s ease-out; }
+.hoja { animation: sube .38s cubic-bezier(.2,.9,.3,1.05); }
+
+.tab { transition: background-color .25s, color .25s, scale .18s cubic-bezier(.3,1.6,.5,1); }
+.interruptor { transition: background-color .25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}

@@ -209,7 +209,9 @@
     let nombre = null;
     try { nombre = localStorage.getItem("usuario"); } catch (e) {}
     if (nombre) document.getElementById("nombre").textContent = nombre;
+    cont.classList.add("anim");
     render();
+    setTimeout(() => cont.classList.remove("anim"), 900);   // la animación de entrada solo la primera vez
   </script>
 </body>
 </html>

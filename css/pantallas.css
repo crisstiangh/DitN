@@ -88,3 +88,7 @@ html[data-tam="3"] .prod p { grid-area: nombre; align-self: start; font-size: 1.
 .tab { position: relative; }
 .tab .aviso { position: absolute; top: -4px; left: -2px; min-width: 16px; height: 16px; border-radius: 50%; background: #ff3b30; color: #fff; font-size: .6875rem; font-weight: 700; display: grid; place-items: center; }
 .linea-sep { height: 1px; background: rgba(128,128,128,.55); margin: 0 -16px; }
+
+.fila-an select { transition: opacity .5s; }
+.prod { animation: pop .35s cubic-bezier(.3,1.3,.5,1) backwards; }
+.rejilla .prod:nth-child(3n+2) { animation-delay: .04s; } .rejilla .prod:nth-child(3n) { animation-delay: .08s; }

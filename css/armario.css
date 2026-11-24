@@ -74,3 +74,14 @@
 .oculto-btn i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.3); border: 1px solid rgba(255,255,255,.4); }
 .oculto-btn i img { width: 22px; height: 22px; }
 .vacio-arm { text-align: center; color: var(--muted); padding: 20px; }
+
+/* Animaciones del armario */
+@keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+#bloques.anim > .bloque { animation: aparece .55s cubic-bezier(.2,.8,.2,1) backwards; }
+#bloques.anim > .bloque:nth-child(2) { animation-delay: .08s; }
+#bloques.anim > .bloque:nth-child(3) { animation-delay: .16s; }
+#bloques.anim > .bloque:nth-child(4) { animation-delay: .24s; }
+.expandido .fila-prendas .pr:nth-child(n+4) { animation: aparece .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.expandido .fila-prendas .pr:nth-child(n+7) { animation-delay: .06s; }
+.expandido .fila-prendas .pr:nth-child(n+10) { animation-delay: .12s; }
+.bloque.arrastrando { transition: none; }

@@ -37,21 +37,52 @@
     { id: "perfil",  href: "ajustes.html",     txt: "Perfil",   ico: "ico-perfil" }
   ];
 
+  // Refracción del cristal (Chrome); en otros navegadores se ignora sin problema
+  const svg = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refrac" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="ruido"/>
+    <feGaussianBlur in="ruido" stdDeviation="2" result="suave"/>
+    <feDisplacementMap in="SourceGraphic" in2="suave" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`;
+
+  // Cambio de pantalla con transición: la pantalla se desvanece y después se navega
+  function ir(url) {
+    if (raiz.classList.contains("saliendo")) return;
+    raiz.classList.add("saliendo");
+    setTimeout(() => { window.location.href = url; }, 170);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const h = a.getAttribute("href");
+    if (!h || h.startsWith("#") || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    ir(a.href);
+  });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) raiz.classList.remove("saliendo"); });
+
   document.addEventListener("DOMContentLoaded", () => {
+    document.body.insertAdjacentHTML("afterbegin", svg);
     const activo = document.body.dataset.nav;
     if (activo !== "ninguno") {
       const nav = document.createElement("nav");
       nav.className = "nav";
-      nav.innerHTML = items.map(i =>
+      const idx = items.findIndex(i => i.id === activo);
+      nav.innerHTML = '<i class="burbuja"></i>' + items.map(i =>
         `<a href="${i.href}" class="${i.id === activo ? "activo" : ""}" aria-label="${i.txt}">
            <img src="img/${i.ico}.png" alt=""><span>${i.txt}</span>
          </a>`).join("");
+      // La burbuja se desliza desde el icono de la pantalla anterior hasta el actual
+      let prev = idx;
+      try { const g = sessionStorage.getItem("dn-nav"); if (g !== null && g !== "") prev = Number(g); } catch (e) {}
+      nav.style.setProperty("--i", prev);
       document.body.appendChild(nav);
+      requestAnimationFrame(() => requestAnimationFrame(() => nav.style.setProperty("--i", idx)));
+      try { sessionStorage.setItem("dn-nav", idx); } catch (e) {}
     }
     // Tocar una prenda con data-prenda abre su ficha
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-prenda]");
-      if (el) window.location.href = "prenda.html?id=" + el.dataset.prenda;
+      if (el) ir("prenda.html?id=" + el.dataset.prenda);
     });
   });
 })();
