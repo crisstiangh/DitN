@@ -32,11 +32,8 @@
   </main>
 
   <script>
-    const KEY = "dn-guardadas";
-    let ids = null;
-    try { ids = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!Array.isArray(ids)) ids = ["n-zapatillas", "n-pantalon-negro", "z-jersey-rayas", "z-americana", "z-vaquero-azul", "z-sudadera-turquesa"];
-    const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {} };
+    let ids = cargarGuardadas();
+    const guardar = () => guardarGuardadas(ids);
     const rejilla = document.getElementById("rejilla");
 
     function pintar() {

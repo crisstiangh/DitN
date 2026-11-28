@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Asistente</title>
   <script src="js/app.js"></script>
+  <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
 </head>
@@ -62,8 +63,13 @@
     });
     const guardar = document.getElementById("guardar");
     guardar.addEventListener("click", () => {
-      guardar.textContent = "¡Guardado!"; guardar.disabled = true;
-      setTimeout(() => (window.location.href = "armario.html"), 800);
+      // El outfit que se ve ahora mismo se guarda en "Outfits guardados" con el nombre que elijas
+      const prendas = outfits[n].map(o => [o[0], o[1]]);
+      pedirNombreOutfit(prendas, "Outfit de 13º", (nombre) => {
+        guardar.textContent = "¡Guardado!"; guardar.disabled = true;
+        toast("Outfit «" + nombre + "» guardado");
+        setTimeout(() => (window.location.href = "armario.html"), 900);
+      });
     });
   </script>
 </body>

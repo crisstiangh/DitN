@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Mi armario</title>
   <script src="js/app.js"></script>
+  <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/armario.css">
 </head>
@@ -35,22 +36,9 @@
        - Lápiz (✎)  edita las prendas del bloque: arrastrar para ordenar y × para quitar
        Todo se guarda en el navegador (localStorage).
        ========================================================= */
-    const KEY = "dn-armario";
-    const POR_DEFECTO = {
-      orden: ["armario", "escanear", "ideas", "outfits"],
-      ocultos: [],
-      armario: [
-        ["zapatillas.png", "Blanco"], ["pantalon-negro.png", "Negro"], ["camiseta-estampada.jpg", "Gris y azul"],
-        ...Array(9).fill(["camiseta-negra.png", "Negro"])
-      ],
-      ideas:   [["camiseta-blanca.png", "Blanco"], ["vaquero.png", "Azul"], ["jersey-rayas.png", "Azul y marrón"]],
-      outfits: [["pantalon-gris.png", "Gris"], ["sudadera-turquesa.png", "Turquesa"], ["abrigo-negro.png", "Negro"]]
-    };
     const NOMBRES = { armario: "Mi armario", escanear: "Escanear prenda", ideas: "Ideas para hoy", outfits: "Outfits guardados" };
-    let st;
-    try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    if (!st || !st.orden) st = JSON.parse(JSON.stringify(POR_DEFECTO));
-    const guardar = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+    let st = cargarArmario();
+    const guardar = () => guardarArmario(st);
 
     const app = document.getElementById("app");
     const cont = document.getElementById("bloques");
@@ -62,6 +50,19 @@
 
     const pr = (arr, id) => arr.map((p, k) =>
       `<div class="pr" data-k="${k}" data-color="${p[1]}"><img src="img/${p[0]}" alt=""><button class="x-item" data-quitar="${id}:${k}" aria-label="Quitar">×</button></div>`).join("");
+
+    const tarjetaOutfit = (o, k) => `
+      <article class="of glass" data-k="${k}">
+        <div class="of-img">${o.p.map(p => `<div class="pr" data-color="${p[1]}"><img src="img/${p[0]}" alt=""></div>`).join("")}</div>
+        <div class="of-info"><b>${o.n}</b><span>${fechaBonita(o.f)}</span></div>
+        <button class="x-item" data-quitar="outfits:${k}" aria-label="Quitar">×</button>
+      </article>`;
+
+    const tarjetaCombo = (c, k) => `
+      <article class="combo glass">
+        <div class="combo-cab"><b>${c.n}</b><button class="btn-mini" data-combo="${k}">Guardar outfit</button></div>
+        <div class="combo-fila">${c.p.map(p => `<div class="pr" data-color="${p[1]}"><img src="img/${p[0]}" alt=""></div>`).join("")}</div>
+      </article>`;
 
     function contenido(id) {
       if (id === "armario") return `
@@ -76,10 +77,14 @@
         <a href="escaner.html" class="escanear glass" aria-label="Escanear prenda"><img src="img/ico-escanear.png" alt=""></a>`;
       if (id === "ideas") return `
         <h3 class="sub">Ideas para hoy</h3>
-        <div class="ideas glass" data-grid="ideas">${pr(st.ideas, "ideas")}</div>`;
+        <div class="ideas glass" data-grid="ideas">${pr(st.ideas, "ideas")}</div>
+        <div class="combos">${COMBOS.map(tarjetaCombo).join("")}</div>
+        <button class="mas-ideas circulo" id="btnIdeas" aria-label="Ver más ideas"><img src="img/ico-mas.png" alt=""></button>`;
       return `
         <h3 class="sub">Outfits guardados</h3>
-        <div class="outfits glass" data-grid="outfits">${pr(st.outfits, "outfits")}</div>`;
+        <div class="outfits-lista" data-grid="outfits">${st.outfits.map(tarjetaOutfit).join("")}</div>
+        ${st.outfits.length ? "" : '<p class="vacio-arm" style="padding:10px 6px">Aún no tienes outfits guardados. Guárdalos desde «Ideas para hoy» o desde el Asistente IA.</p>'}
+        ${st.outfits.length > 2 ? '<button class="chevron-of circulo" id="btnOutfits" aria-label="Ver todos los outfits"><img src="img/ico-chevron.png" alt=""></button>' : ""}`;
     }
 
     function render() {
@@ -99,8 +104,14 @@
       if (itemsDe) { const g = cont.querySelector(`[data-b="${itemsDe}"] [data-grid]`); if (g) g.classList.add("items-edit"); }
       if (!st.orden.length) cont.innerHTML = '<p class="vacio-arm">No hay nada aquí. Pulsa un "+" de abajo para añadir bloques.</p>';
       enlazarPrendas();
-      const ch = document.getElementById("btnChevron");
-      if (ch) ch.addEventListener("click", () => { app.classList.toggle("expandido"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      // Cada bloque se despliega por separado (y los demás se esconden)
+      const desplegar = (btnId, clase) => {
+        const b = document.getElementById(btnId);
+        if (b) b.addEventListener("click", () => { app.classList.toggle(clase); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      };
+      desplegar("btnChevron", "expandido");
+      desplegar("btnIdeas", "exp-ideas");
+      desplegar("btnOutfits", "exp-outfits");
     }
 
     // ---------- modo edición ----------
@@ -108,7 +119,7 @@
     function salirEdicion()  { editando = false; itemsDe = null; app.classList.remove("editando"); render(); }
     document.getElementById("btnListo").addEventListener("click", salirEdicion);
     document.getElementById("btnReset").addEventListener("click", () => {
-      st = JSON.parse(JSON.stringify(POR_DEFECTO)); guardar(); itemsDe = null; render();
+      st = armarioDefecto(); guardar(); itemsDe = null; render();
     });
 
     // Pulsación larga en cualquier parte de la pantalla
@@ -144,6 +155,9 @@
       } else if (b.dataset.lapiz) {
         itemsDe = itemsDe === b.dataset.lapiz ? null : b.dataset.lapiz;
         render();
+      } else if (b.dataset.combo !== undefined) {
+        const c = COMBOS[Number(b.dataset.combo)];
+        pedirNombreOutfit(c.p, c.n, (n) => { st = cargarArmario(); render(); toast("Outfit «" + n + "» guardado"); });
       } else if (b.dataset.quitar) {
         const [id, k] = b.dataset.quitar.split(":");
         st[id].splice(Number(k), 1); guardar(); render();
@@ -198,7 +212,7 @@
       ["armario", "outfits"].forEach(id => {
         const g = cont.querySelector(`.b-${id} [data-grid]`);
         if (!g) return;
-        ordenable(g, ".pr", () => g.classList.contains("items-edit"), () => {
+        ordenable(g, id === "outfits" ? ".of" : ".pr", () => g.classList.contains("items-edit"), () => {
           st[id] = [...g.children].map(c => st[id][Number(c.dataset.k)]);
           guardar(); render();
         });
@@ -206,9 +220,7 @@
     }
 
     // ---------- arranque ----------
-    let nombre = null;
-    try { nombre = localStorage.getItem("usuario"); } catch (e) {}
-    if (nombre) document.getElementById("nombre").textContent = nombre;
+    document.getElementById("nombre").textContent = cargarPerfil().nombre.split(" ")[0];
     cont.classList.add("anim");
     render();
     setTimeout(() => cont.classList.remove("anim"), 900);   // la animación de entrada solo la primera vez

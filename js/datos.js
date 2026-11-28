@@ -63,3 +63,20 @@ function buscarEnTiendas(id) {
   }
   return null;
 }
+
+// Prendas guardadas (corazón). Se comparten entre Compra, Guardadas y Ajustes
+const GUARDADAS_DEFECTO = ["n-zapatillas", "n-pantalon-negro", "z-jersey-rayas", "z-americana", "z-vaquero-azul", "z-sudadera-turquesa", "z-bolso"];
+function cargarGuardadas() {
+  try { const g = JSON.parse(localStorage.getItem("dn-guardadas")); if (Array.isArray(g)) return g; } catch (e) {}
+  return GUARDADAS_DEFECTO.slice();
+}
+function guardarGuardadas(ids) { try { localStorage.setItem("dn-guardadas", JSON.stringify(ids)); } catch (e) {} }
+
+// Cartera y pedidos (se guardan en el navegador)
+function cargarCartera() {
+  try { const c = JSON.parse(localStorage.getItem("dn-cartera")); if (c && typeof c.saldo === "number") return c; } catch (e) {}
+  return { saldo: 149.99, movs: [["ico-camiseta", "Venta Camiseta", 19.99], ["ico-ingreso", "Depositado", 20.00], ["ico-chaleco", "Venta Chaleco", 24.99], ["ico-retirada", "Retirado", -50.00]] };
+}
+function guardarCartera(c) { try { localStorage.setItem("dn-cartera", JSON.stringify(c)); } catch (e) {} }
+function cargarPedidos() { try { return JSON.parse(localStorage.getItem("dn-pedidos")) || []; } catch (e) { return []; } }
+function anadirPedido(p) { const l = cargarPedidos(); l.unshift(p); try { localStorage.setItem("dn-pedidos", JSON.stringify(l)); } catch (e) {} }

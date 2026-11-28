@@ -322,3 +322,6 @@ html.saliendo .app { opacity: 0; transform: translateY(-8px); }
 }
 [data-tienda] { cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
 [data-tienda]:active { scale: .95; }
+
+/* Aviso breve (toast) */
+.toast { position: fixed; left: 50%; bottom: 110px; translate: -50% 0; z-index: 80; background: rgba(20,30,50,.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .9375rem; box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: pop .35s cubic-bezier(.3,1.4,.5,1); }

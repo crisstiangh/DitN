@@ -204,3 +204,23 @@ html[data-tema="claro"] .chat-prod { background: #292f3e; }
 .outfit-grid .brillo { animation: brilla 2.4s ease-in-out infinite; }
 @keyframes brilla { 50% { transform: scale(1.2) rotate(12deg); opacity: .75; } }
 .acc.abierto { animation: entra .35s cubic-bezier(.2,.8,.2,1); }
+
+/* ===== Ajustes: tiles pulsables, QR, ventas, prendas, editar perfil ===== */
+.tiles > button, .tiles > a { background: none; border: 0; color: inherit; font: inherit; text-align: center; cursor: pointer; display: block; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.tiles > button:active, .tiles > a:active { scale: .93; }
+.qr-vista { text-align: center; }
+.qr-caja { background: #fff; border-radius: 28px; padding: 16px; width: min(100%, 320px); margin: 4px auto 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: pop .45s cubic-bezier(.3,1.4,.5,1); }
+.qr-caja img { width: 100%; border-radius: 12px; }
+.resumen-v { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.resumen-v div { background: rgba(255,255,255,.08); border-radius: 18px; padding: 10px; text-align: center; }
+.resumen-v b { display: block; font-size: 1.375rem; } .resumen-v span { font-size: .8125rem; opacity: .7; }
+.fila-v { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.fila-v .pr { width: 44px; height: 52px; flex: none; border-radius: 10px; }
+.fila-v .info { flex: 1; min-width: 0; font-size: .9375rem; } .fila-v .info b { display: block; } .fila-v .info span { font-size: .75rem; opacity: .7; }
+.rejilla-p { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rejilla-p .pr { aspect-ratio: 1 / 1.1; }
+.foto-edit { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.foto-edit img { width: 78px; height: 78px; border-radius: 50%; object-fit: cover; background: #fff; }
+.form-p label { display: block; font-weight: 700; margin: 10px 0 5px 4px; font-size: .9375rem; }
+.form-p .campo { background: #2c3a55; padding: 12px 16px; }
+.form-p textarea.campo { height: 70px; resize: none; border-radius: 18px; }

@@ -71,7 +71,7 @@
       else if (filtro === "nuevo") lista = lista.filter(p => p.nuevo);
       else if (filtro === "h" || filtro === "m") lista = lista.filter(p => p.cat === filtro || p.cat === "u");
       rejilla.innerHTML = lista.length ? lista.map(p => `
-        <article class="mc glass ${p.id === destacada ? "destacada" : ""}">
+        <article class="mc glass ${p.id === destacada ? "destacada" : ""}" data-comprar="${slug}:${p.id}">
           ${p.antes ? '<span class="mc-oferta">Oferta</span>' : ""}
           <div class="pr" data-color="${p.color}">
             <img src="img/${p.img}" alt="${p.nombre}">
