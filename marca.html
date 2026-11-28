@@ -3,76 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dress it Now - Zara</title>
+  <title>Dress it Now - Tienda</title>
   <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pantallas.css">
 </head>
 <body data-nav="tiendas">
   <main class="app sin-padding" style="padding-top:0; gap:0;">
 
-    <header class="cab-marca">
-      <a href="inicio.html" class="volver" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
-      <img class="logo-grande" src="img/logo-zara-grande.png" alt="ZARA">
-      <button class="btn-seguir" id="btnSeguir">Seguir marca</button>
+    <header class="marca-cab">
+      <a href="inicio.html" class="volver" id="atras" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
+      <img id="logo" alt="">
     </header>
 
-    <div class="cuerpo-marca">
-      <p class="lema">Novedades y ofertas exclusivas para ti</p>
+    <div class="marca-cuerpo">
+      <button class="btn-seguir" id="btnSeguir">Seguir marca</button>
+      <p class="centrado" style="font-size:1rem;font-weight:600;">Novedades y ofertas exclusivas para ti</p>
 
-      <div class="tabs" id="tabs">
-        <button class="tab activa">Newest</button>
-        <button class="tab">Hombre</button>
-        <button class="tab">Mujer</button>
-        <button class="tab">Estilos</button>
+      <div class="seg glass" id="seg">
+        <button class="rebajas" data-f="rebajas">Rebajas</button>
+        <button data-f="nuevo">News!</button>
+        <button data-f="h">Hombre</button>
+        <button data-f="m">Mujer</button>
+        <button data-f="estilos">Estilos</button>
       </div>
 
-      <section class="rejilla-2">
-        <article class="card-marca glass">
-          <div class="pr" data-color="Gris"><span class="badge-outfits"><img src="img/ico-bolsa-mas.png" alt="">+2 outfits</span><img src="img/pantalon-gris.png" alt=""></div>
-          <h4>Pantalón gris<br>chándal</h4>
-          <div class="pr-linea"><span></span><span class="precio-m">24,99€</span></div>
-        </article>
-
-        <article class="card-marca glass" data-prenda="sudadera-negra">
-          <div class="pr" data-color="Negro"><span class="badge-outfits"><img src="img/ico-bolsa-mas.png" alt="">+3 outfits</span><span class="badge-oferta">Oferta</span><img src="img/sudadera-negra.png" alt=""></div>
-          <h4>Sudadera<br>negra</h4>
-          <div class="pr-linea"><span></span><span class="precio-m"><s>34,99€</s></span></div>
-          <div class="pr-linea"><span></span><span class="precio-m oferta">22,99€</span></div>
-        </article>
-
-        <article class="card-marca glass" data-prenda="camiseta-negra">
-          <div class="pr" data-color="Negro"><span class="badge-outfits"><img src="img/ico-bolsa-mas.png" alt="">+5 outfits</span><img src="img/camiseta-negra.png" alt=""></div>
-          <h4>Camiseta<br>negra</h4>
-          <div class="pr-linea"><span></span><span class="precio-m">14,99€</span></div>
-        </article>
-
-        <article class="card-marca glass" data-prenda="sudadera-turquesa">
-          <div class="pr" data-color="Turquesa"><span class="badge-outfits"><img src="img/ico-bolsa-mas.png" alt="">+1 outfits</span><img src="img/sudadera-turquesa.png" alt=""></div>
-          <h4>Sudadera<br>turquesa</h4>
-          <div class="pr-linea"><span></span><span class="precio-m">34,99€</span></div>
-        </article>
-      </section>
-
+      <section class="mc-rejilla" id="rejilla"></section>
       <div class="paginas"><i></i><i></i><i class="on"></i><i></i><i></i></div>
     </div>
-
   </main>
 
   <script>
-    // Seguir marca / Siguiendo
+    // marca.html?t=zara&p=z-bolso  ->  catálogo de Zara con la prenda tocada la primera
+    const params = new URLSearchParams(location.search);
+    const slug = params.get("t") || "zara";
+    const destacada = params.get("p");
+    const tienda = TIENDAS[slug] || { nombre: params.get("n") || slug, logo: null, productos: [] };
+
+    document.title = "Dress it Now - " + tienda.nombre;
+    const logo = document.getElementById("logo");
+    if (tienda.logo) { logo.src = "img/" + tienda.logo; logo.className = tienda.grande ? "logo-grande" : "logo-tile"; logo.alt = tienda.nombre; }
+    else { logo.outerHTML = `<h1 style="color:#111;font-size:2.5rem;font-weight:800;">${tienda.nombre}</h1>`; }
+
+    // Volver a donde veníamos (Tiendas o Prendas guardadas)
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) document.getElementById("atras").href = document.referrer; } catch (e) {}
+
+    // Seguir marca (se recuerda)
     const btn = document.getElementById("btnSeguir");
+    const KEY = "dn-siguiendo";
+    let sig = []; try { sig = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+    function pintarSeguir() { const s = sig.includes(slug); btn.classList.toggle("siguiendo", s); btn.textContent = s ? "Siguiendo ✓" : "Seguir marca"; }
     btn.addEventListener("click", () => {
-      const sigue = btn.classList.toggle("siguiendo");
-      btn.textContent = sigue ? "Siguiendo ✓" : "Seguir marca";
+      sig = sig.includes(slug) ? sig.filter(x => x !== slug) : [...sig, slug];
+      try { localStorage.setItem(KEY, JSON.stringify(sig)); } catch (e) {}
+      pintarSeguir();
     });
-    // Pestañas (solo cambia la seleccionada)
-    document.getElementById("tabs").addEventListener("click", (e) => {
-      const b = e.target.closest(".tab");
-      if (!b) return;
-      document.querySelectorAll(".tab").forEach(t => t.classList.remove("activa"));
-      b.classList.add("activa");
+    pintarSeguir();
+
+    // Catálogo con filtros (tocar la pestaña activa la quita)
+    let filtro = null;
+    const rejilla = document.getElementById("rejilla");
+    function pintar() {
+      let lista = tienda.productos.slice();
+      if (destacada) lista.sort((a, b) => (b.id === destacada) - (a.id === destacada));
+      if (filtro === "rebajas") lista = lista.filter(p => p.antes);
+      else if (filtro === "nuevo") lista = lista.filter(p => p.nuevo);
+      else if (filtro === "h" || filtro === "m") lista = lista.filter(p => p.cat === filtro || p.cat === "u");
+      rejilla.innerHTML = lista.length ? lista.map(p => `
+        <article class="mc glass ${p.id === destacada ? "destacada" : ""}">
+          ${p.antes ? '<span class="mc-oferta">Oferta</span>' : ""}
+          <div class="pr" data-color="${p.color}">
+            <img src="img/${p.img}" alt="${p.nombre}">
+            <span class="mc-outfits"><img src="img/ico-bolsa-mas.png" alt="">+${p.outfits} outfits</span>
+          </div>
+          <div class="mc-pie">
+            <h4>${p.nombre}</h4>
+            <div class="mc-precio">${p.antes ? `<b>${precioTxt(p.precio)}</b><s>${precioTxt(p.antes)}</s>` : `<span>${precioTxt(p.precio)}</span>`}</div>
+          </div>
+        </article>`).join("")
+        : `<p class="mc-vacio">${tienda.productos.length ? "No hay prendas con este filtro." : "Pronto habrá novedades de " + tienda.nombre + "."}</p>`;
+    }
+    document.getElementById("seg").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const ya = b.classList.contains("activa");
+      document.querySelectorAll("#seg button").forEach(x => x.classList.remove("activa"));
+      filtro = ya ? null : b.dataset.f;
+      if (!ya) b.classList.add("activa");
+      pintar();
     });
+    pintar();
   </script>
 </body>
 </html>

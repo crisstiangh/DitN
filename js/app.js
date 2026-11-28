@@ -82,7 +82,10 @@
     // Tocar una prenda con data-prenda abre su ficha
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-prenda]");
-      if (el) ir("prenda.html?id=" + el.dataset.prenda);
+      if (el) { ir("prenda.html?id=" + el.dataset.prenda); return; }
+      // Prenda nueva de una tienda: data-tienda="zara:z-bolso" -> catálogo de la tienda
+      const t = e.target.closest("[data-tienda]");
+      if (t) { const [tienda, id] = t.dataset.tienda.split(":"); ir("marca.html?t=" + tienda + (id ? "&p=" + id : "")); }
     });
   });
 })();

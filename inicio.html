@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Compra</title>
   <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/inicio.css">
 </head>
 <body data-nav="tiendas">
-  <main class="app">
+  <main class="app" id="app">
 
     <h1 class="pregunta">¿En qué estás pensando?</h1>
 
@@ -18,11 +19,11 @@
       <section class="favs">
         <h3 class="sub">Tiendas fav</h3>
         <div class="logos">
-          <a class="logo nike"    href="#" aria-label="Nike"><img src="img/logo-nike.png" alt="Nike"></a>
-          <a class="logo chanel"  href="#" aria-label="Chanel"><img src="img/logo-chanel.png" alt="Chanel"></a>
-          <a class="logo zara"    href="marca.html" aria-label="Zara"><img src="img/logo-zara.png" alt="Zara"></a>
-          <a class="logo lacoste" href="#" aria-label="Lacoste"><img src="img/logo-lacoste.png" alt="Lacoste"></a>
-          <a class="logo adidas"  href="#" aria-label="Adidas"><img src="img/logo-adidas.png" alt="Adidas"></a>
+          <a class="logo nike"    href="marca.html?t=nike" aria-label="Nike"><img src="img/logo-nike.png" alt="Nike"></a>
+          <a class="logo chanel"  href="marca.html?t=chanel" aria-label="Chanel"><img src="img/logo-chanel.png" alt="Chanel"></a>
+          <a class="logo zara"    href="marca.html?t=zara" aria-label="Zara"><img src="img/logo-zara.png" alt="Zara"></a>
+          <a class="logo lacoste" href="marca.html?t=lacoste" aria-label="Lacoste"><img src="img/logo-lacoste.png" alt="Lacoste"></a>
+          <a class="logo adidas"  href="marca.html?t=adidas" aria-label="Adidas"><img src="img/logo-adidas.png" alt="Adidas"></a>
           <button class="mas circulo" id="btnMas" aria-label="Más tiendas">
             <img class="i-der" src="img/ico-chevron.png" alt="">
             <img class="i-mas" src="img/ico-mas.png" alt="">
@@ -31,12 +32,14 @@
       </section>
 
       <section class="guardadas">
+        <a href="guardadas.html" aria-label="Ver mis prendas guardadas">
         <h3 class="sub">Prendas guardadas</h3>
         <div class="pila">
           <div class="pr a cover"><img src="img/jersey-rayas.png" alt=""></div>
           <div class="pr b"><img src="img/pantalon-negro.png" alt=""></div>
           <div class="pr c"><img src="img/zapatillas.png" alt=""></div>
         </div>
+        </a>
       </section>
     </div>
 
@@ -44,21 +47,27 @@
     <section class="bloque">
       <h3 class="sub">En oferta</h3>
       <div class="panel-prendas glass">
-        <div class="pr" data-color="Marrón" data-prenda="bolso-beige"><img src="img/bolso.png" alt="Bolso"></div>
-        <div class="pr horizontal" data-color="Negro" data-prenda="zapas-oferta"><img src="img/zapas-oferta.png" alt="Zapatillas"></div>
-        <div class="pr" data-color="Negro" data-prenda="sudadera-negra"><img src="img/sudadera-negra.png" alt="Sudadera"></div>
+        <div class="pr" data-color="Marrón" data-tienda="zara:z-bolso"><img src="img/bolso.png" alt="Bolso"></div>
+        <div class="pr horizontal" data-color="Negro" data-tienda="zara:z-zapas"><img src="img/zapas-oferta.png" alt="Zapatillas"></div>
+        <div class="pr" data-color="Negro" data-tienda="zara:z-sudadera-negra"><img src="img/sudadera-negra.png" alt="Sudadera"></div>
         <img class="puntos" src="img/ico-puntos.png" alt="">
       </div>
     </section>
 
     <!-- EN TENDENCIA -->
-    <section class="bloque">
+    <section class="bloque b-tendencia">
       <h3 class="sub">En tendencia <img class="rayo" src="img/ico-rayo.png" alt=""></h3>
       <div class="panel-prendas glass">
-        <div class="pr" data-color="Gris" data-prenda="pantalon-gris"><img src="img/pantalon-gris.png" alt=""></div>
-        <div class="pr" data-color="Turquesa" data-prenda="sudadera-turquesa"><img src="img/sudadera-turquesa.png" alt=""></div>
-        <div class="pr" data-color="Negro" data-prenda="abrigo-negro"><img src="img/abrigo-negro.png" alt=""></div>
-        <a href="marketplace.html" class="mas-flotante circulo" aria-label="Ver más"><img src="img/ico-mas.png" alt=""></a>
+        <div class="pr" data-color="Gris" data-tienda="zara:z-pantalon-gris"><img src="img/pantalon-gris.png" alt=""></div>
+        <div class="pr" data-color="Turquesa" data-tienda="zara:z-sudadera-turquesa"><img src="img/sudadera-turquesa.png" alt=""></div>
+        <div class="pr" data-color="Negro" data-tienda="zara:z-abrigo-negro"><img src="img/abrigo-negro.png" alt=""></div>
+        <div class="pr extra-t" data-color="Azul marino" data-tienda="zara:z-americana"><img src="img/americana-azul.png" alt=""></div>
+        <div class="pr extra-t" data-color="Azul y marrón" data-tienda="zara:z-jersey-rayas"><img src="img/jersey-rayas.png" alt=""></div>
+        <div class="pr extra-t" data-color="Azul" data-tienda="zara:z-vaquero"><img src="img/vaquero.png" alt=""></div>
+        <div class="pr extra-t" data-color="Negro" data-tienda="zara:z-camiseta-negra"><img src="img/camiseta-negra.png" alt=""></div>
+        <div class="pr extra-t" data-color="Marrón" data-tienda="zara:z-bolso"><img src="img/bolso.png" alt=""></div>
+        <div class="pr extra-t" data-color="Beige" data-tienda="zara:z-bermuda-beige"><img src="img/bermuda-beige.png" alt=""></div>
+        <button class="mas-flotante circulo" id="btnTend" aria-label="Ver más / ver menos"><img src="img/ico-mas.png" alt=""></button>
       </div>
     </section>
 
@@ -66,9 +75,9 @@
     <section class="bloque combina" style="margin-top:18px;">
       <h3 class="sub">Combina con lo tuyo</h3>
       <div class="panel-prendas glass">
-        <div class="pr" data-color="Negro" data-prenda="camiseta-negra"><img src="img/camiseta-negra.png" alt=""></div>
-        <div class="pr" data-color="Azul claro" data-prenda="vaquero-azul"><img src="img/pantalon-azul.png" alt=""></div>
-        <div class="pr" data-color="Beige" data-prenda="bermuda-beige"><img src="img/bermuda-beige.png" alt=""></div>
+        <div class="pr" data-color="Negro" data-tienda="zara:z-camiseta-negra"><img src="img/camiseta-negra.png" alt=""></div>
+        <div class="pr" data-color="Azul claro" data-tienda="zara:z-vaquero-azul"><img src="img/pantalon-azul.png" alt=""></div>
+        <div class="pr" data-color="Beige" data-tienda="zara:z-bermuda-beige"><img src="img/bermuda-beige.png" alt=""></div>
       </div>
     </section>
 
@@ -91,7 +100,7 @@
     const lista = document.getElementById("listaTiendas");
 
     const tiendas = [
-      { n: "Zara", logo: "logo-zara.png", href: "marca.html" }, { n: "Nike", logo: "logo-nike.png" },
+      { n: "Zara", logo: "logo-zara.png" }, { n: "Nike", logo: "logo-nike.png" },
       { n: "Chanel", logo: "logo-chanel.png" }, { n: "Lacoste", logo: "logo-lacoste.png" },
       { n: "Adidas", logo: "logo-adidas.png" }, { n: "Ralph Lauren", logo: "logo-ralph-lauren.png" },
       { n: "H&M" }, { n: "Pull&Bear" }, { n: "Bershka" }, { n: "Mango" }, { n: "Massimo Dutti" },
@@ -102,10 +111,17 @@
       const f = filtro.trim().toLowerCase();
       const res = tiendas.filter(t => t.n.toLowerCase().includes(f));
       lista.innerHTML = res.length
-        ? res.map(t => `<a class="item-tienda" href="${t.href || "#"}">
+        ? res.map(t => `<a class="item-tienda" href="marca.html?t=${slugTienda(t.n)}&n=${encodeURIComponent(t.n)}">
              <span class="ini">${t.logo ? `<img src="img/${t.logo}" alt="">` : t.n[0]}</span>${t.n}</a>`).join("")
         : '<p class="sin-resultados">Sin resultados</p>';
     }
+
+    // El + de "En tendencia" despliega más prendas (como la flecha del armario); otra vez lo pliega
+    const app = document.getElementById("app");
+    document.getElementById("btnTend").addEventListener("click", () => {
+      app.classList.toggle("tend-abierta");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
     // La flecha > expande. Ya expandido, el + abre el buscador (teclado nativo en el móvil)
     btnMas.addEventListener("click", () => {

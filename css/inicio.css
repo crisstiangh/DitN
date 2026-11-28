@@ -47,3 +47,15 @@
 .item-tienda .ini { width: 44px; height: 34px; border-radius: 8px; background: #fff; color: #111; display: grid; place-items: center; font-weight: 800; overflow: hidden; }
 .item-tienda .ini img { width: 100%; height: 100%; object-fit: cover; }
 .sin-resultados { text-align: center; color: var(--muted); padding: 10px; }
+
+/* Prendas guardadas es un enlace */
+.guardadas a { display: block; }
+/* "En tendencia" desplegada: se ven más prendas y se ocultan las demás secciones */
+.extra-t { display: none; }
+.tend-abierta .extra-t { display: block; animation: aparece .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.tend-abierta .extra-t:nth-of-type(n+7) { animation-delay: .05s; }
+.tend-abierta .top-fila, .tend-abierta .bloque:not(.b-tendencia) { display: none; }
+.mas-flotante img { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.tend-abierta .mas-flotante img { transform: rotate(45deg); }
+.tend-abierta .b-tendencia .panel-prendas { padding-bottom: 28px; }
+@keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.96); } }

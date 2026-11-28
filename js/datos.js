@@ -17,3 +17,49 @@ const PRODUCTOS = [
 
 const precioTxt = (n) => n.toFixed(2).replace(".", ",") + "€";
 const buscarProducto = (id) => PRODUCTOS.find(p => p.id === id);
+
+/* ===================== TIENDAS (prendas NUEVAS) =====================
+   Las prendas de Compra (oferta, tendencia...) pertenecen a una tienda y abren su catálogo.
+   Las prendas de Re-venta (PRODUCTOS) son de segunda mano y abren la ficha con chat.
+   antes = precio anterior (si tiene, es una oferta) · outfits = en cuántos outfits encaja · nuevo = novedad */
+const TIENDAS = {
+  zara: {
+    nombre: "Zara", logo: "logo-zara-grande.png", grande: true,
+    productos: [
+      { id: "z-pantalon-gris",     nombre: "Pantalón gris chándal", precio: 24.99, img: "pantalon-gris.png",     color: "Gris",     outfits: 2, cat: "u", nuevo: true },
+      { id: "z-sudadera-negra",    nombre: "Sudadera negra",        precio: 22.99, antes: 34.99, img: "sudadera-negra.png", color: "Negro", outfits: 3, cat: "u" },
+      { id: "z-camiseta-negra",    nombre: "Camiseta negra",        precio: 14.99, img: "camiseta-negra.png",    color: "Negro",    outfits: 5, cat: "u" },
+      { id: "z-sudadera-turquesa", nombre: "Sudadera turquesa",     precio: 34.99, img: "sudadera-turquesa.png", color: "Turquesa", outfits: 1, cat: "u", nuevo: true },
+      { id: "z-bolso",             nombre: "Bolso tote",            precio: 34.99, antes: 49.99, img: "bolso.png", color: "Marrón", outfits: 1, cat: "m" },
+      { id: "z-zapas",             nombre: "Zapatillas negras",     precio: 49.99, antes: 69.99, img: "zapas-oferta.png", color: "Negro", outfits: 2, cat: "u" },
+      { id: "z-abrigo-negro",      nombre: "Abrigo acolchado",      precio: 59.99, img: "abrigo-negro.png",      color: "Negro",    outfits: 4, cat: "u", nuevo: true },
+      { id: "z-vaquero-azul",      nombre: "Vaquero azul",          precio: 29.99, img: "pantalon-azul.png",     color: "Azul claro", outfits: 3, cat: "u" },
+      { id: "z-bermuda-beige",     nombre: "Bermuda beige",         precio: 19.99, img: "bermuda-beige.png",     color: "Beige",    outfits: 2, cat: "h" },
+      { id: "z-americana",         nombre: "Americana azul",        precio: 59.99, img: "americana-azul.png",    color: "Azul marino", outfits: 2, cat: "h", nuevo: true },
+      { id: "z-jersey-rayas",      nombre: "Jersey rayas",          precio: 29.99, img: "jersey-rayas.png",      color: "Azul y marrón", outfits: 3, cat: "u" },
+      { id: "z-vaquero",           nombre: "Pantalón vaquero",      precio: 34.99, img: "vaquero.png",           color: "Azul",     outfits: 2, cat: "u" }
+    ]
+  },
+  nike: {
+    nombre: "Nike", logo: "logo-nike.png",
+    productos: [
+      { id: "n-zapatillas",      nombre: "Zapatillas Air Force",  precio: 89.99, img: "zapatillas.png",         color: "Blanco", outfits: 3, cat: "u" },
+      { id: "n-pantalon-negro",  nombre: "Pantalón negro",        precio: 54.99, img: "pantalon-negro.png",     color: "Negro",  outfits: 4, cat: "u", nuevo: true },
+      { id: "n-camiseta",        nombre: "Camiseta oversize",     precio: 34.99, antes: 44.99, img: "camiseta-estampada.jpg", color: "Gris y azul", outfits: 2, cat: "u" }
+    ]
+  },
+  chanel:  { nombre: "Chanel",       logo: "logo-chanel.png",        productos: [] },
+  lacoste: { nombre: "Lacoste",      logo: "logo-lacoste.png",       productos: [] },
+  adidas:  { nombre: "Adidas",       logo: "logo-adidas.png",        productos: [] },
+  ralphlauren: { nombre: "Ralph Lauren", logo: "logo-ralph-lauren.png", productos: [] }
+};
+
+const slugTienda = (n) => n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+// Busca una prenda de tienda por su id en todas las tiendas
+function buscarEnTiendas(id) {
+  for (const k in TIENDAS) {
+    const p = TIENDAS[k].productos.find(x => x.id === id);
+    if (p) return { tienda: k, prod: p };
+  }
+  return null;
+}

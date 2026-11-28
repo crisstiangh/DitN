@@ -92,3 +92,41 @@ html[data-tam="3"] .prod p { grid-area: nombre; align-self: start; font-size: 1.
 .fila-an select { transition: opacity .5s; }
 .prod { animation: pop .35s cubic-bezier(.3,1.3,.5,1) backwards; }
 .rejilla .prod:nth-child(3n+2) { animation-delay: .04s; } .rejilla .prod:nth-child(3n) { animation-delay: .08s; }
+
+/* =====================================================================
+   MARCA (tienda) — versión según el prototipo
+   ===================================================================== */
+.marca-cab { background: #fff; height: 190px; display: grid; place-items: center; padding-top: 34px; position: relative; }
+.marca-cab .logo-grande { height: 112px; max-width: 80%; object-fit: contain; }
+.marca-cab .logo-tile { height: 96px; width: auto; max-width: 70%; border-radius: 20px; object-fit: contain; }
+.marca-cab .volver img { filter: invert(1); }
+.marca-cuerpo {
+  position: relative; margin-top: -26px; border-radius: 30px 30px 0 0;
+  background: var(--bg); padding: 16px 16px 0; display: flex; flex-direction: column; gap: 14px; z-index: 2;
+}
+.btn-seguir { align-self: center; font-size: 1.5625rem; font-weight: 600; padding: 6px 54px; border-radius: 999px; background: var(--azul); color: #fff; border: 0; cursor: pointer; box-shadow: 0 4px 14px rgba(0,136,255,.35); }
+.btn-seguir.siguiendo { background: #e5e7eb; color: #111; box-shadow: none; }
+
+.seg { display: flex; padding: 4px; border-radius: 999px; gap: 2px; }
+.seg button { flex: 1; border: 0; background: transparent; color: var(--panel-txt); font: 600 .9375rem "Sofia Sans", sans-serif; padding: 8px 4px; border-radius: 999px; cursor: pointer; transition: background-color .25s, scale .18s; }
+.seg button.activa { background: rgba(255,255,255,.2); }
+.seg .rebajas { color: #ff453a; }
+
+.mc-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; padding-top: 8px; }
+.mc { position: relative; padding: 9px 9px 10px; border-radius: 22px; animation: pop .35s cubic-bezier(.3,1.3,.5,1) backwards; }
+.mc .pr { aspect-ratio: 1 / 1.06; background: #fff; border-radius: 16px; }
+.mc.destacada { outline: 2px solid var(--azul); outline-offset: 3px; }
+.mc-outfits {
+  position: absolute; left: 6px; bottom: 6px; z-index: 2; display: flex; align-items: center; gap: 3px;
+  background: rgba(255,255,255,.92); color: #000; font-size: .8125rem; font-weight: 500; line-height: 1; padding: 3px 8px 3px 4px; border-radius: 999px;
+}
+.mc-outfits img { width: 17px; height: 17px; }
+.mc-pie { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; margin-top: 7px; }
+.mc-pie h4 { font-size: .875rem; font-weight: 500; line-height: 1.1; color: var(--panel-txt); }
+.mc-precio { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; flex: none; }
+.mc-precio span, .mc-precio s { background: rgba(255,255,255,.22); border-radius: 999px; padding: 2px 8px; font-size: .875rem; font-weight: 500; color: var(--panel-txt); }
+.mc-precio b { color: #ff3b30; font-size: .9375rem; font-weight: 700; line-height: 1; }
+.mc-precio s { text-decoration-color: #ff3b30; text-decoration-thickness: 2px; }
+.mc-oferta { position: absolute; top: -13px; left: 50%; translate: -50% 0; z-index: 3; background: #ff3b30; color: #fff; font-size: 1.125rem; font-weight: 600; padding: 1px 16px; border-radius: 999px; line-height: 1.3; }
+.mc-vacio { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 30px 10px; font-size: 1rem; }
+[data-tienda] { cursor: pointer; }
