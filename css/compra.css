@@ -1,0 +1,60 @@
+/* Ficha de compra de prenda nueva */
+.cab-compra { display: flex; align-items: center; gap: 12px; }
+.cab-compra .tienda-n { flex: 1; text-align: center; font-size: 1.0625rem; font-weight: 700; padding-right: 58px; }
+.foto-compra { position: relative; padding: 14px; border-radius: 28px; }
+.foto-compra .pr { height: 300px; max-width: 280px; margin: 0 auto; background: #fff; }
+.foto-compra .corazon { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; z-index: 3; }
+.foto-compra .corazon img { width: 22px; height: 22px; transition: filter .2s; }
+.foto-compra .corazon.on { background: rgba(255,59,48,.85); }
+.badge-desc { position: absolute; top: 14px; left: 14px; z-index: 3; background: #ff3b30; color: #fff; font-weight: 700; padding: 3px 12px; border-radius: 999px; font-size: .9375rem; }
+.titulo-compra { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+.titulo-compra h1 { font-size: 1.5625rem; font-weight: 700; line-height: 1.1; }
+.precio-compra { text-align: right; flex: none; }
+.precio-compra b { font-size: 1.5rem; font-weight: 700; }
+.precio-compra b.rojo { color: #ff453a; }
+.precio-compra s { display: block; opacity: .6; font-size: .9375rem; }
+.outfits-n { display: inline-flex; align-items: center; gap: 4px; font-size: .875rem; opacity: .85; }
+.outfits-n img { width: 18px; height: 18px; }
+
+.opc h3 { font-size: 1.0625rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+.opc h3 span { font-weight: 500; opacity: .75; font-size: .9375rem; }
+.colores { display: flex; gap: 12px; }
+.color { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); padding: 0; cursor: pointer; position: relative; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.color.on { outline: 2px solid var(--azul); outline-offset: 3px; }
+.color:active { scale: .9; }
+.tallas-c { display: flex; flex-wrap: wrap; gap: 8px; }
+.talla-c { min-width: 52px; height: 44px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--panel-borde); background: var(--panel); color: var(--panel-txt); font: 700 1rem "Sofia Sans", sans-serif; cursor: pointer; transition: background-color .2s, scale .18s cubic-bezier(.3,1.6,.5,1); }
+.talla-c.on { background: var(--azul); border-color: var(--azul); color: #fff; }
+.talla-c.agotada { opacity: .35; text-decoration: line-through; cursor: default; }
+.talla-c:active:not(.agotada) { scale: .92; }
+.sacudir { animation: sacude .4s; }
+@keyframes sacude { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+.aviso-talla { color: #ff6961; font-size: .875rem; min-height: 1.1em; margin-top: 4px; }
+
+.cantidad { display: flex; align-items: center; gap: 14px; }
+.cantidad button { width: 40px; height: 40px; border-radius: 50%; font-size: 1.375rem; font-weight: 700; border: 1px solid var(--panel-borde); background: var(--panel); color: var(--panel-txt); cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.cantidad button:active { scale: .88; }
+.cantidad b { min-width: 28px; text-align: center; font-size: 1.25rem; }
+.info-envio { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: 20px; font-size: .9375rem; }
+.info-envio div { display: flex; gap: 8px; align-items: center; }
+
+/* Resumen de compra (hoja) */
+.res-prod { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.res-prod .pr { width: 64px; height: 76px; flex: none; }
+.res-prod b { display: block; font-size: 1.0625rem; }
+.res-prod span { font-size: .875rem; opacity: .75; }
+.res-bloque { background: rgba(255,255,255,.07); border-radius: 16px; padding: 10px 14px; margin-bottom: 10px; font-size: .9375rem; }
+.res-bloque small { display: block; opacity: .65; font-size: .75rem; margin-bottom: 2px; }
+.pago { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px; cursor: pointer; font-weight: 600; }
+.pago + .pago { border-top: 1px solid rgba(255,255,255,.1); }
+.pago i { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5); position: relative; }
+.pago.on i { border-color: var(--azul); }
+.pago.on i::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--azul); }
+.linea-t { display: flex; justify-content: space-between; padding: 3px 2px; font-size: .9375rem; }
+.linea-t.total { font-size: 1.25rem; font-weight: 700; border-top: 1px solid rgba(255,255,255,.15); margin-top: 6px; padding-top: 10px; }
+.exito { text-align: center; padding: 10px 0 4px; }
+.exito .tic { width: 84px; height: 84px; border-radius: 50%; background: #34c759; margin: 0 auto 14px; display: grid; place-items: center; animation: pop .5s cubic-bezier(.3,1.5,.5,1); }
+.exito .tic svg { width: 46px; height: 46px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: dibuja .5s .25s ease-out forwards; }
+@keyframes dibuja { to { stroke-dashoffset: 0; } }
+.exito h3 { font-size: 1.5rem; margin-bottom: 6px; }
+.exito p { opacity: .8; margin-bottom: 16px; font-size: .9375rem; }

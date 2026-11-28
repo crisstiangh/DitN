@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Prendas guardadas</title>
+  <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <style>
+    .cab-guard { display: flex; align-items: center; gap: 12px; }
+    .cab-guard h1 { flex: 1; text-align: center; font-size: 1.5625rem; font-weight: 600; padding-right: 58px; }
+    .prod .corazon { position: absolute; top: 9px; left: 9px; z-index: 3; width: 30px; height: 30px; border: 0; }
+    .prod .corazon img { width: 18px; height: 18px; }
+    .prod .tienda-n { font-size: .6875rem; opacity: .7; margin-top: 1px; }
+    .prod.quitando { opacity: 0; scale: .8; transition: opacity .25s, scale .25s; }
+    .vacio-g { text-align: center; color: var(--muted); padding: 40px 16px; }
+  </style>
+</head>
+<body data-nav="tiendas">
+  <main class="app">
+    <div class="cab-guard">
+      <a href="inicio.html" class="volver-glass" id="atras" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
+      <h1>Prendas guardadas</h1>
+    </div>
+
+    <p class="centrado" style="font-size:.9375rem;opacity:.8;">Toca una prenda para ver su tienda · toca el corazón para quitarla</p>
+
+    <section class="rejilla" id="rejilla"></section>
+  </main>
+
+  <script>
+    let ids = cargarGuardadas();
+    const guardar = () => guardarGuardadas(ids);
+    const rejilla = document.getElementById("rejilla");
+
+    function pintar() {
+      const items = ids.map(buscarEnTiendas).filter(Boolean);
+      rejilla.innerHTML = items.length ? items.map(({ tienda, prod }) => `
+        <article class="prod glass" data-tienda="${tienda}:${prod.id}">
+          <button class="corazon circulo" data-quitar="${prod.id}" aria-label="Quitar de guardadas"><img src="img/ico-corazon.png" alt=""></button>
+          <div class="pr" data-color="${prod.color}"><img src="img/${prod.img}" alt="${prod.nombre}"></div>
+          <p>${prod.nombre}</p>
+          <div class="tienda-n">${TIENDAS[tienda].nombre} · ${precioTxt(prod.precio)}</div>
+        </article>`).join("")
+        : '<p class="vacio-g" style="grid-column:1/-1">Todavía no tienes prendas guardadas.<br>Explora las tiendas y guarda las que te gusten.</p>';
+    }
+
+    // Quitar una prenda guardada (el corazón no abre la tienda)
+    rejilla.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-quitar]");
+      if (!b) return;
+      e.stopPropagation();
+      const card = b.closest(".prod"); card.classList.add("quitando");
+      setTimeout(() => { ids = ids.filter(x => x !== b.dataset.quitar); guardar(); pintar(); }, 250);
+    }, true);
+
+    pintar();
+  </script>
+</body>
+</html>

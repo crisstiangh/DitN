@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Cartera &amp; Pagos</title>
   <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
 </head>
@@ -27,22 +28,7 @@
 
     <section>
       <h3 class="sub" style="font-size:1.0625rem;">Pedidos Activos</h3>
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <article class="glass pedido">
-          <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
-          <div class="info">Abrigo negro acolchado
-            <div class="barra"><i style="width:60%"></i></div>
-            <small>Negro: 3443/333/800</small></div>
-          <button class="circulo ir" aria-label="Ver pedido"><img src="img/ico-flecha-der.png" alt=""></button>
-        </article>
-        <article class="glass pedido">
-          <div class="pr" data-color="Azul"><img src="img/vaquero.png" alt=""></div>
-          <div class="info">Pantalon azul vaquero
-            <div class="barra"><i style="width:25%"></i></div>
-            <small>Azul: 4253/213/090</small></div>
-          <button class="circulo ir" aria-label="Ver pedido"><img src="img/ico-flecha-der.png" alt=""></button>
-        </article>
-      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;" id="pedidos"></div>
     </section>
   </main>
 
@@ -57,14 +43,10 @@
   </div>
 
   <script>
-    let saldo = 149.99;
-    // [icono, texto, importe]
-    const movs = [
-      ["ico-camiseta", "Venta Camiseta", 19.99],
-      ["ico-ingreso",  "Depositado",     20.00],
-      ["ico-chaleco",  "Venta Chaleco",  24.99],
-      ["ico-retirada", "Retirado",      -50.00]
-    ];
+    // Saldo, historial y pedidos se guardan en el navegador (también los escribe la pantalla de compra)
+    let cartera = cargarCartera();
+    let saldo = cartera.saldo;
+    const movs = cartera.movs;     // [icono, texto, importe] (el más reciente primero)
     const fmt = (n) => Math.abs(n).toFixed(2).replace(".", ",");
     function pintar() {
       document.getElementById("saldo").textContent = fmt(saldo);
@@ -73,6 +55,21 @@
          <b class="${n >= 0 ? "mas-pos" : "menos-neg"}">${n >= 0 ? "+" : "-"}${fmt(n)} <img src="img/ico-dolar.png" alt="$"></b></div>`).join("");
     }
     pintar();
+
+    // Pedidos activos: los que compres + los de ejemplo
+    const PEDIDOS_BASE = [
+      { nombre: "Abrigo negro acolchado", img: "abrigo-negro.png", color: "Negro", refTxt: "3443/333/800", progreso: 60 },
+      { nombre: "Pantalon azul vaquero", img: "vaquero.png", color: "Azul", refTxt: "4253/213/090", progreso: 25 }
+    ];
+    const pedidos = [...cargarPedidos().map(p => ({ nombre: p.nombre + (p.cant > 1 ? " x" + p.cant : ""), img: p.img, color: p.color, refTxt: p.ref, progreso: p.progreso, nuevo: true })), ...PEDIDOS_BASE];
+    document.getElementById("pedidos").innerHTML = pedidos.map(p => `
+      <article class="glass pedido">
+        <div class="pr" data-color="${p.color}"><img src="img/${p.img}" alt=""></div>
+        <div class="info">${p.nombre}${p.nuevo ? ' <span style="font-size:.6875rem;background:#34c759;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px;">Nuevo</span>' : ""}
+          <div class="barra"><i style="width:${p.progreso}%"></i></div>
+          <small>${p.color}: ${p.refTxt}</small></div>
+        <button class="circulo ir" aria-label="Ver pedido"><img src="img/ico-flecha-der.png" alt=""></button>
+      </article>`).join("");
 
     const fondo = document.getElementById("fondo");
     document.getElementById("retirar").addEventListener("click", () => {
@@ -86,7 +83,8 @@
       if (!(v > 0)) { err.textContent = "Introduce un importe válido"; return; }
       if (v > saldo) { err.textContent = "No tienes saldo suficiente"; return; }
       saldo = Math.round((saldo - v) * 100) / 100;
-      movs.push(["ico-retirada", "Retirado", -v]);
+      movs.unshift(["ico-retirada", "Retirado", -v]);
+      cartera.saldo = saldo; guardarCartera(cartera);
       pintar(); fondo.classList.remove("visible");
     });
   </script>

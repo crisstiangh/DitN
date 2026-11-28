@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Ajustes</title>
   <script src="js/app.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
 </head>
@@ -14,19 +16,20 @@
     <h1 class="titulo">¿Algún cambio por aquí?</h1>
 
     <section class="perfil-card glass">
-      <img class="foto" src="img/perfil-pedro.jpg" alt="Foto de perfil">
-      <button class="qr glass" aria-label="Mi código QR">
+      <img class="foto" id="pFoto" src="img/perfil-pedro.jpg" alt="Foto de perfil">
+      <button class="qr glass" id="btnQR" aria-label="Mi código QR">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
       </button>
-      <h2>Pedro Gallego Pirlea <img src="img/ico-verificado.png" alt=""></h2>
+      <h2><span id="pNombre">Pedro Gallego Pirlea</span> <img src="img/ico-verificado.png" alt=""></h2>
       <div class="linea"><img src="img/ico-escudo.png" alt=""> Usuario confirmado</div>
       <div class="linea"><img src="img/ico-estrella.png" alt=""> 4.8 (120 Reseñas)</div>
+      <div class="linea" id="pExtra" style="opacity:.8;font-weight:500;margin-top:4px;" hidden></div>
     </section>
 
     <section class="tiles">
-      <div><div class="tile glass"><img src="img/ico-lista.png" alt=""><b>15</b></div><span>Mis prendas</span></div>
-      <div><div class="tile glass"><img src="img/ico-bolsa-blanca.png" alt=""><b>18</b></div><span>Mis ventas</span></div>
-      <div><div class="tile glass"><img src="img/ico-corazon.png" alt=""><b>7</b></div><span>Guardados</span></div>
+      <button data-v="prendas"><div class="tile glass"><img src="img/ico-lista.png" alt=""><b id="nPrendas">15</b></div><span>Mis prendas</span></button>
+      <button data-v="ventas"><div class="tile glass"><img src="img/ico-bolsa-blanca.png" alt=""><b id="nVentas">18</b></div><span>Mis ventas</span></button>
+      <a href="guardadas.html"><div class="tile glass"><img src="img/ico-corazon.png" alt=""><b id="nGuard">7</b></div><span>Guardados</span></a>
     </section>
 
     <section class="menu">
@@ -40,7 +43,7 @@
           <div class="tam" id="tam"><button data-e="1">A</button><button data-e="1.15">A+</button><button data-e="1.3">A++</button></div></div>
       </div>
 
-      <button class="btn btn-glass">Editar perfil</button>
+      <button class="btn btn-glass" id="btnEditar">Editar perfil</button>
       <a href="cartera.html" class="btn btn-glass">Cartera &amp; Pagos</a>
       <a href="index.html" class="btn btn-rojo">Cerrar sesión</a>
     </section>
@@ -122,7 +125,104 @@
       sw("repetir").addEventListener("click", () => test(0, 0));
     }
 
+
+    // ===================== Perfil, QR, Mis prendas, Mis ventas =====================
+    function abrir(html) { hoja.innerHTML = html; fondo.classList.add("visible"); }
+
+    function pintarPerfil() {
+      const p = cargarPerfil();
+      sw("pNombre").textContent = p.nombre;
+      if (p.foto) sw("pFoto").src = p.foto;
+      const extra = [p.ciudad, p.bio].filter(Boolean).join(" · ");
+      sw("pExtra").hidden = !extra; sw("pExtra").textContent = extra;
+      sw("nPrendas").textContent = cargarArmario().armario.length;
+      sw("nGuard").textContent = cargarGuardadas().length;
+      sw("nVentas").textContent = ventas.length;
+    }
+
+    // ---- QR grande
+    sw("btnQR").addEventListener("click", () => {
+      const p = cargarPerfil();
+      abrir(`<div class="qr-vista">
+        <h3>Mi código QR</h3>
+        <div class="qr-caja"><img src="img/codigo-qr.png" alt="Código QR de ${p.nombre}"></div>
+        <b style="font-size:1.125rem;">${p.nombre}</b>
+        <p style="opacity:.75;margin:4px 0 16px;font-size:.9375rem;">Escanéalo para ver mi perfil en Dress it Now</p>
+        <button class="btn btn-azul-s" id="qrCerrar">Cerrar</button></div>`);
+      sw("qrCerrar").addEventListener("click", cerrar);
+    });
+
+    // ---- Mis ventas (datos de ejemplo, 18 ventas)
+    const COMPRADORES = ["Lucía M.", "Carlos P.", "Ana R.", "Javier S.", "Marta L.", "Pablo G."];
+    const ventas = Array.from({ length: 18 }, (_, i) => {
+      const prod = PRODUCTOS[i % 9];
+      const d = new Date(2026, 10, 26 - i * 5);
+      return { nombre: prod.nombre, img: prod.img, comprador: COMPRADORES[i % COMPRADORES.length],
+               precio: Math.round(prod.precio * (0.5 + ((i * 7) % 4) * 0.08) * 100) / 100,
+               fecha: `${d.getDate()} ${MESES[d.getMonth()]} ${d.getFullYear()}` };
+    });
+    const euros = (n) => n.toFixed(2).replace(".", ",") + " €";
+
+    document.querySelector('[data-v="ventas"]').addEventListener("click", () => {
+      const total = ventas.reduce((s, v) => s + v.precio, 0);
+      abrir(`<h3>Mis ventas</h3>
+        <div class="resumen-v"><div><b>${ventas.length}</b><span>ventas</span></div><div><b>${euros(total)}</b><span>ingresado</span></div></div>
+        <div class="lista-v">${ventas.map(v => `
+          <div class="fila-v"><div class="pr"><img src="img/${v.img}" alt=""></div>
+            <div class="info"><b>${v.nombre}</b><span>Vendido a ${v.comprador} · ${v.fecha}</span></div>
+            <b class="mas-pos">+${euros(v.precio)}</b></div>`).join("")}</div>`);
+    });
+
+    // ---- Mis prendas (las de Mi armario)
+    document.querySelector('[data-v="prendas"]').addEventListener("click", () => {
+      const prendas = cargarArmario().armario;
+      abrir(`<h3>Mis prendas (${prendas.length})</h3>
+        <div class="rejilla-p">${prendas.map(p => `<div class="pr" data-color="${p[1]}"><img src="img/${p[0]}" alt=""></div>`).join("")}</div>
+        <a href="armario.html" class="btn btn-azul-s" style="margin-top:14px;">Editar en Mi armario</a>`);
+    });
+
+    // ---- Editar perfil
+    sw("btnEditar").addEventListener("click", () => {
+      const p = cargarPerfil(); let foto = p.foto;
+      abrir(`<h3>Editar perfil</h3>
+        <div class="foto-edit"><img id="fotoPrev" src="${foto || "img/perfil-pedro.jpg"}" alt="">
+          <label class="btn-mini" style="display:inline-block;">Cambiar foto<input type="file" id="fotoInput" accept="image/*" hidden></label></div>
+        <div class="form-p">
+          <label for="eNombre">Nombre completo</label><input class="campo" id="eNombre" value="${p.nombre}" maxlength="40">
+          <label for="eUsuario">Usuario</label><input class="campo" id="eUsuario" value="${p.usuario}" maxlength="20">
+          <label for="eCiudad">Ciudad</label><input class="campo" id="eCiudad" value="${p.ciudad}" maxlength="30" placeholder="Opcional">
+          <label for="eBio">Sobre mí</label><textarea class="campo" id="eBio" maxlength="60" placeholder="Una frase sobre tu estilo">${p.bio}</textarea>
+        </div>
+        <p class="error" id="ePerfilErr"></p>
+        <button class="btn btn-verde" id="eGuardar">Guardar cambios</button>
+        <button class="btn btn-glass" id="eCancelar" style="margin-top:10px;border:1px solid rgba(255,255,255,.25);">Cancelar</button>`);
+
+      // La foto se reduce a 240 px para que quepa en el navegador
+      sw("fotoInput").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const lector = new FileReader();
+        lector.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement("canvas"), t = 240, r = Math.min(im.width, im.height);
+            c.width = c.height = t;
+            c.getContext("2d").drawImage(im, (im.width - r) / 2, (im.height - r) / 2, r, r, 0, 0, t, t);
+            foto = c.toDataURL("image/jpeg", 0.85); sw("fotoPrev").src = foto;
+          };
+          im.src = lector.result;
+        };
+        lector.readAsDataURL(f);
+      });
+      sw("eCancelar").addEventListener("click", cerrar);
+      sw("eGuardar").addEventListener("click", () => {
+        const nombre = sw("eNombre").value.trim();
+        if (!nombre) { sw("ePerfilErr").textContent = "El nombre no puede estar vacío"; return; }
+        const nuevo = { nombre, usuario: sw("eUsuario").value.trim() || "pedro", ciudad: sw("eCiudad").value.trim(), bio: sw("eBio").value.trim(), foto };
+        try { localStorage.setItem("dn-perfil", JSON.stringify(nuevo)); localStorage.setItem("usuario", nuevo.usuario); } catch (e) { sw("ePerfilErr").textContent = "No se pudo guardar la foto (es demasiado grande)"; return; }
+        pintarPerfil(); cerrar(); toast("Perfil actualizado");
+      });
+    });
+
+    pintarPerfil();
     pintarAjustes();
   </script>
-</body>
-</html>

@@ -85,3 +85,43 @@
 .expandido .fila-prendas .pr:nth-child(n+7) { animation-delay: .06s; }
 .expandido .fila-prendas .pr:nth-child(n+10) { animation-delay: .12s; }
 .bloque.arrastrando { transition: none; }
+
+/* ===== Desplegables: Ideas para hoy y Outfits guardados ===== */
+.expandido .bloque:not(.b-armario), .exp-ideas .bloque:not(.b-ideas), .exp-outfits .bloque:not(.b-outfits) { display: none; }
+.exp-ideas .b-ideas, .exp-outfits .b-outfits { flex: 0 0 100%; }
+.exp-ideas .b-ideas .sub { text-align: left; margin-left: 8px; }
+
+/* Ideas */
+.mas-ideas { position: absolute; right: -4px; bottom: -18px; width: 46px; height: 46px; z-index: 4; }
+.mas-ideas img { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.exp-ideas .mas-ideas { top: -6px; bottom: auto; right: 4px; }
+.exp-ideas .mas-ideas img { transform: rotate(45deg); }
+.combos { display: none; }
+.exp-ideas .combos { display: flex; flex-direction: column; gap: 14px; }
+.exp-ideas .b-ideas .ideas { display: none; }
+.combo { padding: 12px 14px 14px; border-radius: 24px; animation: aparece .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.combo:nth-child(2) { animation-delay: .06s; } .combo:nth-child(3) { animation-delay: .12s; }
+.combo:nth-child(4) { animation-delay: .18s; } .combo:nth-child(5) { animation-delay: .24s; }
+.combo-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.combo-cab b { font-size: 1.0625rem; font-weight: 700; }
+.btn-mini { border: 0; border-radius: 999px; padding: 6px 14px; background: var(--azul); color: #fff; font: 600 .875rem "Sofia Sans", sans-serif; cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.btn-mini:active { scale: .93; }
+.combo-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.combo-fila .pr { aspect-ratio: 1 / 1.1; }
+
+/* Outfits guardados: tarjetas con nombre y fecha */
+.outfits-lista { display: flex; flex-direction: column; gap: 12px; }
+.of { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 22px; }
+.of-img { display: flex; gap: 6px; flex: none; }
+.of-img .pr { width: 56px; height: 68px; border-radius: 12px; }
+.of-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.of-info b { font-size: 1.0625rem; font-weight: 700; line-height: 1.1; }
+.of-info span { font-size: .8125rem; opacity: .75; font-weight: 500; }
+.outfits-lista .of:nth-child(n+3) { display: none; }
+.exp-outfits .outfits-lista .of:nth-child(n+3) { display: flex; animation: aparece .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.chevron-of { width: 44px; height: 44px; margin: 10px auto 0; display: grid; }
+.chevron-of img { transition: transform .25s; }
+.exp-outfits .chevron-of img { transform: rotate(180deg); }
+.items-edit .of { touch-action: none; }
+.items-edit .of .x-item { top: -6px; right: -6px; }
+.items-edit .of.arrastrando { z-index: 20; }

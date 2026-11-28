@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dress it Now - Escáner</title>
   <script src="js/app.js"></script>
+  <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pantallas.css">
 </head>
@@ -44,7 +45,9 @@
       }, 600 + n * 450);
     });
     btn.addEventListener("click", () => {
-      btn.textContent = "¡Guardado!"; btn.disabled = true;
+      // La prenda escaneada se añade a Mi armario (la primera)
+      anadirPrenda("camiseta-azul.jpg", document.getElementById("a-c1").value === "Navy Blue" ? "Azul marino" : document.getElementById("a-c1").value);
+      btn.textContent = "¡Guardado en tu armario!"; btn.disabled = true; toast("Camiseta añadida a tu armario");
       setTimeout(() => (window.location.href = "armario.html"), 800);
     });
   </script>
