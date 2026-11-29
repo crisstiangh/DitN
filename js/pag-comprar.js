@@ -101,7 +101,7 @@
         if (pago === "cartera" && cartera.saldo < total) { document.getElementById("errPago").textContent = "No tienes saldo suficiente en la cartera"; return; }
         if (pago === "cartera") { cartera.saldo = Math.round((cartera.saldo - total) * 100) / 100; cartera.movs.unshift(["ico-retirada", "Compra " + prod.nombre, -total]); guardarCartera(cartera); }
         const ref = () => String(Math.floor(100 + Math.random() * 900));
-        anadirPedido({ nombre: prod.nombre, img: prod.img, color, talla, cant, total, ref: `${ref()}${ref().slice(0,1)}/${ref()}/${ref()}`, progreso: 10 });
+        anadirPedido({ nombre: prod.nombre, img: prod.img, color, talla, cant, total, ref: `${ref()}${ref().slice(0,1)}/${ref()}/${ref()}`, progreso: 10, pago, tienda: tiendaNombre, fecha: fechaHoyISO() });
         hoja.innerHTML = `<div class="exito"><div class="tic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>¡Pedido realizado!</h3><p>Puedes seguirlo en Cartera &amp; Pagos &gt; Pedidos activos.</p>
           <a href="cartera.html" class="btn btn-azul-s" style="margin-bottom:10px;">Ver mi pedido</a>

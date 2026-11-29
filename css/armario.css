@@ -34,16 +34,6 @@
 /* Escanear + Ideas */
 .escanear { width: 112px; height: 112px; margin: 6px auto 0; border-radius: 34px; display: grid; place-items: center; }
 .escanear img { width: 78px; height: 78px; }
-.ideas { position: relative; height: 150px; border-radius: 28px; }
-.ideas .pr { position: absolute; }
-.ideas .pr:nth-child(1) { width: 66px; height: 66px; left: 16px;  top: 12px; transform: rotate(-6deg); }
-.ideas .pr:nth-child(2) { width: 74px; height: 94px; left: 50%;   top: 46px; transform: translateX(-30%) rotate(4deg); z-index: 2; }
-.ideas .pr:nth-child(3) { width: 62px; height: 62px; right: 14px; top: 10px; transform: rotate(8deg); }
-
-/* Outfits */
-.outfits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; padding: 14px 18px; }
-.outfits .pr { aspect-ratio: 108 / 129; }
-
 /* ===== MODO EDICIÓN ===== */
 .barra-edicion { display: none; align-items: center; justify-content: space-between; gap: 8px; font-size: .875rem; font-weight: 600; }
 .barra-edicion .btn { width: auto; padding: 7px 18px; font-size: .9375rem; }
@@ -86,8 +76,19 @@
 .expandido .fila-prendas .pr:nth-child(n+10) { animation-delay: .12s; }
 .bloque.arrastrando { transition: none; }
 
+/* Animaciones del armario */
+@keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+#bloques.anim > .bloque { animation: aparece .55s cubic-bezier(.2,.8,.2,1) backwards; }
+#bloques.anim > .bloque:nth-child(2) { animation-delay: .08s; }
+#bloques.anim > .bloque:nth-child(3) { animation-delay: .16s; }
+#bloques.anim > .bloque:nth-child(4) { animation-delay: .24s; }
+.expandido .fila-prendas .pr:nth-child(n+4) { animation: aparece .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.expandido .fila-prendas .pr:nth-child(n+7) { animation-delay: .06s; }
+.expandido .fila-prendas .pr:nth-child(n+10) { animation-delay: .12s; }
+.bloque.arrastrando { transition: none; }
+
 /* ===== Desplegables: Ideas para hoy y Outfits guardados ===== */
-.expandido .bloque:not(.b-armario), .exp-ideas .bloque:not(.b-ideas), .exp-outfits .bloque:not(.b-outfits) { display: none; }
+
 .exp-ideas .b-ideas, .exp-outfits .b-outfits { flex: 0 0 100%; }
 .exp-ideas .b-ideas .sub { text-align: left; margin-left: 8px; }
 
@@ -122,6 +123,74 @@
 .chevron-of { width: 44px; height: 44px; margin: 10px auto 0; display: grid; }
 .chevron-of img { transition: transform .25s; }
 .exp-outfits .chevron-of img { transform: rotate(180deg); }
+.items-edit .of { touch-action: none; }
+.items-edit .of .x-item { top: -6px; right: -6px; }
+.items-edit .of.arrastrando { z-index: 20; }
+
+/* =====================================================================
+   TARJETAS APILADAS (Ideas para hoy y Outfits guardados)
+   Plegado: varias tarjetas de cristal una encima de otra, ligeramente giradas.
+   Al tocar se "desapilan" (animación en pag-armario.js) y se ve cada tarjeta.
+   ===================================================================== */
+.expandido .bloque:not(.b-armario), .exp-ideas .bloque:not(.b-ideas), .exp-outfits .bloque:not(.b-outfits) { display: none; }
+.exp-ideas .b-ideas, .exp-outfits .b-outfits { flex: 0 0 100%; }
+.exp-ideas .b-ideas .sub, .exp-outfits .b-outfits .sub { text-align: left; margin-left: 8px; }
+
+.pila-t { display: grid; padding: 4px 16px 24px 8px; cursor: pointer; }
+.pila-t > * { transition: opacity .3s; }
+.pila-t > * > * { transition: opacity .3s; }
+/* Plegada: todas las tarjetas en la misma celda */
+.pila-t:not(.abierta) > * { grid-area: 1 / 1; align-self: start; }
+.pila-t:not(.abierta) > :nth-child(1) { z-index: 3; }
+.pila-t:not(.abierta) > :nth-child(2) { z-index: 2; transform: translate(12px, 9px) rotate(4deg); }
+.pila-t:not(.abierta) > :nth-child(n+3) { z-index: 1; transform: translate(-6px, 17px) rotate(-3.5deg); }
+.pila-t:not(.abierta) > :nth-child(n+4) { opacity: 0; }
+.pila-t:not(.abierta) > :not(:first-child) > * { opacity: 0; }       /* las de atrás solo enseñan el cristal */
+/* Desplegada */
+.pila-t.abierta { display: flex; flex-direction: column; gap: 12px; padding: 0 0 4px; cursor: default; }
+
+/* ----- Ideas ----- */
+.combo { padding: 12px 14px 14px; border-radius: 24px; }
+.combo-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.combo-cab b { font-size: 1.0625rem; font-weight: 700; }
+.btn-mini { border: 0; border-radius: 999px; padding: 6px 14px; background: var(--azul); color: #fff; font: 600 .875rem "Sofia Sans", sans-serif; cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.btn-mini:active { scale: .93; }
+.combo-fila { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.combo-fila .pr { aspect-ratio: 1 / 1.1; }
+/* plegada: la primera tarjeta enseña un "collage" de prendas */
+.pila-ideas:not(.abierta) .combo { padding: 10px; }
+.pila-ideas:not(.abierta) .combo-cab { display: none; }
+.pila-ideas:not(.abierta) .combo-fila { display: block; position: relative; height: 128px; }
+.pila-ideas:not(.abierta) .combo-fila .pr { position: absolute; aspect-ratio: auto; }
+.pila-ideas:not(.abierta) .combo-fila .pr:nth-child(1) { width: 62px; height: 62px; left: 4px;  top: 6px; transform: rotate(-6deg); }
+.pila-ideas:not(.abierta) .combo-fila .pr:nth-child(2) { width: 68px; height: 88px; left: 38%; top: 36px; transform: rotate(4deg); z-index: 2; }
+.pila-ideas:not(.abierta) .combo-fila .pr:nth-child(3) { width: 58px; height: 58px; right: 2px; top: 2px; transform: rotate(8deg); }
+.mas-ideas { position: absolute; right: 0; bottom: 4px; width: 44px; height: 44px; z-index: 6; }
+.mas-ideas img { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.exp-ideas .mas-ideas { top: -6px; bottom: auto; right: 4px; }
+.exp-ideas .mas-ideas img { transform: rotate(45deg); }
+
+/* ----- Outfits ----- */
+.of { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 22px; }
+.of-img { display: flex; gap: 6px; flex: none; }
+.of-img .pr { width: 56px; height: 68px; border-radius: 12px; }
+.of-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.of-info b { font-size: 1.0625rem; font-weight: 700; line-height: 1.1; }
+.of-info span { font-size: .8125rem; opacity: .75; font-weight: 500; }
+.pila-outfits:not(.abierta) .of { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; }
+.pila-outfits:not(.abierta) .of-img { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pila-outfits:not(.abierta) .of-img .pr { width: auto; height: auto; aspect-ratio: 88 / 105; border-radius: 14px; }
+.pila-outfits:not(.abierta) .of-info { flex-direction: row; justify-content: space-between; align-items: baseline; }
+.of-borrar { display: none; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 0; background: rgba(255,59,48,.18); cursor: pointer; place-items: center; transition: scale .18s cubic-bezier(.3,1.6,.5,1), background-color .2s; }
+.of-borrar svg { width: 19px; height: 19px; fill: none; stroke: #ff6961; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.of-borrar:active { scale: .85; background: rgba(255,59,48,.4); }
+.pila-outfits.abierta .of-borrar { display: grid; }
+.editando .of-borrar { display: none !important; }
+.chevron-of { width: 44px; height: 44px; margin: 6px auto 0; display: none; }
+.exp-outfits .chevron-of { display: grid; }
+.chevron-of img { transition: transform .25s; }
+.exp-outfits .chevron-of img { transform: rotate(180deg); }
+.vacio-pila { text-align: center; color: var(--muted); padding: 14px 6px; }
 .items-edit .of { touch-action: none; }
 .items-edit .of .x-item { top: -6px; right: -6px; }
 .items-edit .of.arrastrando { z-index: 20; }

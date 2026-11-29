@@ -10,9 +10,26 @@ const PRODUCTOS = [
   { id: "jersey-rayas",   nombre: "Jersey rayas",          precio: 29.99, img: "jersey-rayas.png",   color: "Azul y marrón", cat: "u", vendedor: "Paula V." },
   { id: "bolso-beige",    nombre: "Bolso beige",           precio: 34.99, img: "bolso.png",          color: "Marrón", cat: "m", vendedor: "Carla S." },
   // Prendas que salen en otras pantallas
-  { id: "camiseta-negra",   nombre: "Camiseta negra",    precio: 14.99, img: "camiseta-negra.png",   color: "Negro",    cat: "u", vendedor: "Zara" },
-  { id: "sudadera-turquesa",nombre: "Sudadera turquesa", precio: 34.99, img: "sudadera-turquesa.png",color: "Turquesa", cat: "u", vendedor: "Zara" },
-  { id: "zapas-oferta",     nombre: "Zapatillas negras", precio: 39.99, img: "zapas-oferta.png",     color: "Negro",    cat: "u", vendedor: "Dani C." }
+  { mkt: false, id: "camiseta-negra",   nombre: "Camiseta negra",    precio: 14.99, img: "camiseta-negra.png",   color: "Negro",    cat: "u", vendedor: "Zara" },
+  { mkt: false, id: "sudadera-turquesa",nombre: "Sudadera turquesa", precio: 34.99, img: "sudadera-turquesa.png",color: "Turquesa", cat: "u", vendedor: "Zara" },
+  { mkt: false, id: "zapas-oferta",     nombre: "Zapatillas negras", precio: 39.99, img: "zapas-oferta.png",     color: "Negro",    cat: "u", vendedor: "Dani C." }
+  ,
+  // Más anuncios de segunda mano (para las páginas 2 y 3 del marketplace)
+  { id: "chaqueta-bomber",  nombre: "Chaqueta bomber negra",  precio: 44.99, img: "abrigo-negro.png",       color: "Negro",  cat: "u", vendedor: "Hugo B." },
+  { id: "vaquero-pitillo",  nombre: "Vaquero pitillo claro",  precio: 27.99, img: "pantalon-azul.png",      color: "Azul claro", cat: "u", vendedor: "Nerea F." },
+  { id: "sudadera-capucha", nombre: "Sudadera con capucha",   precio: 31.99, img: "sudadera-negra.png",     color: "Negro",  cat: "u", vendedor: "Iván D." },
+  { id: "blazer-marino",    nombre: "Blazer azul marino",     precio: 64.99, img: "americana-azul.png",     color: "Azul marino", cat: "h", vendedor: "Raúl A." },
+  { id: "pantalon-recto",   nombre: "Pantalón azul recto",    precio: 36.99, img: "vaquero.png",            color: "Azul",   cat: "u", vendedor: "Elena V." },
+  { id: "short-chino",      nombre: "Short chino beige",      precio: 21.99, img: "bermuda-beige.png",      color: "Beige",  cat: "h", vendedor: "Sergio L." },
+  { id: "jogger-oversize",  nombre: "Jogger gris oversize",   precio: 26.99, img: "pantalon-gris.png",      color: "Gris",   cat: "u", vendedor: "Claudia R." },
+  { id: "jersey-punto",     nombre: "Jersey de punto rayas",  precio: 33.99, img: "jersey-rayas.png",       color: "Azul y marrón", cat: "u", vendedor: "Tomás H." },
+  { id: "tote-ante",        nombre: "Tote de ante",           precio: 39.99, img: "bolso.png",              color: "Marrón", cat: "m", vendedor: "Alba N." },
+  { id: "camiseta-basica",  nombre: "Camiseta negra básica",  precio: 11.99, img: "camiseta-negra.png",     color: "Negro",  cat: "u", vendedor: "Mario O." },
+  { id: "polo-turquesa",    nombre: "Sudadera cuello polo",   precio: 28.99, img: "sudadera-turquesa.png",  color: "Turquesa", cat: "u", vendedor: "Laura K." },
+  { id: "zapatillas-blancas", nombre: "Zapatillas blancas",   precio: 49.99, img: "zapatillas.png",         color: "Blanco", cat: "u", vendedor: "Dani C." },
+  { id: "camiseta-estampada", nombre: "Camiseta estampada",   precio: 19.99, img: "camiseta-estampada.jpg", color: "Gris y azul", cat: "u", vendedor: "Rocío J." },
+  { id: "pantalon-ancho",   nombre: "Pantalón negro ancho",   precio: 38.99, img: "pantalon-negro.png",     color: "Negro",  cat: "u", vendedor: "Adrián S." },
+  { id: "camiseta-stwd",    nombre: "Camiseta blanca STWD",   precio: 17.99, img: "camiseta-blanca.png",    color: "Blanco", cat: "u", vendedor: "Vera P." }
 ];
 
 const precioTxt = (n) => n.toFixed(2).replace(".", ",") + "€";
@@ -33,10 +50,10 @@ const TIENDAS = {
       { id: "z-bolso",             nombre: "Bolso tote",            precio: 34.99, antes: 49.99, img: "bolso.png", color: "Marrón", outfits: 1, cat: "m" },
       { id: "z-zapas",             nombre: "Zapatillas negras",     precio: 49.99, antes: 69.99, img: "zapas-oferta.png", color: "Negro", outfits: 2, cat: "u" },
       { id: "z-abrigo-negro",      nombre: "Abrigo acolchado",      precio: 59.99, img: "abrigo-negro.png",      color: "Negro",    outfits: 4, cat: "u", nuevo: true },
-      { id: "z-vaquero-azul",      nombre: "Vaquero azul",          precio: 29.99, img: "pantalon-azul.png",     color: "Azul claro", outfits: 3, cat: "u" },
-      { id: "z-bermuda-beige",     nombre: "Bermuda beige",         precio: 19.99, img: "bermuda-beige.png",     color: "Beige",    outfits: 2, cat: "h" },
-      { id: "z-americana",         nombre: "Americana azul",        precio: 59.99, img: "americana-azul.png",    color: "Azul marino", outfits: 2, cat: "h", nuevo: true },
-      { id: "z-jersey-rayas",      nombre: "Jersey rayas",          precio: 29.99, img: "jersey-rayas.png",      color: "Azul y marrón", outfits: 3, cat: "u" },
+      { id: "z-vaquero-azul",      nombre: "Vaquero azul",          precio: 29.99, antes: 39.99, img: "pantalon-azul.png", color: "Azul claro", outfits: 3, cat: "u" },
+      { id: "z-bermuda-beige",     nombre: "Bermuda beige",         precio: 19.99, antes: 24.99, img: "bermuda-beige.png", color: "Beige", outfits: 2, cat: "h" },
+      { id: "z-americana",         nombre: "Americana azul",        precio: 59.99, antes: 79.99, img: "americana-azul.png", color: "Azul marino", outfits: 2, cat: "h", nuevo: true },
+      { id: "z-jersey-rayas",      nombre: "Jersey rayas",          precio: 29.99, antes: 39.99, img: "jersey-rayas.png", color: "Azul y marrón", outfits: 3, cat: "u" },
       { id: "z-vaquero",           nombre: "Pantalón vaquero",      precio: 34.99, img: "vaquero.png",           color: "Azul",     outfits: 2, cat: "u" }
     ]
   },

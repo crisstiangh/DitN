@@ -130,3 +130,10 @@ html[data-tam="3"] .prod p { grid-area: nombre; align-self: start; font-size: 1.
 .mc-oferta { position: absolute; top: -13px; left: 50%; translate: -50% 0; z-index: 3; background: #ff3b30; color: #fff; font-size: 1.125rem; font-weight: 600; padding: 1px 16px; border-radius: 999px; line-height: 1.3; }
 .mc-vacio { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 30px 10px; font-size: 1rem; }
 [data-tienda] { cursor: pointer; }
+
+/* Las páginas del marketplace son rejillas dentro del carrusel */
+.carrusel > .pagina.rejilla { align-content: start; padding: 10px 0 4px; }
+.carrusel { margin: 0 -4px; padding: 0 4px; }
+
+.carrusel > .pagina.mc-rejilla { align-content: start; }
+.carrusel > .pagina .mc-vacio { padding: 30px 10px; }

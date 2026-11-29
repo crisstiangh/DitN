@@ -26,14 +26,20 @@
 
     // Catálogo con filtros (tocar la pestaña activa la quita)
     let filtro = null;
-    const rejilla = document.getElementById("rejilla");
+    const carr = document.getElementById("carr");
+    const control = carrusel(carr, document.getElementById("dots"));
     function pintar() {
       let lista = tienda.productos.slice();
       if (destacada) lista.sort((a, b) => (b.id === destacada) - (a.id === destacada));
       if (filtro === "rebajas") lista = lista.filter(p => p.antes);
       else if (filtro === "nuevo") lista = lista.filter(p => p.nuevo);
       else if (filtro === "h" || filtro === "m") lista = lista.filter(p => p.cat === filtro || p.cat === "u");
-      rejilla.innerHTML = lista.length ? lista.map(p => `
+      if (!lista.length) {
+        carr.innerHTML = `<div class="pagina"><p class="mc-vacio">${tienda.productos.length ? "No hay prendas con este filtro." : "Pronto habrá novedades de " + tienda.nombre + "."}</p></div>`;
+        control.ir(0); return;
+      }
+      // Páginas de 4 prendas (2 x 2); se desliza de lado para ver más
+      const tarjeta = (p) => `
         <article class="mc glass ${p.id === destacada ? "destacada" : ""}" data-comprar="${slug}:${p.id}">
           ${p.antes ? '<span class="mc-oferta">Oferta</span>' : ""}
           <div class="pr" data-color="${p.color}">
@@ -44,8 +50,11 @@
             <h4>${p.nombre}</h4>
             <div class="mc-precio">${p.antes ? `<b>${precioTxt(p.precio)}</b><s>${precioTxt(p.antes)}</s>` : `<span>${precioTxt(p.precio)}</span>`}</div>
           </div>
-        </article>`).join("")
-        : `<p class="mc-vacio">${tienda.productos.length ? "No hay prendas con este filtro." : "Pronto habrá novedades de " + tienda.nombre + "."}</p>`;
+        </article>`;
+      let html = "";
+      for (let i = 0; i < lista.length; i += 4) html += `<div class="pagina mc-rejilla">${lista.slice(i, i + 4).map(tarjeta).join("")}</div>`;
+      carr.innerHTML = html;
+      control.ir(0);
     }
     document.getElementById("seg").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
