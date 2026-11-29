@@ -224,3 +224,39 @@ html[data-tema="claro"] .chat-prod { background: #292f3e; }
 .form-p label { display: block; font-weight: 700; margin: 10px 0 5px 4px; font-size: .9375rem; }
 .form-p .campo { background: #2c3a55; padding: 12px 16px; }
 .form-p textarea.campo { height: 70px; resize: none; border-radius: 18px; }
+
+/* ===== Sistema de tallas (tarjeta blanca de Ajustes) ===== */
+.modo-tallas .tiles, .modo-tallas .menu { display: none; }
+.modo-tallas .perfil-card .linea, .modo-tallas #pExtra { display: none; }
+.modo-tallas .perfil-card { padding: 46px 16px 10px; }
+.tc { display: none; background: #fff; color: #000; border-radius: 28px; padding: 14px 18px 18px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.modo-tallas .tc { display: block; animation: entra .4s cubic-bezier(.2,.8,.2,1); }
+.tc-cab { position: relative; text-align: center; font-size: 1.0625rem; font-weight: 700; margin-bottom: 12px; min-height: 30px; display: flex; align-items: center; justify-content: center; }
+.tc-back { position: absolute; left: -4px; top: 0; width: 34px; height: 30px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.tc-back svg { width: 20px; height: 20px; fill: none; stroke: #000; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tc-seg { display: flex; background: #c9d6e6; border-radius: 999px; padding: 3px; margin-bottom: 12px; }
+.tc-seg button { flex: 1; border: 0; background: transparent; color: #000; font: 700 .875rem "Sofia Sans", sans-serif; padding: 6px 4px; border-radius: 999px; cursor: pointer; transition: background-color .25s, box-shadow .25s; }
+.tc-seg button.on { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.tc-fila { display: flex; justify-content: space-between; align-items: center; margin: 9px 0; font-size: 1.0625rem; font-weight: 700; }
+.tc-fila input { width: 104px; border: 1.5px solid #000; border-radius: 12px; padding: 5px 10px; text-align: center; font: 600 .9375rem "Sofia Sans", sans-serif; color: #000; background: #fff; outline: none; }
+.tc-fila input:focus { border-color: #0b57b8; box-shadow: 0 0 0 3px rgba(11,87,184,.2); }
+.tc-talla { background: #b7f3c8; border-radius: 12px; text-align: center; font-weight: 700; padding: 8px; margin: 14px 0 12px; font-size: 1rem; transition: background-color .3s; }
+.tc-talla.nuevo { animation: pop .4s cubic-bezier(.3,1.5,.5,1); }
+.tc hr { border: 0; border-top: 2px solid #000; margin: 0 -18px 12px; }
+.tc-q { text-align: center; font-weight: 700; margin-bottom: 8px; font-size: .9375rem; }
+.tc-btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 10px; margin-bottom: 9px; background: #c3d3e6; color: #000; font: 700 .9375rem "Sofia Sans", sans-serif; cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1), background-color .2s; }
+.tc-btn:active { scale: .95; }
+.tc-btn.fuerte { background: #6f97bd; }
+.tc-btn.sec { background: transparent; border: 1.5px solid #c3d3e6; margin-top: 2px; }
+.tc-pregunta { background: #6f97bd; border-radius: 22px; text-align: center; font-weight: 800; font-size: 1.0625rem; padding: 10px 14px; margin: 4px 0 8px; line-height: 1.15; }
+.tc-sub { text-align: center; font-size: .8125rem; font-weight: 500; margin-bottom: 12px; }
+.tc-img { display: block; width: 100%; max-height: 230px; object-fit: contain; margin: 6px auto 12px; border-radius: 10px; }
+.tc-opciones .tc-btn { padding: 12px; margin-bottom: 11px; font-size: 1.0625rem; }
+.tc-res { text-align: center; }
+.tc-res .tic { width: 64px; height: 64px; border-radius: 50%; background: #34c759; margin: 10px auto 12px; display: grid; place-items: center; animation: pop .5s cubic-bezier(.3,1.5,.5,1); }
+.tc-res .tic svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: dibuja .5s .25s ease-out forwards; }
+.tc-res .pastilla { display: inline-block; background: #000; color: #fff; font-weight: 700; padding: 7px 22px; border-radius: 999px; margin: 6px 0 12px; }
+.tc-res p { font-size: .8125rem; line-height: 1.3; margin-bottom: 14px; }
+.tc-tabla-tit { display: block; margin: 0 auto 8px; width: auto; padding: 6px 28px; }
+.talla-c.rec::after, .talla.rec::after { content: "★"; position: absolute; top: -6px; right: -4px; font-size: .75rem; color: #34c759; }
+.talla-c, .talla { position: relative; }

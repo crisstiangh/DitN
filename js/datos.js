@@ -80,3 +80,24 @@ function cargarCartera() {
 function guardarCartera(c) { try { localStorage.setItem("dn-cartera", JSON.stringify(c)); } catch (e) {} }
 function cargarPedidos() { try { return JSON.parse(localStorage.getItem("dn-pedidos")) || []; } catch (e) { return []; } }
 function anadirPedido(p) { const l = cargarPedidos(); l.unshift(p); try { localStorage.setItem("dn-pedidos", JSON.stringify(l)); } catch (e) {} }
+
+// ===================== Sistema de tallas (Ajustes) =====================
+const LETRAS_TALLA = ["XS", "S", "M", "L", "XL", "XXL"];
+const NUM_TALLA = { EU: [36, 38, 40, 42, 44, 46], US: [4, 6, 8, 10, 12, 14], UK: [8, 10, 12, 14, 16, 18] };
+// Índice de talla (0 = XS ... 5 = XXL) según medidas en cm; se toma la más grande de las tres
+function calcIdxTalla(pecho, cintura, cadera) {
+  const cuenta = (v, lim) => lim.filter(l => v >= l).length;
+  return Math.max(cuenta(pecho, [90, 94, 98, 102, 107]), cuenta(cintura, [78, 82, 86, 90, 95]), cuenta(cadera, [92, 96, 100, 104, 109]));
+}
+const TALLAS_DEFECTO = { sis: "EU", h: 172, pecho: 96, cintura: 82, cadera: 98, letra: null, guardado: false };
+function cargarTallas() {
+  try { const t = JSON.parse(localStorage.getItem("dn-tallas")); if (t && t.pecho) return Object.assign({}, TALLAS_DEFECTO, t); } catch (e) {}
+  return Object.assign({}, TALLAS_DEFECTO);
+}
+function guardarTallas(t) { try { localStorage.setItem("dn-tallas", JSON.stringify(t)); } catch (e) {} }
+// Talla recomendada guardada en el perfil (índice) o null si nunca se guardó
+function tallaRecomendadaIdx() {
+  const t = cargarTallas();
+  if (!t.guardado) return null;
+  return t.letra != null ? t.letra : calcIdxTalla(t.pecho, t.cintura, t.cadera);
+}
