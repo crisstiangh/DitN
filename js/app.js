@@ -60,6 +60,49 @@
   });
   window.addEventListener("pageshow", (e) => { if (e.persisted) raiz.classList.remove("saliendo"); });
 
+  /* ---------------------------------------------------------------
+     Carrusel horizontal (los "···" del prototipo)
+     carrusel(elemento, elementoPuntos) -> el elemento contiene .pagina
+     Se desliza con el dedo; con el ratón también se puede arrastrar.
+     Devuelve { actualizar(), ir(0) } para cuando cambia el contenido.
+     --------------------------------------------------------------- */
+  window.carrusel = function (el, puntos) {
+    const paginas = () => Math.max(1, Math.round(el.scrollWidth / Math.max(1, el.clientWidth)));
+    const actual = () => Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
+    function pintarPuntos() {
+      if (!puntos) return;
+      const n = paginas(), a = actual();
+      puntos.hidden = n < 2;
+      puntos.innerHTML = Array.from({ length: n }, (_, i) => `<i class="${i === a ? "on" : ""}" data-p="${i}"></i>`).join("");
+    }
+    let raf = 0;
+    el.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pintarPuntos); }, { passive: true });
+    if (puntos) puntos.addEventListener("click", (e) => {
+      const i = e.target.closest("i"); if (i) el.scrollTo({ left: Number(i.dataset.p) * el.clientWidth, behavior: "smooth" });
+    });
+    // Arrastrar con el ratón (en el móvil ya funciona el dedo)
+    let abajo = false, x0 = 0, s0 = 0, movido = false, p0 = 0, dxU = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      abajo = true; movido = false; x0 = e.clientX; s0 = el.scrollLeft; p0 = actual(); dxU = 0; el.style.scrollSnapType = "none"; el.classList.add("arrastrando-c");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!abajo) return;
+      const dx = e.clientX - x0; dxU = dx; if (Math.abs(dx) > 5) movido = true;
+      el.scrollLeft = s0 - dx;
+    });
+    window.addEventListener("pointerup", () => {
+      if (!abajo) return;
+      abajo = false; el.style.scrollSnapType = ""; el.classList.remove("arrastrando-c");
+      const destino = Math.max(0, Math.min(paginas() - 1, Math.abs(dxU) > 50 ? p0 + (dxU < 0 ? 1 : -1) : p0));
+      el.scrollTo({ left: destino * el.clientWidth, behavior: "smooth" });
+    });
+    el.addEventListener("click", (e) => { if (movido) { e.stopPropagation(); e.preventDefault(); movido = false; } }, true);
+    window.addEventListener("resize", pintarPuntos);
+    pintarPuntos();
+    return { actualizar: pintarPuntos, ir: (i) => { el.scrollLeft = i * el.clientWidth; pintarPuntos(); } };
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     document.body.insertAdjacentHTML("afterbegin", svg);
     const activo = document.body.dataset.nav;

@@ -83,7 +83,13 @@ function cargarPerfil() {
   return Object.assign({ nombre: "Pedro Gallego Pirlea", usuario: usuario || "pedro", ciudad: "", bio: "", foto: "" }, p);
 }
 
-function toast(msg) {
+// toast("texto")  ·  toast("texto", { accion: "Deshacer", fn: () => ... })
+function toast(msg, op) {
+  document.querySelectorAll(".toast").forEach(x => x.remove());
   const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
-  setTimeout(() => { t.style.transition = "opacity .3s"; t.style.opacity = 0; setTimeout(() => t.remove(), 320); }, 1800);
+  if (op) {
+    const b = document.createElement("button"); b.textContent = op.accion;
+    b.addEventListener("click", () => { t.remove(); op.fn(); }); t.appendChild(b);
+  }
+  setTimeout(() => { t.style.transition = "opacity .3s"; t.style.opacity = 0; setTimeout(() => t.remove(), 320); }, op ? 4500 : 1800);
 }

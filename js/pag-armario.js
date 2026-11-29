@@ -21,10 +21,12 @@
     const pr = (arr, id) => arr.map((p, k) =>
       `<div class="pr" data-k="${k}" data-color="${p[1]}"><img src="img/${p[0]}" alt=""><button class="x-item" data-quitar="${id}:${k}" aria-label="Quitar">×</button></div>`).join("");
 
+    const SVG_BORRAR = '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
     const tarjetaOutfit = (o, k) => `
       <article class="of glass" data-k="${k}">
         <div class="of-img">${o.p.map(p => `<div class="pr" data-color="${p[1]}"><img src="img/${p[0]}" alt=""></div>`).join("")}</div>
         <div class="of-info"><b>${o.n}</b><span>${fechaBonita(o.f)}</span></div>
+        <button class="of-borrar" data-borrar="${k}" aria-label="Eliminar outfit «${o.n}»">${SVG_BORRAR}</button>
         <button class="x-item" data-quitar="outfits:${k}" aria-label="Quitar">×</button>
       </article>`;
 
@@ -47,21 +49,21 @@
         <a href="escaner.html" class="escanear glass" aria-label="Escanear prenda"><img src="img/ico-escanear.png" alt=""></a>`;
       if (id === "ideas") return `
         <h3 class="sub">Ideas para hoy</h3>
-        <div class="ideas glass" data-grid="ideas">${pr(st.ideas, "ideas")}</div>
-        <div class="combos">${COMBOS.map(tarjetaCombo).join("")}</div>
+        <div class="pila-t pila-ideas ${app.classList.contains("exp-ideas") ? "abierta" : ""}" data-pila="ideas">${COMBOS.map(tarjetaCombo).join("")}</div>
         <button class="mas-ideas circulo" id="btnIdeas" aria-label="Ver más ideas"><img src="img/ico-mas.png" alt=""></button>`;
       return `
         <h3 class="sub">Outfits guardados</h3>
-        <div class="outfits-lista" data-grid="outfits">${st.outfits.map(tarjetaOutfit).join("")}</div>
-        ${st.outfits.length ? "" : '<p class="vacio-arm" style="padding:10px 6px">Aún no tienes outfits guardados. Guárdalos desde «Ideas para hoy» o desde el Asistente IA.</p>'}
-        ${st.outfits.length > 2 ? '<button class="chevron-of circulo" id="btnOutfits" aria-label="Ver todos los outfits"><img src="img/ico-chevron.png" alt=""></button>' : ""}`;
+        ${st.outfits.length
+          ? `<div class="pila-t pila-outfits ${app.classList.contains("exp-outfits") ? "abierta" : ""}" data-pila="outfits" data-grid="outfits">${st.outfits.map(tarjetaOutfit).join("")}</div>`
+          : '<p class="vacio-pila">Aún no tienes outfits guardados. Guárdalos desde «Ideas para hoy» o desde el Asistente IA.</p>'}
+        ${st.outfits.length > 1 ? '<button class="chevron-of circulo" id="btnOutfits" aria-label="Apilar outfits"><img src="img/ico-chevron.png" alt=""></button>' : ""}`;
     }
 
     function render() {
       cont.innerHTML = st.orden.map(id => `
         <section class="bloque b-${id}" data-b="${id}">
           <div class="eb-grupo">
-            ${id !== "escanear" ? `<button class="eb ${itemsDe === id ? "on" : ""}" data-lapiz="${id}" aria-label="Editar prendas">${SVG_LAPIZ}</button>` : ""}
+            ${id !== "escanear" && id !== "ideas" ? `<button class="eb ${itemsDe === id ? "on" : ""}" data-lapiz="${id}" aria-label="Editar prendas">${SVG_LAPIZ}</button>` : ""}
             <button class="eb" data-papelera="${id}" aria-label="Quitar bloque">${SVG_PAPELERA}</button>
           </div>
           ${contenido(id)}
@@ -74,15 +76,42 @@
       if (itemsDe) { const g = cont.querySelector(`[data-b="${itemsDe}"] [data-grid]`); if (g) g.classList.add("items-edit"); }
       if (!st.orden.length) cont.innerHTML = '<p class="vacio-arm">No hay nada aquí. Pulsa un "+" de abajo para añadir bloques.</p>';
       enlazarPrendas();
-      // Cada bloque se despliega por separado (y los demás se esconden)
-      const desplegar = (btnId, clase) => {
-        const b = document.getElementById(btnId);
-        if (b) b.addEventListener("click", () => { app.classList.toggle(clase); window.scrollTo({ top: 0, behavior: "smooth" }); });
-      };
-      desplegar("btnChevron", "expandido");
-      desplegar("btnIdeas", "exp-ideas");
-      desplegar("btnOutfits", "exp-outfits");
+      // Armario: la flechita despliega todas las prendas
+      const ch = document.getElementById("btnChevron");
+      if (ch) ch.addEventListener("click", () => { app.classList.toggle("expandido"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      // Ideas y Outfits: el + / la flecha apilan y desapilan las tarjetas
+      ["btnIdeas:ideas", "btnOutfits:outfits"].forEach(par => {
+        const [bid, id] = par.split(":"), b = document.getElementById(bid);
+        if (b) b.addEventListener("click", (e) => { e.stopPropagation(); alternarPila(id); });
+      });
     }
+
+    // ---------- apilar / desapilar tarjetas ----------
+    // Cada tarjeta viaja desde su sitio en la pila hasta su sitio en la lista (y al revés)
+    const PILA = [{ x: 0, y: 0, r: 0 }, { x: 12, y: 9, r: 4 }, { x: -6, y: 17, r: -3.5 }];
+    function alternarPila(id, abrir) {
+      const pila = cont.querySelector(`.pila-t[data-pila="${id}"]`); if (!pila) return;
+      const clase = id === "ideas" ? "exp-ideas" : "exp-outfits";
+      const cartas = [...pila.children];
+      if (abrir === undefined) abrir = !pila.classList.contains("abierta");
+      if (abrir === pila.classList.contains("abierta")) return;
+      const antes = cartas.map(c => c.offsetTop);
+      pila.classList.toggle("abierta", abrir); app.classList.toggle(clase, abrir);
+      const despues = cartas.map(c => c.offsetTop);
+      cartas.forEach((c, i) => {
+        const dy = antes[i] - despues[i], p = PILA[Math.min(i, 2)];
+        const apilada = `translate(${p.x}px, ${p.y}px) rotate(${p.r}deg)`;
+        const kf = abrir ? [{ transform: `translateY(${dy}px) ${apilada}` }, { transform: "none" }]
+                         : [{ transform: `translateY(${dy}px)` }, { transform: apilada }];
+        c.animate(kf, { duration: 520, delay: i * 35, easing: "cubic-bezier(.3,1.25,.4,1)", fill: "backwards" });
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    // Tocar una pila plegada la abre (fuera del modo edición)
+    app.addEventListener("click", (e) => {
+      const pila = e.target.closest(".pila-t");
+      if (pila && !pila.classList.contains("abierta") && !editando && !e.target.closest("button")) alternarPila(pila.dataset.pila, true);
+    });
 
     // ---------- modo edición ----------
     function entrarEdicion() { editando = true; app.classList.add("editando"); }
@@ -122,8 +151,15 @@
         const id = b.dataset.volver;
         st.ocultos = st.ocultos.filter(x => x !== id); st.orden.push(id);
         guardar(); render();
+      } else if (b.dataset.borrar !== undefined) {
+        const k = Number(b.dataset.borrar), quitado = st.outfits.splice(k, 1)[0];
+        guardar();
+        if (st.outfits.length < 2) app.classList.remove("exp-outfits");
+        render();
+        toast("Outfit «" + quitado.n + "» eliminado", { accion: "Deshacer", fn: () => { st.outfits.splice(k, 0, quitado); guardar(); render(); } });
       } else if (b.dataset.lapiz) {
         itemsDe = itemsDe === b.dataset.lapiz ? null : b.dataset.lapiz;
+        if (itemsDe === "outfits") app.classList.add("exp-outfits");   // para editar hay que ver las tarjetas sueltas
         render();
       } else if (b.dataset.combo !== undefined) {
         const c = COMBOS[Number(b.dataset.combo)];

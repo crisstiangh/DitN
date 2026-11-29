@@ -45,3 +45,18 @@
       if (e.target === fondo) { fondo.classList.remove("visible"); fila.classList.remove("abierto"); }
     });
   
+
+
+// ---------- Carruseles: En oferta y Combina con lo tuyo ----------
+const ZARA = TIENDAS.zara.productos;
+const celda = (p) => `<div class="pr ${p.id === "z-zapas" ? "horizontal" : ""}" data-color="${p.color}" data-tienda="zara:${p.id}"><img src="img/${p.img}" alt="${p.nombre}"></div>`;
+function montarCarrusel(idCar, idDots, lista) {
+  const car = document.getElementById(idCar);
+  let html = "";
+  for (let i = 0; i < lista.length; i += 3) html += `<div class="pagina">${lista.slice(i, i + 3).map(celda).join("")}</div>`;
+  car.innerHTML = html;
+  carrusel(car, document.getElementById(idDots));
+}
+montarCarrusel("carOferta", "dotsOferta", ZARA.filter(p => p.antes));
+const IDS_COMBINA = ["z-camiseta-negra", "z-vaquero-azul", "z-bermuda-beige", "z-americana", "z-jersey-rayas", "z-vaquero", "z-sudadera-turquesa", "z-pantalon-gris", "z-abrigo-negro"];
+montarCarrusel("carCombina", "dotsCombina", IDS_COMBINA.map(id => ZARA.find(p => p.id === id)));

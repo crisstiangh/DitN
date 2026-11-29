@@ -59,3 +59,13 @@
 .tend-abierta .mas-flotante img { transform: rotate(45deg); }
 .tend-abierta .b-tendencia .panel-prendas { padding-bottom: 28px; }
 @keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+/* Paneles con carrusel (En oferta, Combina con lo tuyo) */
+.panel-car { position: relative; padding: 12px 0 26px; border-radius: 26px; overflow: hidden; }
+.panel-car .pagina { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px; align-content: start; }
+.panel-car .pr { aspect-ratio: 108 / 129; }
+.panel-car .pr.horizontal img { object-fit: cover; }
+.paginas.dentro { position: absolute; right: 14px; bottom: 7px; gap: 4px; }
+.paginas.dentro i { width: 5px; height: 5px; background: rgba(255,255,255,.4); }
+.paginas.dentro i.on { width: 14px; background: #fff; }
+html[data-tema="claro"] .paginas.dentro i.on { background: #fff; }

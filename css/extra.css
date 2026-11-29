@@ -260,3 +260,29 @@ html[data-tema="claro"] .chat-prod { background: #292f3e; }
 .tc-tabla-tit { display: block; margin: 0 auto 8px; width: auto; padding: 6px 28px; }
 .talla-c.rec::after, .talla.rec::after { content: "★"; position: absolute; top: -6px; right: -4px; font-size: .75rem; color: #34c759; }
 .talla-c, .talla { position: relative; }
+
+/* ===== Pedidos activos: tarjeta desplegable ===== */
+.pedido-c { padding: 0; border-radius: 22px; overflow: hidden; }
+.pedido-c .pedido { padding: 10px 12px; border-radius: 0; cursor: pointer; background: none; }
+.pedido-c .ir { transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
+.pedido-c.abierto .ir { transform: rotate(90deg); }
+.chip-nuevo { font-size: .6875rem; background: #34c759; color: #fff; border-radius: 999px; padding: 1px 7px; vertical-align: 2px; }
+.detalles { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3,1.1,.4,1); }
+.pedido-c.abierto .detalles { grid-template-rows: 1fr; }
+.detalles-in { overflow: hidden; min-height: 0; padding: 0 16px; opacity: 0; transition: opacity .3s, padding .45s; }
+.pedido-c.abierto .detalles-in { opacity: 1; padding: 4px 16px 16px; }
+.estado { display: flex; flex-direction: column; gap: 2px; padding: 10px 0 8px; border-top: 1px solid rgba(255,255,255,.15); }
+.estado b { font-size: 1.125rem; } .estado span { font-size: .875rem; opacity: .8; }
+.pasos { list-style: none; margin: 6px 0 12px; position: relative; }
+.pasos li { display: flex; align-items: center; gap: 12px; padding: 5px 0; font-size: .9375rem; opacity: .55; position: relative; }
+.pasos li i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); flex: none; position: relative; z-index: 1; background: transparent; }
+.pasos li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 20px; bottom: -6px; width: 2px; background: rgba(255,255,255,.3); }
+.pasos li.hecho { opacity: 1; } .pasos li.hecho i { background: #34c759; border-color: #34c759; }
+.pasos li.hecho:not(:last-child)::after { background: #34c759; }
+.pasos li.actual { opacity: 1; font-weight: 700; } .pasos li.actual i { border-color: #0a84ff; background: #0a84ff; box-shadow: 0 0 0 4px rgba(10,132,255,.3); animation: late 1.6s ease-in-out infinite; }
+@keyframes late { 50% { box-shadow: 0 0 0 7px rgba(10,132,255,.12); } }
+.datos > div { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .9375rem; }
+.datos dt { opacity: .7; flex: none; } .datos dd { text-align: right; font-weight: 600; }
+.datos .total { font-size: 1.125rem; } .datos .total dd { font-weight: 800; }
+.cancelar { margin-top: 12px; border: 1px solid rgba(255,59,48,.5) !important; color: #ff6961 !important; font-size: 1rem !important; padding: 11px !important; }
+.nota-p { margin-top: 10px; font-size: .8125rem; opacity: .7; text-align: center; }
