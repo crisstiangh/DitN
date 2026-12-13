@@ -8,27 +8,82 @@
   <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pantallas.css">
+  <link rel="stylesheet" href="css/escaner.css">
 </head>
 <body data-nav="armario">
-  <main class="app sin-padding" style="padding-top:0; gap:0;">
+  <main class="app escaner" id="esc" data-vista="elige">
 
-    <!-- Foto de la prenda ya escaneada (con las etiquetas de la IA) -->
-    <img class="foto-escaner" src="img/foto-escaner.jpg" alt="Prenda escaneada">
+    <!-- ===== 1. ¿Cómo lo hacemos? ===== -->
+    <div class="ev ev-elige">
+      <div class="esc-cab">
+        <a href="armario.html" class="volver-glass" aria-label="Volver a Mi armario"><img src="img/ico-chevron.png" alt=""></a>
+        <h1 id="escTit">¿Cómo prefieres<br>que lo hagamos?</h1>
+      </div>
+      <div class="esc-modos">
+        <button class="esc-modo" data-ir="qr"><span class="glass"><img src="img/ico-qr.png" alt=""></span>Escanear QR</button>
+        <button class="esc-modo" data-ir="ia"><span class="glass"><img src="img/ico-escanear.png" alt=""></span>Cámara IA</button>
+        <button class="esc-modo" data-ir="barras"><span class="glass"><img src="img/ico-barras.png" alt=""></span>Código de barras</button>
+      </div>
+      <div class="divisor"></div>
+      <section class="glass esc-ultimos">
+        <h2>Últimos outfits guardados</h2>
+        <div class="esc-rejilla" id="ultimos"></div>
+      </section>
+    </div>
 
-    <section class="panel-an">
-      <h2>Análisis técnico de prenda</h2>
+    <!-- ===== 2. Escanear QR / Código de barras (misma pantalla, cambia la foto) ===== -->
+    <div class="ev ev-codigo">
+      <div class="esc-cam">
+        <img class="esc-foto" id="codFoto" src="img/escaner-qr.jpg" alt="">
+        <button class="volver-glass esc-atras" data-atras aria-label="Volver"><img src="img/ico-chevron.png" alt=""></button>
+        <span class="esc-pill glass" id="codModo">Escanear QR</span>
+        <div class="esc-pie">
+          <span class="esc-ico glass"><img id="codIco" src="img/ico-qr.png" alt=""></span>
+          <span class="esc-busca glass" id="codBusca"><b id="codTxt">Buscando…</b><i class="esc-spin" aria-hidden="true"></i></span>
+        </div>
+      </div>
 
-      <label class="fila-an"><span>Tipo de prenda:</span>
-        <select id="a-tipo"><option>Analizando…</option><option>Camiseta</option><option>Sudadera</option><option>Pantalón</option><option>Chaqueta</option></select></label>
+      <h2 class="esc-h2">Identificador de la prenda</h2>
       <label class="fila-an"><span>Marca</span>
-        <select id="a-marca"><option>Analizando…</option><option>Patagonia</option><option>Zara</option><option>Nike</option><option>Otra</option></select></label>
+        <select id="c-marca"><option>Buscando…</option><option>NIKE</option><option>Zara</option><option>Adidas</option><option>Otra</option></select></label>
+      <label class="fila-an"><span>Tipo de prenda:</span>
+        <select id="c-tipo"><option>Buscando…</option><option>Camiseta</option><option>Sudadera</option><option>Pantalón</option><option>Chaqueta</option></select></label>
       <label class="fila-an"><span>Color primario</span>
-        <select id="a-c1"><option>Analizando…</option><option>Navy Blue</option><option>Negro</option><option>Blanco</option><option>Gris</option></select></label>
-      <label class="fila-an"><span>Color secundario</span>
-        <select id="a-c2"><option>Analizando…</option><option>Borg Blue</option><option>Azul medio</option><option>Beige</option><option>Ninguno</option></select></label>
+        <select id="c-color"><option>Buscando…</option><option>Azul</option><option>Negro</option><option>Blanco</option><option>Gris</option></select></label>
 
-      <button class="btn btn-verde" id="btnGuardar" disabled>Guardar el outfit</button>
-    </section>
+      <section class="glass esc-ref">
+        <h3>Imagen de referencia</h3>
+        <div class="esc-ref-fila">
+          <div class="pr" id="codRef"><img src="img/camiseta-nike.jpg" alt=""></div>
+          <button class="esc-guardar" id="codGuardar" disabled>Guardar el outfit</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== 3. Cámara IA (lo que ya había) ===== -->
+    <div class="ev ev-ia">
+      <div class="esc-ia-foto">
+        <!-- Foto de la prenda ya escaneada (con las etiquetas de la IA) -->
+        <img class="foto-escaner" src="img/foto-escaner.jpg" alt="Prenda escaneada">
+        <button class="volver-glass esc-atras" data-atras aria-label="Volver"><img src="img/ico-chevron.png" alt=""></button>
+        <span class="esc-pill esc-pill-abajo glass">Cámara IA</span>
+      </div>
+
+      <section class="panel-an">
+        <h2>Análisis técnico de prenda</h2>
+
+        <label class="fila-an"><span>Tipo de prenda:</span>
+          <select id="a-tipo"><option>Analizando…</option><option>Camiseta</option><option>Sudadera</option><option>Pantalón</option><option>Chaqueta</option></select></label>
+        <label class="fila-an"><span>Marca</span>
+          <select id="a-marca"><option>Analizando…</option><option>Patagonia</option><option>Zara</option><option>Nike</option><option>Otra</option></select></label>
+        <label class="fila-an"><span>Color primario</span>
+          <select id="a-c1"><option>Analizando…</option><option>Navy Blue</option><option>Negro</option><option>Blanco</option><option>Gris</option></select></label>
+        <label class="fila-an"><span>Color secundario</span>
+          <select id="a-c2"><option>Analizando…</option><option>Borg Blue</option><option>Azul medio</option><option>Beige</option><option>Ninguno</option></select></label>
+
+        <button class="btn btn-verde" id="btnGuardar" disabled>Guardar el outfit</button>
+      </section>
+    </div>
 
   </main>
 

@@ -1,8 +1,8 @@
     const id = new URLSearchParams(location.search).get("id") || "abrigo-negro";
     const p = buscarProducto(id) || PRODUCTOS[0];
-    const eur = (n) => n.toFixed(2).replace(".", ",") + " €";
+    const eur = (n) => n.toFixed(2).replace(".", ",") + (p.moneda === "GBP" ? " £" : " €");
     const pido = Math.round(p.precio * 0.4);      // lo que pide el comprador
-    const contra = Math.round(p.precio * 0.45);   // contraoferta del vendedor
+    const contra = p.oferta || Math.round(p.precio * 0.45);   // contraoferta del vendedor
     const ini = p.vendedor.split(" ").map(x => x[0]).join("").slice(0, 2);
 
     document.getElementById("volver").href = "prenda.html?id=" + p.id;
@@ -14,6 +14,11 @@
     document.querySelector(".av").textContent = ini;
     document.getElementById("m1").textContent = `Me gusta mucho, ¿me la dejas por ${pido} €?`;
     document.getElementById("m2").textContent = `Te la puedo dejar por ${contra} €`;
+    // Vendedor de fuera (Figma: Prenda - Chat - Londres): pregunta por la medida y te responde en inglés
+    if (p.ciudad === "Londres") {
+      document.getElementById("m1").textContent = `Me gusta mucho, ¿cuánto mide el pecho del ${p.nombre.split(" ")[0].toLowerCase()}?`;
+      document.getElementById("m2").textContent = `Hi, chest measures ${p.pechoV} cm`;
+    }
     document.getElementById("ofertaTxt").textContent = "Oferta de " + eur(contra);
 
     const cuerpo = document.getElementById("cuerpo");

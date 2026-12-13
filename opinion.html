@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dress it Now - Pedir opinión</title>
+  <script src="js/app.js"></script>
+  <script src="js/armario-datos.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/asistente.css">
+</head>
+<body data-nav="ia">
+  <main class="app opinion" id="op" data-vista="crear">
+
+    <div class="op-cab">
+      <a href="asistente.html" class="volver-glass" id="opVolver" aria-label="Volver"><img src="img/ico-chevron.png" alt=""></a>
+      <h1 id="opTit">Pedir opinión</h1>
+    </div>
+    <div class="divisor"></div>
+
+    <!-- Solo en "Te piden opinión": quién lo pregunta -->
+    <section class="op-de solo-responder">
+      <img id="deFoto" src="img/perfil-pedro.jpg" alt="">
+      <div><small id="deNombre">Pedro Gallego · caduca en 23 h</small><p class="op-burbuja glass" id="dePreg"></p></div>
+    </section>
+
+    <!-- El outfit -->
+    <section class="op-outfit glass">
+      <div class="op-fotos" id="fotos"></div>
+      <p>4 prendas<br>Hoy<br>13ºC&nbsp; Albacete</p>
+    </section>
+
+    <!-- ===== Crear la petición ===== -->
+    <div class="op-bloque solo-crear">
+      <label class="op-preg glass"><span class="sr">Tu pregunta</span>
+        <input id="pregunta" maxlength="60" autocomplete="off" value="¿Voy bien para cenar el sábado?"></label>
+
+      <h2 class="op-h2">¿Quién puede verlo?</h2>
+      <div class="op-lista" role="radiogroup" aria-label="Quién puede verlo" id="publico">
+        <button class="op-fila glass" role="radio" aria-checked="true" data-p="amigos">
+          <i class="op-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.4-.2 4 1.3 4.5 4"/></svg></i>
+          <span><b>Amigos cercanos</b><small>8 personas seleccionadas</small></span><i class="radio"></i></button>
+        <button class="op-fila glass" role="radio" aria-checked="false" data-p="pareja">
+          <i class="op-ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>
+          <span><b>Solo mi pareja</b><small>Marta</small></span><i class="radio"></i></button>
+        <button class="op-fila glass" role="radio" aria-checked="false" data-p="enlace">
+          <i class="op-ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/><path d="M18 15v6M15 18h6"/></svg></i>
+          <span><b>Enlace privado</b><small>Solo quien reciba el enlace</small></span><i class="radio"></i></button>
+      </div>
+
+      <div class="divisor"></div>
+      <div class="op-caduca glass">
+        <span><b>Caduca en 24 horas</b><small>Después deja de ser visible</small></span>
+        <button class="interruptor on" id="swCad" role="switch" aria-checked="true" aria-label="Caduca en 24 horas"></button>
+      </div>
+      <button class="btn op-btn" id="enviar">Enviar a 8 personas</button>
+    </div>
+
+    <!-- ===== Resultados ===== -->
+    <div class="op-bloque solo-resultados">
+      <div class="op-prog">
+        <div class="op-prog-txt">
+          <span class="si"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm0 0 4-7a2 2 0 0 1 2 2.5L12.5 10H18a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg><b id="nSi">0 me gusta</b></span>
+          <span id="nResp">0 de 8 han respondido</span>
+          <span class="no"><svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg><b id="nNo">0 cámbialo</b></span>
+        </div>
+        <div class="op-barra"><i class="si" id="bSi"></i><i class="no" id="bNo"></i></div>
+      </div>
+
+      <h2 class="op-h2">Comentarios</h2>
+      <div class="op-lista" role="radiogroup" aria-label="Comentarios" id="comentarios">
+        <p class="op-vacio" id="vacio">Esperando respuestas…</p>
+      </div>
+
+      <div class="divisor"></div>
+      <button class="btn op-btn" id="accionCom" hidden>Probar otros zapatos</button>
+      <button class="btn op-btn" id="guardarOp">Guardar el outfit</button>
+      <button class="op-enlace" id="verAmigo">Ver lo que reciben tus amigos ›</button>
+    </div>
+
+    <!-- ===== Te piden opinión (lo que ve un amigo) ===== -->
+    <div class="op-bloque solo-responder">
+      <h2 class="op-h2 izq">Tu reacción</h2>
+      <div class="op-reac" role="radiogroup" aria-label="Tu reacción">
+        <button class="reac si" role="radio" aria-checked="false" data-r="si">
+          <svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm0 0 4-7a2 2 0 0 1 2 2.5L12.5 10H18a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/></svg>Me gusta</button>
+        <button class="reac no" role="radio" aria-checked="false" data-r="no">
+          <svg viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Cámbialo</button>
+      </div>
+      <div class="divisor"></div>
+      <h2 class="op-h2 izq">¿Qué cambiarías?</h2>
+      <div class="tabs op-tabs" id="queCambia">
+        <button class="tab">Chaqueta</button><button class="tab">Jersey</button><button class="tab">Pantalón</button><button class="tab">Zapatillas</button>
+      </div>
+      <label class="op-preg glass"><span class="sr">Comentario</span>
+        <input id="comentario" maxlength="80" autocomplete="off" placeholder="Añadir comentario..."></label>
+      <button class="btn op-btn" id="enviarCom">Enviar comentario a Pedro</button>
+    </div>
+  </main>
+
+  <script src="js/pag-opinion.js"></script>
+</body>
+</html>

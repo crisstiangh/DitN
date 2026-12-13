@@ -29,6 +29,10 @@
     }
   };
 
+  // Ruta del motor Liquid Glass (js/liquidglass/).
+  const LG_URL = (document.currentScript && document.currentScript.src)
+    ? new URL("liquidglass/components.js", document.currentScript.src).href : null;
+
   const items = [
     { id: "armario", href: "armario.html",     txt: "Inicio",   ico: "ico-armario" },
     { id: "tiendas", href: "inicio.html",      txt: "Compra",   ico: "ico-bolsa" },
@@ -36,6 +40,12 @@
     { id: "ia",      href: "asistente.html",   txt: "IA",       ico: "ico-ia" },
     { id: "perfil",  href: "ajustes.html",     txt: "Perfil",   ico: "ico-perfil" }
   ];
+
+  /* El motor del cristal y los iconos se piden en cuanto carga este script, antes de que exista el menú,
+     para que en cada pantalla el menú nazca ya completo (sin iconos que aparecen tarde ni cambio de aspecto). */
+  const lgCarga = LG_URL ? import(LG_URL) : Promise.reject(new Error("sin ruta"));
+  lgCarga.catch(() => {});
+  const precarga = items.map(i => { const im = new Image(); im.src = new URL("img/" + i.ico + ".png", document.baseURI).href; return im; });
 
   // Refracción del cristal (Chrome); en otros navegadores se ignora sin problema
   const svg = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refrac" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
@@ -103,8 +113,12 @@
     return { actualizar: pintarPuntos, ir: (i) => { el.scrollLeft = i * el.clientWidth; pintarPuntos(); } };
   };
 
-  document.addEventListener("DOMContentLoaded", () => {
-    document.body.insertAdjacentHTML("afterbegin", svg);
+  /* El menú se crea en cuanto existe el <body>, antes del primer pintado, para que en cada pantalla
+     esté ya presente desde el primer fotograma (si se creara en DOMContentLoaded aparecería un instante tarde). */
+  let menuCreado = false;
+  function construirMenu() {
+    if (menuCreado || !document.body) return;
+    menuCreado = true;
     const activo = document.body.dataset.nav;
     if (activo !== "ninguno") {
       const nav = document.createElement("nav");
@@ -121,7 +135,87 @@
       document.body.appendChild(nav);
       requestAnimationFrame(() => requestAnimationFrame(() => nav.style.setProperty("--i", idx)));
       try { sessionStorage.setItem("dn-nav", idx); } catch (e) {}
+
+      /* Menú flotante Liquid Glass (solo iconos). Se ve en todos los temas salvo alto contraste,
+         que conserva la barra clásica de arriba (el CSS muestra una u otra según el tema). */
+      const lg = document.createElement("lg-navbar");
+      lg.className = "navlg";
+      lg.setAttribute("aria-label", "Navegación principal");
+      lg.setAttribute("refraction", "12"); lg.setAttribute("blur", "1");
+      lg.innerHTML = items.map((i, n) =>
+        `<a href="${i.href}" aria-label="${i.txt}"${n === prev ? ' aria-current="page"' : ""}><img src="img/${i.ico}.png" alt="" decoding="sync" draggable="false"></a>`).join("");
+      document.body.appendChild(lg);
+
+      /* Un único deslizamiento: al hacer clic la píldora se desliza aquí y, cuando ha llegado, se cambia de
+         pantalla; la pantalla nueva ya nace con la píldora en su sitio (por eso se guarda el destino). */
+      lg.addEventListener("click", (e) => {
+        const a = e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || typeof lg.setCurrent !== "function") return;
+        e.preventDefault(); e.stopPropagation();
+        try { sessionStorage.setItem("dn-nav", lg.links.indexOf(a)); } catch (err) {}
+        setTimeout(() => ir(a.href), 110);
+      });
+
+      // Respuesta visual al pulsar (el cristal en sí solo se mueve al hacer clic)
+      lg.addEventListener("pointerdown", (e) => { const a = e.target.closest("a"); if (a) a.classList.add("pulsado"); });
+      const soltar = () => lg.querySelectorAll("a.pulsado").forEach(a => a.classList.remove("pulsado"));
+      window.addEventListener("pointerup", soltar);
+      window.addEventListener("pointercancel", soltar);
+
+      // Carga del motor. Si falla (sin conexión, abierto como archivo...) queda el cristal CSS y sigue funcionando.
+      const sinMotor = () => {
+        lg.classList.add("sin-motor");
+        lg.querySelectorAll("a").forEach((a, n) => { if (n === idx) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      };
+      if (LG_URL) {
+        lgCarga
+          .then(() => customElements.whenDefined("lg-navbar"))
+          .then(() => import(LG_URL.replace("components.js", "liquid-glass.js")))
+          .then((motor) => {
+            // La píldora de cristal solo se desplaza al hacer clic: se ignora el movimiento por hover/foco
+            const mover = lg.moveTo.bind(lg), fijar = lg.setCurrent.bind(lg);
+            let clic = false;
+            lg.moveTo = (i, inmediato) => { if (clic || inmediato) mover(i, inmediato); };
+            lg.setCurrent = (i) => { clic = true; try { fijar(i); } finally { clic = false; } };
+            // Resorte sin rebote (amortiguación crítica): la píldora llega a su sitio y se queda quieta
+            if (motor.createSpring && lg.xs) {
+              lg.xs = motor.createSpring(lg.x, (val, vel) => { lg.x = val; lg.v = vel; lg.render(); }, { stiffness: 380, damping: 39 });
+              mover(lg.current, true);
+            }
+            if (lg.glass) lg.glass.update({ refraction: 6, bezel: 0.55, specular: 0.95, specularWidth: 1.8 });
+
+            /* Arranque en dos fases: hasta que el componente está colocado y estable se muestra el cristal CSS
+               (clase "listo" ausente) y se cambia de golpe; así no se ven sus primeros fotogramas en frío. */
+            let buenos = 0, intentos = 0;
+            const comprobar = () => {
+              const cristal = lg.querySelector(".lg-surface__glass");
+              const bien = lg.glass && lg.links[lg.current]
+                && Math.abs(lg.x - lg.links[lg.current].offsetLeft) < 1
+                && getComputedStyle(lg.copy).clipPath !== "none"
+                && cristal && getComputedStyle(cristal).backdropFilter !== "none";
+              buenos = bien ? buenos + 1 : 0;
+              if (buenos >= 2 || ++intentos > 40) {
+                lg.classList.add("listo");
+                // Al llegar por otra vía (p. ej. "atrás"), la píldora se desliza desde la pestaña anterior
+                if (prev !== idx) requestAnimationFrame(() => lg.setCurrent(idx));
+              } else requestAnimationFrame(comprobar);
+            };
+            requestAnimationFrame(comprobar);
+          })
+          .catch(sinMotor);
+      } else sinMotor();
     }
+  }
+  if (document.body) construirMenu();
+  else {
+    const vigia = new MutationObserver(() => { if (document.body) { vigia.disconnect(); construirMenu(); } });
+    vigia.observe(raiz, { childList: true });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.insertAdjacentHTML("afterbegin", svg);
+    construirMenu();   // por si el observador no llegó a tiempo
+
     // Tocar una prenda con data-prenda abre su ficha
     document.addEventListener("click", (e) => {
       const el = e.target.closest("[data-prenda]");

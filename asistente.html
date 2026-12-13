@@ -8,9 +8,10 @@
   <script src="js/armario-datos.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/asistente.css">
 </head>
 <body data-nav="ia">
-  <main class="app asistente">
+  <main class="app asistente" id="asis" data-estado="reposo">
 
     <h1 class="asist-cab">¿Qué nos ponemos hoy?</h1>
     <div class="divisor" style="margin-top:-8px;"></div>
@@ -23,19 +24,56 @@
     <section class="panel-outfit glass">
       <h3 class="recom">Tu outfit recomendado hoy</h3>
       <div class="outfit-grid" id="grid">
-        <div class="pr" data-color="Negro"><img src="img/abrigo-negro.png" alt=""></div>
+        <div class="pieza" data-i="0"><div class="pr" data-color="Negro" role="button" tabindex="0" aria-pressed="false"><img src="img/abrigo-negro.png" alt="Chaqueta"></div><span class="etq"></span></div>
         <div class="ln-h"></div>
-        <div class="pr" data-color="Azul y marrón"><img src="img/jersey-rayas.png" alt=""></div>
+        <div class="pieza" data-i="1"><div class="pr" data-color="Azul y marrón" role="button" tabindex="0" aria-pressed="false"><img src="img/jersey-rayas.png" alt="Jersey"></div><span class="etq"></span></div>
 
         <div class="ln-v"></div>
         <img class="brillo" src="img/ico-brillo.png" alt="">
         <div class="ln-v"></div>
 
-        <div class="pr" data-color="Azul claro"><img src="img/pantalon-azul.png" alt=""></div>
+        <div class="pieza" data-i="2"><div class="pr" data-color="Azul claro" role="button" tabindex="0" aria-pressed="false"><img src="img/pantalon-azul.png" alt="Pantalón"></div><span class="etq"></span></div>
         <div class="ln-h"></div>
-        <div class="pr" data-color="Blanco"><img src="img/zapatillas.png" alt=""></div>
+        <div class="pieza" data-i="3"><div class="pr" data-color="Blanco" role="button" tabindex="0" aria-pressed="false"><img src="img/zapatillas.png" alt="Zapatillas"></div><span class="etq"></span></div>
       </div>
     </section>
+
+    <!-- Zona de voz: opciones rápidas, escucha, respuesta y micrófono (altura fija para que nada salte) -->
+    <section class="voz" aria-live="polite">
+      <div class="zona">
+        <div class="chips" id="chips">
+          <button class="chip" data-accion="cambia">Cambia esto</button>
+          <button class="chip" data-accion="abrigado">Algo más abrigado</button>
+          <button class="chip" data-accion="cena">Para una cena</button>
+          <a class="chip chip-op" href="opinion.html" id="chipOp">Pedir <br>opinión</a>
+        </div>
+
+        <div class="oyendo" id="oyendo">
+          <div class="oy-txt"><small id="oyTit">ESCUCHANDO…</small><p id="oyFrase">Cambia esto…</p></div>
+          <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="puntos3" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="respuesta" id="respuesta">
+          <div class="resp-txt"><p id="rMsg"></p><small id="rDet"></small></div>
+          <div class="resp-btns">
+            <button class="rb rb-rojo" id="silenciar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>Silenciar</button>
+            <button class="rb rb-azul" id="deshacer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Deshacer</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="mic" id="mic" aria-label="Mantén pulsado para hablar con el asistente">
+        <i class="anillo"></i>
+        <svg class="ico-mic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <svg class="ico-alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <span class="ico-pts" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </section>
+
+    <p class="ayuda" id="ayuda">Toca una prenda y habla, o elige una opción</p>
 
     <button class="btn btn-generar" id="generar">Generar otra opción <img src="img/ico-lapiz-ia.png" alt=""></button>
     <button class="btn btn-verde" id="guardar">Guardar el outfit</button>

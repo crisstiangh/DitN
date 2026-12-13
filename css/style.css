@@ -343,3 +343,71 @@ html.saliendo .app { opacity: 0; transform: translateY(-8px); }
 .paginas i.on { background: #fff; }
 html[data-tema="claro"] .paginas:not(.dentro) i, html[data-tema="contraste"] .paginas:not(.dentro) i { background: rgba(0,0,0,.3); }
 html[data-tema="claro"] .paginas:not(.dentro) i.on, html[data-tema="contraste"] .paginas:not(.dentro) i.on { background: #000; }
+
+/* ===== Menú flotante Liquid Glass (lo crea js/app.js; solo iconos) =====
+   <lg-navbar> (js/liquidglass/) aporta la refracción, el reflejo del borde y la píldora de cristal.
+   En alto contraste se muestra la barra clásica (.nav) y se oculta esta. */
+html[data-tema="contraste"] lg-navbar.navlg { display: none; }
+html:not([data-tema="contraste"]) nav.nav { display: none; }
+
+lg-navbar.navlg {
+  --dn-ico: #000;
+  --lg-tint: rgb(255 255 255 / 0);              /* sin velo: cristal transparente */
+  --lg-indicator: rgb(255 255 255 / .10);
+  --lg-fallback: blur(3px) saturate(1.5);
+  --lg-shadow-1: 0 4px 12px rgb(0 0 0 / .20);
+  --lg-shadow-2: 0 16px 36px rgb(0 0 0 / .42), 0 3px 10px rgb(0 0 0 / .24);
+  position: fixed; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  margin: 0 auto; width: fit-content; max-width: calc(100% - 24px);
+  display: flex; align-items: stretch; gap: 4px; padding: 4px;
+  border-radius: 999px; color: var(--dn-ico); z-index: 40;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+html[data-tema="claro"] lg-navbar.navlg {
+  --lg-indicator: rgb(255 255 255 / .28);
+  --lg-shadow-2: 0 14px 32px rgb(20 40 80 / .30), 0 3px 8px rgb(20 40 80 / .16);
+}
+/* Hasta que el componente está listo (o si no llega a cargar): cristal CSS equivalente, sin saltos */
+lg-navbar.navlg:not(.listo) {
+  background: var(--lg-tint); -webkit-backdrop-filter: var(--lg-fallback); backdrop-filter: var(--lg-fallback);
+  box-shadow: var(--lg-shadow-2);
+}
+lg-navbar.navlg:not(.listo) .lg-surface, lg-navbar.navlg:not(.listo) .lg-nav__copy,
+lg-navbar.navlg:not(.listo) .lg-lens-shadow { visibility: hidden; }
+lg-navbar.navlg:not(.listo) > a[aria-current]::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; z-index: -1;
+  background: var(--lg-indicator); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), inset 0 1px 0 rgb(255 255 255 / .5);
+}
+/* Reflejo suave superior y aro de luz fino en el borde (sin velo blanco) */
+lg-navbar.navlg::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgb(255 255 255 / .10) 0%, rgb(255 255 255 / 0) 45%, rgb(255 255 255 / .03) 100%);
+}
+lg-navbar.navlg::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1px 0 rgb(255 255 255 / .18),
+    inset 1px 0 0 rgb(255 255 255 / .22), inset -1px 0 0 rgb(255 255 255 / .14),
+    inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+lg-navbar.navlg .lg-nav__copy { gap: 4px; padding: 4px; }
+lg-navbar.navlg > a, lg-navbar.navlg .lg-nav__copy > span {
+  flex: 0 1 58px; width: 58px; min-width: 0; height: 56px; margin: 0; padding: 0;
+  display: flex; align-items: center; justify-content: center; border-radius: 999px;
+}
+lg-navbar.navlg > a { position: relative; z-index: 2; color: var(--dn-ico); -webkit-tap-highlight-color: transparent; }
+lg-navbar.navlg .lg-nav__copy > span { color: var(--dn-ico); }
+/* Iconos negros con un fino contorno claro para que se lean sobre cualquier fondo */
+lg-navbar.navlg img {
+  width: 38px; height: 38px; display: block; pointer-events: none; -webkit-user-select: none; user-select: none;
+  filter: drop-shadow(0 0 .8px rgb(255 255 255 / .9)) drop-shadow(0 0 2.5px rgb(255 255 255 / .45));
+  transition: transform .28s cubic-bezier(.3, 1.5, .5, 1);
+}
+/* Pulsación: destello bajo el dedo y el icono se hunde */
+lg-navbar.navlg > a::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 999px; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / .4), rgb(255 255 255 / 0));
+  opacity: 0; transform: scale(.7); transition: opacity .18s, transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+lg-navbar.navlg > a.pulsado::after { opacity: 1; transform: scale(1); }
+lg-navbar.navlg > a.pulsado img { transform: scale(.84); }

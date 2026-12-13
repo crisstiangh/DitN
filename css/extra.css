@@ -286,3 +286,15 @@ html[data-tema="claro"] .chat-prod { background: #292f3e; }
 .datos .total { font-size: 1.125rem; } .datos .total dd { font-weight: 800; }
 .cancelar { margin-top: 12px; border: 1px solid rgba(255,59,48,.5) !important; color: #ff6961 !important; font-size: 1rem !important; padding: 11px !important; }
 .nota-p { margin-top: 10px; font-size: .8125rem; opacity: .7; text-align: center; }
+
+/* ===== Prenda de un vendedor de fuera (Figma: Prenda - Londres 1 y 2) ===== */
+.londres { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: -4px 0; padding: 0 4px; background: none; border: 0; color: var(--txt); font: 700 .875rem "Sofia Sans", sans-serif; text-align: left; cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.londres[hidden], .talla-conv[hidden] { display: none; }
+.londres:active { scale: .97; }
+.londres svg { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: #ff4245; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.talla-conv { display: flex; flex-direction: column; align-items: center; gap: .375rem; padding: .875rem 1.25rem 1rem; scroll-margin-bottom: 7.5rem; text-align: center; animation: entra .4s cubic-bezier(.2,.8,.2,1); }
+.talla-conv h3, .talla-conv .tc-conv { font-size: 1.25rem; font-weight: 500; line-height: 1.5rem; letter-spacing: -.005em; }
+.tc-encaja { display: block; width: min(100%, 13.625rem); margin: .375rem 0 .5rem; padding: .5rem; border-radius: 999px; background: #aff4c6; color: #000; font-size: 1rem; font-weight: 700; }
+.tc-encaja.aviso { background: #ffd48a; }
+.talla-conv small { align-self: flex-start; padding-left: .5rem; font-size: .875rem; font-weight: 700; opacity: .9; }
+html[data-tema="contraste"] .tc-encaja { border: 2px solid #000; }

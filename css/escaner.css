@@ -1,0 +1,71 @@
+/* =====================================================================
+   Escáner v2 (Figma: Escaner, Escaner 2 (QR), Escaner 3 (Cámara IA), Escaner 4 (código de barras))
+   Las tres formas de escanear están en escaner.html y se cambian sin recargar.
+   ===================================================================== */
+.escaner .ev { display: none; flex-direction: column; gap: .875rem; }
+.escaner[data-vista="elige"] .ev-elige, .escaner[data-vista="codigo"] .ev-codigo, .escaner[data-vista="ia"] .ev-ia { display: flex; animation: entra .45s cubic-bezier(.2,.8,.2,1); }
+
+/* Cámara IA a sangre, como antes */
+.escaner[data-vista="ia"] { padding: 0 0 130px; gap: 0; }
+.escaner[data-vista="ia"] .ev-ia { gap: 0; }
+.esc-ia-foto { position: relative; }
+.esc-ia-foto .esc-atras { position: absolute; top: 3.25rem; left: .75rem; }
+.esc-pill-abajo { position: absolute; left: 50%; bottom: 2.5rem; translate: -50% 0; }
+
+/* Botón de volver de cristal (mismo que en Chat; escaner.html no carga extra.css) */
+.escaner .volver-glass { width: 2.875rem; height: 2.875rem; border-radius: .9375rem; display: grid; place-items: center; flex: none; background: var(--panel); border: 1px solid var(--panel-borde); cursor: pointer; padding: 0; }
+.escaner .volver-glass img { width: 1.75rem; height: 1.75rem; transform: rotate(90deg); }
+.escaner .esc-atras { z-index: 3; }
+
+/* ---------- 1. Elegir ---------- */
+.esc-cab { display: flex; align-items: center; gap: .75rem; }
+.esc-cab h1 { flex: 1; text-align: center; font-size: 1.375rem; font-weight: 600; line-height: 1.5625rem; padding-right: 2.875rem; }
+.esc-modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: .5rem; }
+.esc-modo { background: none; border: 0; color: var(--txt); font: 600 1.125rem/1.2 "Sofia Sans", sans-serif; display: flex; flex-direction: column; align-items: center; gap: .625rem; cursor: pointer; transition: scale .18s cubic-bezier(.3,1.6,.5,1); }
+.esc-modo:active { scale: .94; }
+.esc-modo .glass { width: 100%; aspect-ratio: 111 / 113; border-radius: 1.75rem; display: grid; place-items: center; }
+.esc-modo img { width: 72%; height: 72%; object-fit: contain; }
+.escaner .divisor { margin: .25rem -16px; }
+.esc-ultimos { padding: .5rem .5rem .625rem; border-radius: 1.625rem; }
+.esc-ultimos h2 { text-align: center; font-size: 1.125rem; font-weight: 600; margin-bottom: .5rem; }
+.esc-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem .625rem; }
+.esc-rejilla .pr { aspect-ratio: 108 / 116; border-radius: 1rem; }
+html[data-tam="2"] .esc-rejilla { grid-template-columns: repeat(2, 1fr); }
+html[data-tam="3"] .esc-modos { grid-template-columns: 1fr; }
+html[data-tam="3"] .esc-modo { flex-direction: row; gap: 1rem; text-align: left; }
+html[data-tam="3"] .esc-modo .glass { width: 5rem; flex: none; }
+html[data-tam="3"] .esc-rejilla { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- 2. QR / código de barras ---------- */
+.esc-cam { position: relative; border-radius: 1.625rem; overflow: hidden; background: #000; margin: -.125rem -.375rem 0; }
+.esc-foto { width: 100%; aspect-ratio: 380 / 351; object-fit: cover; }
+.esc-cam .esc-atras { position: absolute; top: .5rem; left: .5rem; }
+.esc-pill { display: inline-block; border-radius: 999px; padding: .375rem 1.5rem; font-size: 1.125rem; font-weight: 600; color: #fff; white-space: nowrap; }
+.esc-cam .esc-pill { position: absolute; top: .6875rem; left: 50%; translate: -50% 0; }
+.esc-pie { position: absolute; left: .5rem; right: .875rem; bottom: .5rem; display: flex; align-items: flex-end; gap: .5rem; }
+.esc-ico { width: 5.6875rem; height: 5.6875rem; border-radius: 1.75rem; display: grid; place-items: center; flex: none; }
+.esc-ico img { width: 4.1875rem; height: 4.1875rem; }
+.esc-busca { flex: 1; height: 3.1875rem; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; padding: 0 .875rem 0 1.125rem; font-size: 1.375rem; color: #fff; transition: background-color .3s; }
+.esc-busca b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.esc-spin { width: 1.5rem; height: 1.5rem; flex: none; border-radius: 50%; border: .1875rem solid rgba(255,255,255,.25); border-top-color: #fff; animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.esc-busca.hecho .esc-spin { animation: none; border: 0; background: #34c759; position: relative; }
+.esc-busca.hecho .esc-spin::after { content: ""; position: absolute; left: .5rem; top: .3125rem; width: .375rem; height: .6875rem; border: solid #fff; border-width: 0 .1875rem .1875rem 0; transform: rotate(45deg); }
+.esc-h2 { text-align: center; font-size: 1.25rem; font-weight: 600; margin-top: .125rem; }
+.ev-codigo .fila-an { margin: 0 1.5rem; }
+.esc-ref { padding: .375rem 1rem 1rem; border-radius: 1.625rem; }
+.esc-ref h3 { text-align: center; font-size: 1.125rem; font-weight: 600; margin-bottom: .375rem; }
+.esc-ref-fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .75rem; }
+.esc-ref .pr { width: 7rem; height: 7.125rem; flex: none; border-radius: 1rem; transition: opacity .4s; }
+.esc-ref .pr.vacia { opacity: .25; }
+.esc-guardar { width: 9.1875rem; height: 6.5rem; border: 0; border-radius: 1.375rem; background: #34c759; color: #fff; font: 500 1.375rem/1.1 "Sofia Sans", sans-serif; cursor: pointer; box-shadow: inset 1.5px 1.5px 1px -.5px rgba(255,255,255,.5), 0 10px 24px rgba(0,0,0,.25); transition: scale .18s cubic-bezier(.3,1.6,.5,1), opacity .3s; }
+.esc-guardar:active { scale: .95; }
+.esc-guardar:disabled { opacity: .45; cursor: default; }
+
+/* Temas: los textos sobre la foto siempre en blanco; fuera, según tema */
+html[data-tema="claro"] .esc-h2, html[data-tema="contraste"] .esc-h2 { color: var(--txt); }
+html[data-tema="contraste"] .esc-guardar { background: #1b7a45; box-shadow: none; border: 2px solid #000; }
+html[data-tema="contraste"] .esc-busca.hecho .esc-spin { background: #1b7a45; }
+html[data-tema="contraste"] .esc-cam { border: 2px solid #000; }
+/* Alto contraste: filas del análisis en negro sólido para que el texto blanco se lea */
+html[data-tema="contraste"] .escaner .fila-an { background: #101010; border: 2px solid #000; }

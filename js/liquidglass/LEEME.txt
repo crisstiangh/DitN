@@ -1,0 +1,2 @@
+Copia sin modificar de lib/liquid-glass.js y lib/components.js de https://github.com/gentpan/liquidglass (licencia MIT, ver LICENSE).
+Solo se usa <lg-navbar> para el menu inferior (js/app.js + css/style.css).

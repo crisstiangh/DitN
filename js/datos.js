@@ -7,7 +7,9 @@ const PRODUCTOS = [
   { id: "vaquero-azul",   nombre: "Vaquero azul",          precio: 34.99, img: "pantalon-azul.png",  color: "Azul claro",  cat: "u", vendedor: "Irene M." },
   { id: "bermuda-beige",  nombre: "Bermuda beige",         precio: 24.99, img: "bermuda-beige.png",  color: "Beige",  cat: "h", vendedor: "Dani C." },
   { id: "pantalon-gris",  nombre: "Pantalón gris chándal", precio: 24.99, img: "pantalon-gris.png",  color: "Gris",   cat: "u", vendedor: "Sofía G." },
-  { id: "jersey-rayas",   nombre: "Jersey rayas",          precio: 29.99, img: "jersey-rayas.png",   color: "Azul y marrón", cat: "u", vendedor: "Paula V." },
+  // Vendedor en Londres: precio en libras y talla UK (la ficha la convierte a tu sistema de tallas)
+  { id: "jersey-rayas",   nombre: "Jersey rayas",          precio: 49.95, img: "jersey-rayas.png",   color: "Azul y marrón", cat: "u", vendedor: "Paula V.",
+    moneda: "GBP", ciudad: "Londres", tallaV: { sis: "UK", num: 12 }, pechoV: 98, oferta: 42.99 },
   { id: "bolso-beige",    nombre: "Bolso beige",           precio: 34.99, img: "bolso.png",          color: "Marrón", cat: "m", vendedor: "Carla S." },
   // Prendas que salen en otras pantallas
   { mkt: false, id: "camiseta-negra",   nombre: "Camiseta negra",    precio: 14.99, img: "camiseta-negra.png",   color: "Negro",    cat: "u", vendedor: "Zara" },
@@ -32,7 +34,8 @@ const PRODUCTOS = [
   { id: "camiseta-stwd",    nombre: "Camiseta blanca STWD",   precio: 17.99, img: "camiseta-blanca.png",    color: "Blanco", cat: "u", vendedor: "Vera P." }
 ];
 
-const precioTxt = (n) => n.toFixed(2).replace(".", ",") + "€";
+// precioTxt(29.99) -> "29,99€" · precioTxt(49.95, "GBP") -> "49,95 £" (vendedores de Reino Unido)
+const precioTxt = (n, moneda) => n.toFixed(2).replace(".", ",") + (moneda === "GBP" ? " £" : "€");
 const buscarProducto = (id) => PRODUCTOS.find(p => p.id === id);
 
 /* ===================== TIENDAS (prendas NUEVAS) =====================

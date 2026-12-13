@@ -19,7 +19,7 @@
       for (let i = 0; i < res.length; i += n) {
         html += `<div class="pagina rejilla">${res.slice(i, i + n).map(x => `
             <article class="prod glass" data-prenda="${x.id}">
-              <span class="precio">${precioTxt(x.precio)}</span>
+              <span class="precio">${precioTxt(x.precio, x.moneda)}</span>
               <div class="pr" data-color="${x.color}"><img src="img/${x.img}" alt="${x.nombre}"></div>
               <p>${x.nombre}</p>
             </article>`).join("")}</div>`;

@@ -35,6 +35,18 @@
       </div>
     </div>
 
+    <!-- Solo si el vendedor es de fuera (p. ej. Londres): talla convertida a tu sistema -->
+    <button class="londres" id="londres" hidden aria-expanded="false" aria-controls="tallaConv">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+      <span id="londresTxt"></span></button>
+    <section class="glass talla-conv" id="tallaConv" hidden>
+      <h3 id="tcTit"></h3>
+      <p class="tc-conv" id="tcConv"></p>
+      <span class="tc-encaja" id="tcEncaja"></span>
+      <small id="tcPrenda"></small>
+      <small id="tcTu"></small>
+    </section>
+
     <div class="acciones">
       <a href="#" id="negociar" class="btn btn-glass">Negociar precio</a>
       <button class="btn btn-azul-s" id="comprar">Comprar ahora</button>
