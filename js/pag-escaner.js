@@ -50,7 +50,7 @@
       codRef.querySelector("img").src = "img/" + modo.ref;
       codRef.dataset.color = modo.color;
       codRef.classList.add("vacia");
-      codGuardar.disabled = true; codGuardar.textContent = "Guardar el outfit";
+      codGuardar.disabled = true; codGuardar.textContent = "Guardar prenda";
       modo.campos.forEach(([id]) => { const s = document.getElementById(id); s.selectedIndex = 0; s.classList.add("cargando"); });
       modo.campos.forEach(([id, valor], n) => espera(900 + n * 450, () => {
         const s = document.getElementById(id);
@@ -73,7 +73,7 @@
     const campos = [["a-tipo", 1], ["a-marca", 1], ["a-c1", 1], ["a-c2", 1]];
     const btn = document.getElementById("btnGuardar");
     function empezarIA() {
-      btn.disabled = true; btn.textContent = "Guardar el outfit";
+      btn.disabled = true; btn.textContent = "Guardar prenda";
       document.querySelectorAll(".ev-ia .fila-an select").forEach(s => { s.selectedIndex = 0; s.classList.add("cargando"); });
       campos.forEach(([id, i], n) => {
         espera(600 + n * 450, () => {
