@@ -2,7 +2,8 @@
        Asistente IA (todo de pega, sin servidor)
        Estados de la zona de voz:  reposo → escuchando → procesando → respuesta
        - Tocar una prenda la selecciona ("Pantalón seleccionado")
-       - Micrófono: mantener pulsado y soltar, o tocar (escucha ~2,5 s)
+       - Micrófono: mantener pulsado y soltar, o tocar. Usa el reconocimiento de voz del
+         navegador si existe (Chrome, Edge, Safari); si no, simula lo que has dicho
        - Opciones rápidas: Cambia esto · Algo más abrigado · Para una cena · Pedir opinión
        ===================================================================== */
 
@@ -160,9 +161,10 @@
       if (duracion) espera(duracion, procesar);
     }
     function noEntendido() {
-      pararTimers();
+      pararTimers(); if (typeof pararRec === "function") pararRec();
       ponEstado("reposo");
       decir("No te he entendido. Inténtalo otra vez o toca una opción", true);
+      hablar("No te he entendido. Inténtalo otra vez.");
     }
     function procesar() {
       pararTimers();
@@ -199,19 +201,47 @@
       pintar(); decir(sel === null ? AYUDA : "Di «cámbialo» o toca el micrófono");
     }
 
-    // ---- Voz del asistente (si el navegador la tiene; si no, se simula)
+    // ---- Voz del asistente: lee en voz alta las respuestas (síntesis de voz del navegador).
+    //      Si el navegador no tiene voz, se simula el tiempo de habla y todo sigue funcionando.
+    const TTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+    let vozES = null;
+    function elegirVoz() {            // una voz en español (mejor de España); si no hay, la del sistema con lang es-ES
+      try {
+        const vs = speechSynthesis.getVoices();
+        vozES = vs.find(v => /^es[-_]ES/i.test(v.lang) && v.localService) || vs.find(v => /^es[-_]ES/i.test(v.lang))
+             || vs.find(v => /^es/i.test(v.lang)) || null;
+      } catch (e) {}
+    }
+    if (TTS) { elegirVoz(); try { speechSynthesis.addEventListener("voiceschanged", elegirVoz); } catch (e) {} }
+    // Safari (iPhone) solo deja hablar si la primera frase se lanza dentro de un toque:
+    // en el primer toque del micrófono o de una opción se "desbloquea" con una frase vacía.
+    let vozDesbloqueada = false;
+    function desbloquearVoz() {
+      if (!TTS || vozDesbloqueada) return;
+      vozDesbloqueada = true;
+      try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.lang = "es-ES"; speechSynthesis.speak(u); } catch (e) {}
+    }
+    ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, desbloquearVoz, { capture: true, passive: true }));
+
     let vozFin = null;
     function hablar(txt, alAcabar) {
-      vozFin = alAcabar;
-      const fallback = () => espera(2800, () => { const f = vozFin; vozFin = null; f && f(); });
+      vozFin = alAcabar || null;
+      const acabar = () => { const f = vozFin; vozFin = null; f && f(); };
+      const duracion = Math.max(3000, txt.length * 85);          // por si el navegador no avisa al terminar
+      if (!TTS) { espera(Math.min(duracion, 3500), acabar); return; }
       try {
-        if (!("speechSynthesis" in window)) return fallback();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = "es-ES"; u.rate = 1.05;
-        u.onend = u.onerror = () => { const f = vozFin; vozFin = null; f && f(); };
-        speechSynthesis.cancel(); speechSynthesis.speak(u);
-        espera(9000, () => { if (vozFin) { pararVoz(); const f = vozFin; vozFin = null; f(); } }); // por si el navegador no avisa
-      } catch (e) { fallback(); }
+        if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt.replace(/(\d+)\s*º\s*C/g, "$1 grados"));   // "13 ºC" -> "13 grados"
+        u.lang = "es-ES"; if (vozES) u.voice = vozES;
+        u.rate = 1.05; u.pitch = 1; u.volume = 1;
+        u.onend = () => { if (vozFin === alAcabar) acabar(); };
+        u.onerror = (e) => { if (e.error !== "interrupted" && e.error !== "canceled" && vozFin === alAcabar) acabar(); };
+        // Chrome a veces pierde la frase si se lanza justo después de cancel(): un instante de margen
+        setTimeout(() => {
+          try { speechSynthesis.speak(u); if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+        }, 60);
+        espera(duracion + 2500, () => { if (vozFin === alAcabar && vozFin) { pararVoz(); acabar(); } });
+      } catch (e) { espera(3000, acabar); }
     }
     function pararVoz() { try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} }
     window.addEventListener("pagehide", pararVoz);
@@ -232,23 +262,114 @@
       decir(sel === null ? AYUDA : "Di «cámbialo» o toca el micrófono");
     });
 
-    // ---- Micrófono: mantener y soltar, o tocar
+    // ---- Micrófono REAL (Web Speech API: Chrome, Edge y Safari). Si el navegador no lo tiene
+    //      (p. ej. Firefox) o no das permiso, se usa la simulación de antes.
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let vozReal = !!SR && window.isSecureContext;
+    let rec = null, oido = "", errVoz = "";
+
+    const sinTildes = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    // Qué prenda nombras: 0 abrigo · 1 parte de arriba · 2 pantalón · 3 calzado
+    const HUECOS = [
+      [0, /chaqueta|abrigo|americana|cazadora|plumifero|blazer/],
+      [1, /jersey|camiseta|sudadera|camisa|parte de arriba|top\b/],
+      [2, /pantalon|vaquero|chino|tejano|jean/],
+      [3, /zapatilla|zapato|calzado|deportiva|bota/]
+    ];
+    // Convierte lo que has dicho en una acción del asistente
+    function interpretar(frase) {
+      const t = sinTildes(frase);
+      if (!t.trim()) return null;
+      let hueco = null;
+      for (const [h, re] of HUECOS) if (re.test(t)) { hueco = h; break; }
+      if (/deshac|como estaba|vuelve atras|el de antes/.test(t)) return { a: "deshacer" };
+      if (/opinion|pregunta|amig/.test(t)) return { a: "opinion" };
+      if (/guarda/.test(t)) return { a: "guardar" };
+      if (/abrig|frio|fresco|calent/.test(t)) return { a: "abrigado" };
+      if (/cena|cenar|elegante|arreglad|boda|fiesta/.test(t)) return { a: "cena" };
+      if (/cambia|cambiar|camb|otro|otra|no me gusta|quita|pon(me)? /.test(t) || hueco !== null) {
+        if (hueco !== null) return { a: "cambia", hueco };
+        if (sel !== null) return { a: "cambia", hueco: sel };
+        if (/otra opcion|otro outfit|otra cosa|otro conjunto|otra combinacion/.test(t)) return { a: "mic" };
+        return { a: "falta-prenda" };
+      }
+      if (/que me pongo|sorprend|genera|recomienda|propon/.test(t)) return { a: "mic" };
+      return null;
+    }
+
+    function pararRec() { if (rec) { const r = rec; rec = null; try { r.onend = null; r.abort(); } catch (e) {} } }
+
+    function escucharVoz() {
+      pararTimers(); pararVoz(); pararRec();
+      if (estado === "respuesta") cerrarRespuesta();
+      oido = ""; errVoz = "";
+      ponEstado("escuchando");
+      oyTit.textContent = "ESCUCHANDO…";
+      oyFrase.textContent = sel !== null ? "Di qué quieres hacer con la prenda…" : "Habla ahora…";
+      decir("Habla ahora. Suelta o toca otra vez cuando termines");
+      tEscucha = performance.now();
+      try {
+        rec = new SR();
+        rec.lang = "es-ES"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+        rec.onresult = (e) => {
+          let t = "";
+          for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+          oido = t.trim();
+          if (oido) oyFrase.textContent = oido.charAt(0).toUpperCase() + oido.slice(1) + "…";
+        };
+        rec.onerror = (e) => { errVoz = e.error || "error"; };
+        rec.onend = () => { rec = null; if (estado === "escuchando") terminarVoz(); };
+        rec.start();
+        espera(10000, () => { if (rec) try { rec.stop(); } catch (e) {} });   // por si no se calla nunca
+      } catch (e) {
+        rec = null; vozReal = false;            // el navegador no deja: seguimos con la simulación
+        escuchar(sel !== null ? "cambia" : "mic", sel !== null ? "Cambia esto…" : "¿Qué me pongo hoy?…", 2600);
+      }
+    }
+    function terminarVoz() {
+      pararTimers();
+      if (errVoz === "not-allowed" || errVoz === "service-not-allowed") {
+        vozReal = false; ponEstado("reposo");
+        decir("Sin permiso para el micrófono: actívalo en el navegador o usa las opciones", true);
+        return;
+      }
+      if (errVoz === "network" || errVoz === "audio-capture") {
+        ponEstado("reposo");
+        decir(errVoz === "network" ? "Sin conexión para reconocer la voz. Usa las opciones" : "No encuentro ningún micrófono. Usa las opciones", true);
+        return;
+      }
+      const r = interpretar(oido);
+      if (!r) { noEntendido(); return; }
+      oyFrase.textContent = oido.charAt(0).toUpperCase() + oido.slice(1);
+      if (r.a === "falta-prenda") { ponEstado("reposo"); decir("¿Qué prenda? Tócala o di su nombre, p. ej. «cambia el pantalón»", true); hablar("¿Qué prenda quieres cambiar?"); return; }
+      if (r.a === "deshacer") { ponEstado("reposo"); if (antes) document.getElementById("deshacer").click(); else decir("No hay nada que deshacer"); return; }
+      if (r.a === "opinion") { ponEstado("reposo"); document.getElementById("chipOp").click(); return; }
+      if (r.a === "guardar") { ponEstado("reposo"); document.getElementById("guardar").click(); return; }
+      if (r.a === "cambia") { sel = r.hueco; nuevos = []; pintar(); }
+      accionPend = r.a;
+      procesar();
+    }
+
+    // ---- Micrófono: mantener y soltar, o tocar (igual con voz real o simulada)
     let pulsado = false, tPulsa = 0;
     mic.addEventListener("pointerdown", (e) => {
       if (mic.disabled) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       try { mic.setPointerCapture(e.pointerId); } catch (er) {}
-      if (estado === "escuchando") {                 // segundo toque: si apenas has hablado, no se entiende
+      if (estado === "escuchando") {                 // segundo toque: termina de escuchar
+        if (rec) { try { rec.stop(); } catch (er) {} return; }
         if (performance.now() - tEscucha < 1200) noEntendido(); else procesar();
         return;
       }
       pulsado = true; tPulsa = performance.now();
-      escuchar(sel !== null ? "cambia" : "mic", sel !== null ? "Cambia esto…" : "¿Qué me pongo hoy?…", 2600);
+      if (vozReal) escucharVoz();
+      else escuchar(sel !== null ? "cambia" : "mic", sel !== null ? "Cambia esto…" : "¿Qué me pongo hoy?…", 2600);
     });
     const soltar = () => {
       if (!pulsado) return;
       pulsado = false;
-      if (estado === "escuchando" && performance.now() - tPulsa > 450) {   // lo has mantenido: al soltar, procesa
+      if (estado === "escuchando" && performance.now() - tPulsa > 450) {   // lo has mantenido: al soltar, termina
+        if (rec) { try { rec.stop(); } catch (er) {} return; }
         if (performance.now() - tEscucha < 900) noEntendido(); else procesar();
       }
     };
@@ -258,10 +379,12 @@
     mic.addEventListener("keydown", (e) => {   // teclado: Enter/Espacio = tocar
       if ((e.key === "Enter" || e.key === " ") && !mic.disabled) {
         e.preventDefault();
-        if (estado === "escuchando") procesar();
+        if (estado === "escuchando") { if (rec) { try { rec.stop(); } catch (er) {} } else procesar(); }
+        else if (vozReal) escucharVoz();
         else escuchar(sel !== null ? "cambia" : "mic", sel !== null ? "Cambia esto…" : "¿Qué me pongo hoy?…", 2600);
       }
     });
+    window.addEventListener("pagehide", pararRec);
 
     // ---- Opciones rápidas
     document.getElementById("chips").addEventListener("click", (e) => {
@@ -281,7 +404,7 @@
 
     // ---- Generar otra opción (como antes) y Guardar
     document.getElementById("generar").addEventListener("click", () => {
-      pararTimers(); pararVoz(); vozFin = null; asis.classList.remove("silencio");
+      pararTimers(); pararRec(); pararVoz(); vozFin = null; asis.classList.remove("silencio");
       ponEstado("reposo");
       n = (n + 1) % outfits.length;
       sel = null; nuevos = []; antes = null;
